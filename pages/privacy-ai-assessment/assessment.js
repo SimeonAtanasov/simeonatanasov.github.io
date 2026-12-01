@@ -3142,7 +3142,7 @@
 		{
 			key: "map",
 			title: "Step 1: Know your transfer",
-			intro: "Map the transfer, including onward transfers and remote access. Remote access from a third country is a transfer. Check that the data transferred is adequate, relevant and limited to what is necessary.",
+			intro: "Map the transfer, including onward transfers and remote access. Remote access from a third country is a transfer. Check that the data transferred is adequate, relevant and limited to what is necessary. An importer that received the data under Module 1, 2 or 3 of the 2021 standard contractual clauses can rely on the model clauses of the Council of Europe or of the Ibero-American Data Protection Network (RIPD) for its onward transfers, in the module that matches the parties' roles, where those clauses have one (EDPB Statement 3/2026 of 10 November 2026; the Commission's questions and answers on the clauses, question 34). It keeps all its duties under the 2021 clauses, Clauses 11(e) and 13(b) included, and a recipient that transfers the data further on the basis of adequacy should do so only to a country covered by a Commission adequacy decision.",
 			sources: [{ label: "EDPB Recommendations 01/2020", url: EDPB_REC_01_2020_URL }],
 			questions: [
 				{ id: "name", type: "text", label: "Transfer name (importer and service)" },
@@ -3160,7 +3160,7 @@
 		{
 			key: "tool",
 			title: "Step 2: Identify the transfer tool",
-			intro: "An adequacy decision first; otherwise an Article 46 safeguard. The Article 49 derogations are exceptions, interpreted restrictively, and not suited to regular or systematic transfers.",
+			intro: "An adequacy decision first; otherwise an Article 46 safeguard. The Article 49 derogations are exceptions, interpreted restrictively, and not suited to regular or systematic transfers. The EDPB and the Commission address the Council of Europe and RIPD model clauses only for an importer's onward transfers of data it received under the 2021 standard contractual clauses; for the transfer out of the EEA, the 2021 clauses remain the standard contractual clauses (EDPB Statement 3/2026 of 10 November 2026).",
 			questions: [
 				{ id: "tiaTool", type: "select", label: "Which tool does the transfer rely on?", options: TRANSFER_SAFEGUARDS },
 				{ id: "tiaDpfScope", type: "select", label: "Does the recipient's Data Privacy Framework certification cover this type of data (for example HR data) and is it active?", options: ["Yes", "No", "Not checked"],
@@ -3235,7 +3235,7 @@
 		} else if (tool === "EU-US Data Privacy Framework (certified US recipient)") {
 			if (a.tiaDpfScope === "Yes") {
 				outcome = "No TIA needed"; level = "Low";
-				factors.push({ title: "Data Privacy Framework", detail: "The adequacy decision covers certified recipients only. Re-check the certification on the DPF list at each review.", severity: "low" });
+				factors.push({ title: "Data Privacy Framework", detail: "The adequacy decision covers certified recipients only. Re-check the certification on the DPF list at each review. The decision is in force but has been challenged before the EU courts. Keep a fallback transfer tool in view: two earlier EU-US frameworks were invalidated by the Court of Justice.", severity: "low" });
 			} else {
 				outcome = "Check certification"; level = "Medium";
 				factors.push({ title: "Certification not confirmed", detail: "The transfer can rely on the DPF only if the recipient's certification is active and covers this type of data. Otherwise use another tool and complete Steps 3 and 4.", severity: "high" });

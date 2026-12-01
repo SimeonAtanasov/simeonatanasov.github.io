@@ -377,6 +377,58 @@
 	function actOpts(s) { return pnActs(s).map(function (a, i) { return { v: String(i), l: v(a, "purpose") || "Purpose " + (i + 1) }; }); }
 	function lbl(list, val) { for (var i = 0; i < list.length; i++) { if (list[i].v === val) return list[i]; } return null; }
 
+	/* Recipient locations against the transfer answer (NG-04, 29 November 2026). The EU, UK and Swiss text fail
+	   closed here, as the Singapore, Australia and South Africa modules do: only the places listed count as
+	   inside; a place abroad, a place not recognised, a mixed entry or no location does not, and the notice
+	   then cannot say that nothing leaves. A keyword test: it asks the user to check, it does not decide. */
+	var ZONE_IN = {
+		eu: /\b(european economic area|european union|austria|belgium|bulgaria|croatia|cyprus|czech republic|czechia|denmark|estonia|finland|france|germany|greece|hungary|iceland|ireland|italy|latvia|liechtenstein|lithuania|luxembourg|malta|netherlands|holland|norway|poland|portugal|romania|slovakia|slovenia|spain|sweden|vienna|brussels|sofia|zagreb|nicosia|prague|copenhagen|tallinn|helsinki|paris|berlin|frankfurt am main|frankfurt|munich|hamburg|athens|budapest|reykjavik|dublin|rome|milan|riga|vaduz|vilnius|valletta|amsterdam|the hague|oslo|warsaw|lisbon|bucharest|bratislava|ljubljana|madrid|barcelona|stockholm)\b/gi,
+		uk: /\b(united kingdom|great britain|britain|northern ireland|england|scotland|wales|london|edinburgh|glasgow|cardiff|belfast|manchester|leeds)\b/gi,
+		ch: /\b(switzerland|swiss confederation|schweiz|suisse|svizzera|zurich|z\u00fcrich|geneva|geneve|gen\u00e8ve|genf|basel|berne|bern|lausanne|lugano|lucerne|luzern|winterthur|zug)\b/gi
+	};
+	var ZONE_CODE = {
+		eu: /(^|[^A-Za-z])(EU|EEA)(?=[^A-Za-z]|$)/g,
+		uk: /(^|[^A-Za-z])(UK|GB|U\.K\.)(?=[^A-Za-z]|$)/g,
+		ch: /(^|[^A-Za-z])(CH)(?=[^A-Za-z]|$)/g
+	};
+	/* Names that contain an inside name and are somewhere else. */
+	var ZONE_DECOY = { eu: /\bnorthern ireland\b/i, uk: /\b(new south wales|new england)\b/i, ch: null };
+	var ZONE_FAR = /\b(worldwide|global|globally|international|internationally|abroad|overseas|offshore|third countr(y|ies)|other countries|multiple countries|rest of the world)\b/i;
+	var ZONE_FILL = /\b(and|or|the|a|an|of|our|its|their|in|at|on|by|from|via|only|both|all|other|regions?|data ?cent(er|re)s?|servers?|hosted|hosting|stored|storage|located|based|offices?|headquarters|hq|aws|amazon web services|amazon|microsoft azure|azure|microsoft|google cloud platform|google cloud|google|gcp|oracle cloud|oracle|ibm cloud|ovhcloud|ovh|hetzner|scaleway|cloud|member states?|countries|country|city|within|inside|republic|kingdom|federal|grand duchy|principality|mainland)\b/gi;
+	var ZONE_TXT = {
+		eu: { out: "outside the European Economic Area", q: "the question on transfers outside the EEA", inside: "inside the European Economic Area" },
+		uk: { out: "outside the United Kingdom", q: "the question on transfers outside the United Kingdom", inside: "in the United Kingdom" },
+		ch: { out: "outside Switzerland", q: "the question on disclosure to another country under the FADP", inside: "in Switzerland" }
+	};
+	function zoneWhere(w, z) {
+		w = String(w || "").trim();
+		if (!w) return "";
+		if (ZONE_DECOY[z] && ZONE_DECOY[z].test(w)) return "abroad";
+		var rest = w.replace(ZONE_IN[z], " ").replace(ZONE_CODE[z], "$1 ");
+		var named = rest !== w;
+		/* "Europe" is wider than each of the three territories: not inside, not provably outside. */
+		rest = rest.replace(/\beurope\b/gi, " zz ");
+		if (jpForeign(rest) || JP_JP.test(rest) || ZONE_FAR.test(rest)) return "abroad";
+		return named && !/[A-Za-z\u00c0-\uffff]/.test(rest.replace(ZONE_FILL, " ")) ? "in" : "unknown";
+	}
+	function zoneRec(s, z, abroad) {
+		return arr(s, "recipients").filter(function (r) { var w = zoneWhere(v(r, "where"), z); return abroad ? w === "abroad" : (w === "unknown" || w === ""); });
+	}
+	/* Placeholder printed in place of the denial, or "" when every listed recipient is inside. */
+	function zoneGap(s, z) {
+		var ab = zoneRec(s, z, true), unk = zoneRec(s, z, false), T = ZONE_TXT[z];
+		if (ab.length) return "[" + sgNamesAt(ab) + (ab.length > 1 ? " are " : " is ") + T.out + ". Answer Yes to " + T.q + " and add " + (ab.length > 1 ? "them" : "it") + ", or correct the location.]";
+		if (unk.length) return "[Check where " + sgNamesAt(unk) + (unk.length > 1 ? " are" : " is") + " located. If " + T.out + ", answer Yes to " + T.q + " and add " + (unk.length > 1 ? "them" : "it") + ".]";
+		return "";
+	}
+	/* The same finding as a check note, or "". */
+	function zoneGapNote(s, z) {
+		var ab = zoneRec(s, z, true), unk = zoneRec(s, z, false), T = ZONE_TXT[z];
+		if (ab.length) return sgNamesAt(ab) + (ab.length > 1 ? " are " : " is ") + T.out + ", but the answer is No. Answer Yes and list " + (ab.length > 1 ? "them" : "it") + ", or correct the location.";
+		if (unk.length) return "Check where " + sgNamesAt(unk) + (unk.length > 1 ? " are" : " is") + " located: the notice cannot say that nothing goes " + T.out + ". A location counts as " + T.inside + " only when it names a country or city there, in English, and no other place; a recipient with no location does not count.";
+		return "";
+	}
+
 	/* Transfer blocks, one builder per law. Each reads only its own law's fields. */
 	function euTransferBlocks(s) {
 		var out = [];
@@ -403,7 +455,7 @@
 				out.push({ k: "p", x: line });
 			});
 		} else if (no(s, "transfers")) {
-			if (!no(s, "euEstablished")) out.push({ k: "p", x: "We do not transfer your personal data outside the European Economic Area." });
+			if (!no(s, "euEstablished")) out.push({ k: "p", x: zoneGap(s, "eu") || "We do not transfer your personal data outside the European Economic Area." });
 		} else {
 			out.push({ k: "p", x: "[Say whether data is transferred outside the EEA.]" });
 		}
@@ -434,7 +486,7 @@
 				out.push({ k: "p", x: line });
 			});
 		} else if (no(s, "ukTransfers")) {
-			if (!no(s, "ukEstablished")) out.push({ k: "p", x: "We do not transfer your personal data outside the United Kingdom." });
+			if (!no(s, "ukEstablished")) out.push({ k: "p", x: zoneGap(s, "uk") || "We do not transfer your personal data outside the United Kingdom." });
 		} else {
 			out.push({ k: "p", x: "[Say whether data is transferred outside the United Kingdom.]" });
 		}
@@ -459,7 +511,7 @@
 					rows: tr.map(function (t) { return [v(t, "country") || "[country]", v(t, "recipient") || "[recipient]", chBasisText(t)]; }) });
 			}
 		} else if (no(s, "chAbroad")) {
-			if (!no(s, "chEstablished")) out.push({ k: "p", x: "We do not disclose your personal data outside Switzerland." });
+			if (!no(s, "chEstablished")) out.push({ k: "p", x: zoneGap(s, "ch") || "We do not disclose your personal data outside Switzerland." });
 		} else {
 			out.push({ k: "p", x: "[Say whether data is disclosed outside Switzerland, including to the EU and the EEA.]" });
 		}
@@ -7878,7 +7930,7 @@
 				checks.push(recRow("P08"));
 				if (EU) {
 					if (no(s, "transfers")) checks.push(no(s, "euEstablished") ? chk("P09", "warn", "The organisation is outside the EEA: the notice says where data is processed. Describe any onward transfers and where your processors are located.") :
-						chk("P09", "na", "No transfers outside the EEA."));
+						zoneGapNote(s, "eu") ? chk("P09", "missing", zoneGapNote(s, "eu")) : chk("P09", "na", "No transfers outside the EEA."));
 					else if (!yes(s, "transfers")) checks.push(chk("P09", "missing", "Answer whether data is transferred outside the EEA."));
 					else {
 						var trs = arr(s, "trows");
@@ -7976,7 +8028,7 @@
 						chk("J03", "ok", "Most Schedule 1 conditions also need an appropriate policy document. Check yours is in place."));
 				}
 				if (no(s, "ukTransfers")) checks.push(no(s, "ukEstablished") ? chk("J04", "warn", "The organisation is outside the UK: the notice says where data is processed. Describe any onward transfers and where your processors are located.") :
-					chk("J04", "na", "No transfers outside the United Kingdom."));
+					zoneGapNote(s, "uk") ? chk("J04", "missing", zoneGapNote(s, "uk")) : chk("J04", "na", "No transfers outside the United Kingdom."));
 				else if (!yes(s, "ukTransfers")) checks.push(chk("J04", "missing", "Answer whether personal data is transferred outside the United Kingdom. Countries in the EEA count."));
 				else {
 					var utr = arr(s, "ukTrows");
@@ -8017,7 +8069,7 @@
 				else if (no(s, "chRepNeeded")) checks.push(chk("K02", "na", "Not all four Article 14(1) conditions apply. Keep the reasoning on file."));
 				else checks.push(v(s, "chRepName") && v(s, "chRepAddress") ? chk("K02", "ok") : chk("K02", "missing", "Publish the representative's name and address (Article 14(3))."));
 				if (no(s, "chAbroad")) checks.push(no(s, "chEstablished") ? (v(s, "ctrlCountry") ? chk("K06", "ok", "The notice names the country where the organisation processes the data.") : chk("K06", "missing", "Name the country where the organisation is established.")) :
-					chk("K06", "na", "No disclosure outside Switzerland."));
+					zoneGapNote(s, "ch") ? chk("K06", "missing", zoneGapNote(s, "ch")) : chk("K06", "na", "No disclosure outside Switzerland."));
 				else if (!yes(s, "chAbroad")) checks.push(chk("K06", "missing", "Answer whether personal data is disclosed outside Switzerland. EU and EEA countries count."));
 				else {
 					var ctr = arr(s, "chTrows");

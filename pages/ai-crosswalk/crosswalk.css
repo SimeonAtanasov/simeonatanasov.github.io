@@ -143,6 +143,13 @@
 .cw-tool { font-size: 0.86em; }
 .cw-related { font-size: 0.85em; border-left: solid 2px rgba(127, 178, 229, 0.5); padding-left: 0.75em; margin-top: 0.5em; }
 .cw-inline-refs { font-size: 0.88em; }
+
+/* Harmonised standard block (TC-14): full width under the ISO and NIST columns, so the
+   two columns keep the same width on every card. */
+.cw-hs { margin-top: 0.1em; }
+	.cw-hs .cw-hs-ref, .cw-hs .cw-hs-cite { font-size: 0.88em; line-height: 1.5; margin: 0 0 0.35em; }
+	.cw-hs .cw-hs-id { color: #7fb2e5; white-space: nowrap; }
+	.cw-hs .cw-hs-note { font-size: 0.85em; color: rgba(255, 255, 255, 0.78); border-left: solid 2px rgba(127, 178, 229, 0.5); padding-left: 0.75em; margin: 0.4em 0 0.6em; }
 .cw-permalink {
 	position: absolute;
 	top: 1em;

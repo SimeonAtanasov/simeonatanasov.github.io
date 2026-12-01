@@ -2,7 +2,10 @@
  * Reads window.CW_DATA (crosswalk-data.js, generated) and renders four views:
  * by AI Act obligation, by ISO/IEC 42001, by NIST AI RMF, and the published
  * AI RMF to ISO/IEC 42001 crosswalk. State lives in the URL hash so every view,
- * filter and item can be linked to. No storage, no network. */
+ * filter and item can be linked to. No storage, no network.
+ * Since TC-14 (1 December 2026) an obligation card can also carry a harmonised
+ * standard block (r.hs): the standard cited in the Official Journal, none cited as of
+ * the last check, or a note. Its wording is set in build_crosswalk.py. */
 (function () {
 	"use strict";
 	var D = window.CW_DATA;
@@ -56,7 +59,8 @@
 		return [r.obligation, r.note, r.aia.map(function (a) { return a.label + " " + a.title; }).join(" "),
 			r.iso.map(function (i) { return i + " " + (ISO[i] ? ISO[i].title : ""); }).join(" "),
 			r.nist.map(function (n) { return n + " " + (NIST[n] ? NIST[n].text : ""); }).join(" "),
-			(r.related || []).map(function (x) { return x.id + " " + x.title; }).join(" ")].join(" ").toLowerCase();
+			(r.related || []).map(function (x) { return x.id + " " + x.title; }).join(" "),
+			r.hs ? r.hs.text : ""].join(" ").toLowerCase();
 	}
 
 	/* ---------------- links between views ---------------- */
@@ -147,6 +151,23 @@
 		if (!shown.length) list.appendChild(el("p", { class: "cw-none", text: "No obligation matches these filters." }));
 	}
 
+	// Harmonised standard block (TC-14): what the Official Journal cites for the obligation,
+	// that none is cited as of the last check, or a note. The wording comes from the builder.
+	function hsBlock(h) {
+		var box = el("div", { class: "cw-hs" }, [el("h4", { text: "Harmonised standard" })]);
+		if (h.kind === "cited") {
+			box.appendChild(el("p", { class: "cw-hs-ref" }, [el("strong", { class: "cw-hs-id", text: h.id }), " " + h.title + "."]));
+			var i = h.cite.indexOf(h.act);
+			box.appendChild(el("p", { class: "cw-hs-cite" }, i < 0 ? [h.cite] : [
+				h.cite.slice(0, i), el("a", { href: h.url, target: "_blank", rel: "noopener" }, [h.act]), h.cite.slice(i + h.act.length)
+			]));
+		} else if (h.kind === "none") {
+			box.appendChild(el("p", { class: "cw-none", text: h.line }));
+		}
+		if (h.note) box.appendChild(el("p", { class: "cw-hs-note", text: h.note }));
+		return box;
+	}
+
 	function rowCard(r) {
 		var head = el("div", { class: "cw-card-head" });
 		r.aia.forEach(function (a) {
@@ -179,6 +200,7 @@
 		var card = el("article", { class: "cw-card", id: rowAnchor(r.id) }, [
 			head, el("p", { class: "cw-obl", text: r.obligation }), titles, cols
 		]);
+		if (r.hs) card.appendChild(hsBlock(r.hs));
 		if (r.note) card.appendChild(el("p", { class: "cw-note" }, [el("strong", { text: "Note: " }), r.note]));
 		if (r.tool) {
 			var label = { fria: "Fundamental Rights Impact Assessment", genai: "Generative AI Risk Assessment" }[r.tool];
