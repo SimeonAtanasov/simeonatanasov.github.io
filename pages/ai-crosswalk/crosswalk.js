@@ -5,7 +5,8 @@
  * filter and item can be linked to. No storage, no network.
  * Since TC-14 (1 December 2026) an obligation card can also carry a harmonised
  * standard block (r.hs): the standard cited in the Official Journal, none cited as of
- * the last check, or a note. Its wording is set in build_crosswalk.py. */
+ * the last check, or a note. Its wording is set in build_crosswalk.py. Since TC-17 the
+ * search also reads the block's heading, so a note-only block is found by it. */
 (function () {
 	"use strict";
 	var D = window.CW_DATA;
@@ -60,7 +61,7 @@
 			r.iso.map(function (i) { return i + " " + (ISO[i] ? ISO[i].title : ""); }).join(" "),
 			r.nist.map(function (n) { return n + " " + (NIST[n] ? NIST[n].text : ""); }).join(" "),
 			(r.related || []).map(function (x) { return x.id + " " + x.title; }).join(" "),
-			r.hs ? r.hs.text : ""].join(" ").toLowerCase();
+			r.hs ? "Harmonised standard " + r.hs.text : ""].join(" ").toLowerCase();
 	}
 
 	/* ---------------- links between views ---------------- */
