@@ -3110,8 +3110,9 @@
 	function cnShareBody(s) {
 		var b = [], all = arr(s, "recipients"), o = cnOthers(s), e = cnEntrusted(s), nr = cnNoRole(s);
 		if (!all.length) return [{ k: "p", x: yes(s, "cnNoRecip") && cnSmall(s) && !cnArt6Why(s).length ? "We do not provide your personal information to other personal information processors, no service provider processes it for us, and we do not make it public (CAC and MPS Order No. 25, Article 6(2))." :
-			/* NG-07 (R1): the notice names a joint processor (PIPL Article 20), so the sentence excepts it. */
-			yes(s, "cnNoRecip") && yes(s, "joint") ? "Apart from " + (v(s, "jointWho") || "the organisation we decide purposes and methods with") + ", we do not provide your personal information to other processors, and no service provider processes it for us." :
+			/* NG-07 (R1): the notice names a joint processor (PIPL Article 20), so the sentence excepts it.
+			   NG-08 (R9): the name goes through cnTrim, as in the joint sentence. */
+			yes(s, "cnNoRecip") && yes(s, "joint") ? "Apart from " + cnTrim(v(s, "jointWho") || "the organisation we decide purposes and methods with") + ", we do not provide your personal information to other processors, and no service provider processes it for us." :
 			yes(s, "cnNoRecip") ? "We do not provide your personal information to other processors, and no service provider processes it for us." :
 			"[List the recipients, including service providers that process personal information for you, or confirm in the China section that there are none.]" }];
 		if (o.length) {
@@ -3395,14 +3396,29 @@
 		if (small) {
 			var a6 = cnArt6Why(s);
 			/* NG-06. C1: the California and US states sections have lists of their own, which the Article 6(2) test does not
-			   read (the other laws share the recipients list). C2: z07 holds what row Z07 still asks. S4: cnMulti. */
+			   read (so do the other laws: z25own below, NG-07 and NG-08). C2: z07 holds what row Z07 still asks. S4: cnMulti. */
 			var z25disc = (inReg(s, "ca") && caCats(s).some(function (r) { return yes(r, "sold") || yes(r, "shared") || yes(r, "past12"); })) ||
 				(inReg(s, "us") && (usAnyRow(s, "shared") || usAnyRow(s, "sold")));
 			/* NG-07 (R2): the other laws share the recipients list for recipients, but keep transfer lists and, for Canada,
-			   related organisations of their own, which the Article 6(2) test does not read. */
-			var z25own = [["eu", "transfers", "the EU GDPR"], ["uk", "ukTransfers", "the UK GDPR"], ["ch", "chAbroad", "the Swiss FADP"], ["br", "brTransfers", "Brazil"], ["can", "canAbroad", "Canada"], ["in", "inAbroad", "India"],
-				["jp", "jpAbroad", "Japan"], ["kr", "krAbroad", "South Korea"], ["sg", "sgAbroad", "Singapore"], ["au", "auAbroad", "Australia"], ["za", "zaAbroad", "South Africa"]]
-				.filter(function (x) { return inReg(s, x[0]) && (yes(s, x[1]) || (x[0] === "can" && ((canQc(s) && yes(s, "canOutQc")) || (canFed(s) && yes(s, "canRelated"))))); }).map(function (x) { return x[2]; });
+			   related organisations of their own, which the Article 6(2) test does not read.
+			   NG-08 (R7): and disclosure answers of their own: California's service providers and other categories of third
+			   parties (when the NG-06 sentence does not already fire), Korea's third parties that collect behavioural
+			   information, Australia's direct marketing for other organisations, each as its section prints it.
+			   A row counts only where its law is ticked. */
+			var z25own = [
+				["eu", "the EU GDPR", function () { return yes(s, "transfers"); }],
+				["uk", "the UK GDPR", function () { return yes(s, "ukTransfers"); }],
+				["ch", "the Swiss FADP", function () { return yes(s, "chAbroad"); }],
+				["br", "Brazil", function () { return yes(s, "brTransfers"); }],
+				["can", "Canada", function () { return yes(s, "canAbroad") || (canQc(s) && yes(s, "canOutQc")) || (canFed(s) && yes(s, "canRelated")); }],
+				["in", "India", function () { return yes(s, "inAbroad"); }],
+				["jp", "Japan", function () { return yes(s, "jpAbroad"); }],
+				["kr", "South Korea", function () { return yes(s, "krAbroad") || (yes(s, "krCookies") && yes(s, "krBehav")); }],
+				["sg", "Singapore", function () { return yes(s, "sgAbroad"); }],
+				["au", "Australia", function () { return yes(s, "auAbroad") || (yes(s, "auDm") && yes(s, "auDmOthers")); }],
+				["za", "South Africa", function () { return yes(s, "zaAbroad"); }],
+				["ca", "California", function () { return !z25disc && caCats(s).some(function (r) { return yes(r, "sp") || !!v(r, "discTo"); }); }]
+			].filter(function (x) { return inReg(s, x[0]) && x[2](); }).map(function (x) { return x[1]; });
 			var z25multi = recs.filter(function (r) { var w = v(r, "where"); return !!w && cnPlace(w) && cnMulti(w); });
 			var z25more = !z25multi.length ? "" : " " + joinList(z25multi.map(function (r) { return v(r, "who") || "[recipient]"; })) + ": the location given names more than one place, or has a part the generator does not recognise. It is read as mainland China because one part is: check that every place is in mainland China, because a recipient outside it fails Article 6(2).";
 			delivery.push(chk("Z25", "check", (a6.length ? "Order No. 25, Article 6 does not apply on your answers: " + a6.join("; ") + ". Give the notice to each person before processing, as row Z18 says." :
@@ -8725,8 +8741,8 @@
 			blocks.push({ k: "p", x: "Nobody covered by this policy places on the market, puts into service or uses an AI system for any practice prohibited by Article 5 AI Act:" });
 			var a5eff = v(s, "effective");
 			blocks.push({ k: "ul", items: D.ART5.map(function (x) { return a5eff && a5eff < "2026-12-02" && /^\((ba|bb)\)/.test(x) ? x + " (from 2 December 2026)" : x; }) });
-			/* NG-06 (C9): the limits of points (ba) and (bb), Article 5(1a) and (1b), paraphrased. NG-07 (R3): point (1a)(a)(ii) in full. */
-			blocks.push({ k: "p", x: "Points (ba) and (bb) apply within the limits of Article 5(1a) and (1b): placing such a system on the market or putting it into service is prohibited only where that generation or manipulation is its intended purpose, or a reasonably foreseeable and reproducible outcome of its design, training, architecture, capabilities or user-facing functions, without significant technical modification, where the system lacks reasonable and adequate safeguards to reliably prevent it and to correct observed or reported misuse; use is prohibited only where the deployer uses the system for that purpose; and under point (ba) a change that does not increase the exposure of intimate parts or alter the nature of sexually explicit activities is not manipulation." });
+			/* NG-06 (C9): the limits of points (ba) and (bb), Article 5(1a) and (1b), paraphrased. NG-07 (R3) and NG-08 (R8): point (1a)(a)(ii) in full. */
+			blocks.push({ k: "p", x: "Points (ba) and (bb) apply within the limits of Article 5(1a) and (1b): placing such a system on the market or putting it into service is prohibited only where that generation or manipulation is its intended purpose, or a reasonably foreseeable and reproducible outcome of its design, training, architecture, capabilities or user-facing functions, without significant technical modification, where the system lacks reasonable and adequate safeguards to reliably prevent it, taking into account reasonably foreseeable misuse, and to correct observed or reported misuse; use is prohibited only where the deployer uses the system for that purpose; and under point (ba) a change that does not increase the exposure of intimate parts or alter the nature of sexually explicit activities is not manipulation." });
 			var extra = lines(v(s, "extraBans"));
 			if (extra.length) { blocks.push({ k: "p", x: org + " also prohibits:" }); blocks.push({ k: "ul", items: extra }); }
 			blocks.push({ k: "h2", x: n++ + ". Approved tools and new uses" });
