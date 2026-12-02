@@ -816,7 +816,7 @@
 		var vagueRet = cats.filter(function (r) { return D.LINT.vagueRetention.test(v(r, "retention")); });
 		checks.push(bad(function (r) { return !v(r, "retention"); }) ? chk("C08", "missing", "Give a retention period, or the criteria, for each category.") :
 			vagueRet.length ? chk("C08", "missing", "\"As long as necessary\" is not a period or criteria. Say how long, or what decides it.") : chk("C08", "ok"));
-		checks.push(yes(s, "caAdmt") && !v(s, "caAdmtExc") ? chk("C09", "missing", "Say whether people can opt out of automated decisionmaking technology, or which exception applies.") : chk("C09", "ok", "Stated in the policy." + (ca27(s) ? " The right to delete covers personal information collected from or about the consumer, whatever the source (Civil Code 1798.105(a) as amended by SB 923, Stats. 2026, ch. 482). For personal information obtained from another source, keeping a record of the request and the minimum data needed to keep it deleted counts as compliance (1798.105(c)(2))." :
+		checks.push(yes(s, "caAdmt") && !v(s, "caAdmtExc") ? chk("C09", "missing", "Say whether people can opt out of automated decisionmaking technology, or which exception applies.") : chk("C09", "ok", "Stated in the policy." + (ca27(s) ? " The right to delete covers personal information collected from or about the consumer, whatever the source (Civil Code 1798.105(a) as amended by SB 923, Stats. 2026, ch. 482). For personal information obtained from another source, a business is deemed in compliance when it keeps a record of the request and only the minimum data needed to make sure the information stays deleted and is not used for any other purpose (1798.105(c)(2))." :
 			" From 1 January 2027 the right to delete also covers personal information collected about the consumer from other sources (Civil Code 1798.105(a) as amended by SB 923, Stats. 2026, ch. 482). Date the policy 1 January 2027 or later to print the new wording.")));
 		var meth = arr(s, "caMethods"), mdet = { web: "caWeb", email: "caEmailReq", phone: "caPhone", mail: "caMailAddr", person: "caPerson" };
 		var website = has(s, "channel", "web");
@@ -1098,7 +1098,7 @@
 		var geoBan = usWith(s, "geoBan"), geoSold = cats.some(function (r) { return yes(r, "geo") && yes(r, "sold"); });
 		var sensSold = sens.some(function (r) { return yes(r, "sold"); }), sensBan = usWith(s, "sensBan");
 		/* Delaware, 12D-102, 12D-106(a)(4) and (12) as amended by 85 Del. Laws ch. 463, from 1 January 2027. */
-		var deNote = !(usHas(s, "DE") && sens.length) ? "" : " Delaware" + (us27(s) ? "" : ", from 1 January 2027") + ": processing sensitive data needs consent and must be reasonably necessary and proportionate to the disclosed purposes (12D-106(a)(4)); sensitive data is disclosed in a sale only where strictly necessary for a product or service the consumer asked for, after a clear and conspicuous notice of the specific categories, the purpose and the third parties, with consent and a record of it kept for 5 years (12D-106(a)(12)); sensitive data also covers inferences that reveal a listed category, neural data, financial account and card numbers with their access credentials, and government identification numbers (12D-102).";
+		var deNote = !(usHas(s, "DE") && sens.length) ? "" : " Delaware" + (us27(s) ? "" : ", from 1 January 2027") + ": processing sensitive data needs consent and must be reasonably necessary and proportionate to the disclosed purposes (12D-106(a)(4)); sensitive data is disclosed in a sale only where strictly necessary for a product or service the consumer asked for, after a clear and conspicuous notice of the specific categories, the purpose and the third parties, with consent and a record of it kept for 5 years (12D-106(a)(12)); sensitive data also covers inferences used to reveal or identify a listed category, national origin, neural data, a financial account number, account log-in or card number that, alone or with a required code, password or credential, gives access to the account, and government-issued identification numbers that the law does not require to be displayed publicly (12D-102).";
 		if (!cats.length) checks.push(chk("M03", "missing", "Add the categories first."));
 		else if (geoSold && geoBan.length) checks.push(chk("M03", "missing", "Selling precise geolocation data is prohibited in " + joinList(geoBan.map(function (st) { return st.n + " (" + st.geoBan + ")"; })) + "."));
 		else if (!sens.length) checks.push(chk("M03", "ok", "No sensitive category listed: the notice says no sensitive data is processed."));
@@ -1137,8 +1137,10 @@
 		checks.push(!usWith(s, "app").length ? chk("M11", "na", "No ticked state gives an appeal right.") : v(s, "usAppeal") ? chk("M11", "ok", "Make the appeal process conspicuously available and similar to the request process.") : chk("M11", "missing", "Say how people appeal."));
 		var ct = usWith(s, "contact");
 		checks.push(!ct.length ? chk("M12", "ok") : v(s, "ctrlEmail") ? chk("M12", "ok") : chk("M12", "missing", "Give an active email address or other online contact (" + usNames(ct) + ")."));
-		var dt = usWith(s, "date");
-		checks.push(!dt.length ? chk("M13", "ok") : v(s, "effective") ? chk("M13", "ok", "Shown as the date last updated" + (usWith(s, "mmyy").length ? "; " + usNames(usWith(s, "mmyy")) + " ask for the month and year" : "") + (usHas(s, "NJ") ? "; for New Jersey the date is also given as the effective date" : "") + ".") : chk("M13", "missing", "Give the date the notice was last updated (" + usNames(dt) + ")."));
+		/* NG-06 (S2): a state whose rules change by the notice's date (tp27: Delaware) needs the date too. No clock. */
+		var dt = usWith(s, "date"), dt27 = v(s, "effective") ? [] : usWith(s, "tp27");
+		checks.push(!dt.length && !dt27.length ? chk("M13", "ok") : v(s, "effective") ? chk("M13", "ok", "Shown as the date last updated" + (usWith(s, "mmyy").length ? "; " + usNames(usWith(s, "mmyy")) + " ask for the month and year" : "") + (usHas(s, "NJ") ? "; for New Jersey the date is also given as the effective date" : "") + ".") : chk("M13", "missing", (dt.length ? "Give the date the notice was last updated (" + usNames(dt) + ")." : "Give the notice its date.") +
+			(dt27.length ? " Without one it prints the " + usNames(dt27) + " rules in force until 31 December 2026 (categories of third parties, no access to inferences)." : "")));
 		var cg = usWith(s, "chg");
 		checks.push(!cg.length ? chk("M14", "na", "No ticked state requires it.") : v(s, "usChangeHow") ? chk("M14", "ok") : chk("M14", "missing", "Say how you notify material changes (" + usNames(cg) + ")."));
 		var lm = usWith(s, "llm");
@@ -1153,7 +1155,12 @@
 			checks.push(v(s, "usProfDecisions") && v(s, "usProfLogic") && v(s, "usProfUse") && v(s, "usProfEval") && v(s, "usProfEffects") ? chk("M20", "ok") :
 				chk("M20", "missing", "Colorado: give the decisions, the logic, how profiling is used with any human involvement, any evaluation and its outcome, and the benefits and consequences (Rule 9.03(A))."));
 		var tn = usWith(s, "teen");
-		if (tn.length && (usAnyRow(s, "sold") || usAnyRow(s, "ta") || usAnyRow(s, "prof"))) checks.push(chk("M21", "check", "Rules on minors: " + tn.map(function (st) { return st.n + ": " + st.teen + "."; }).join(" ")));
+		/* NG-06 (C4): New Hampshire bans the sale of a child's personal data from 1 January 2027 (RSA 507-H:6, I(e-1)); no question
+		   says whether a category is a child's data, so a sale in a notice dated from that day is a warning. */
+		var nhSale = usHas(s, "NH") && us27(s) && usAnyRow(s, "sold");
+		if (tn.length && (usAnyRow(s, "sold") || usAnyRow(s, "ta") || usAnyRow(s, "prof"))) checks.push(chk("M21", nhSale ? "warn" : "check",
+			(nhSale ? "New Hampshire prohibits selling a child's personal data since 1 January 2027 (RSA 507-H:6, I(e-1)), and you sell a category of personal data. The generator has no question on whether a category holds a child's data: make sure nothing you sell is the personal data of a child under 13. " : "") +
+			"Rules on minors: " + tn.map(function (st) { return st.n + ": " + st.teen + "."; }).join(" ")));
 		if (/^(employee|applicant|client)$/.test(v(s, "audience"))) checks.push(chk("M28", "missing", "The state consumer privacy laws other than California do not cover people acting in an employment or commercial context, so they do not apply to this audience. Untick Other US states, or write a separate notice for consumers."));
 		var later = usLater(s);
 		if (later.length) checks.push(chk("M23", "check", "Not yet in force on the notice date: " + later.map(function (st) { return st.n + " (" + fmtDate(st.eff) + ")"; }).join(", ") + ". The notice can cover them now; the duties apply from those dates."));
@@ -3025,8 +3032,11 @@
 	function cnShareFail(s) {
 		var recs = arr(s, "recipients"), oth = cnOthers(s), ab = cnAbroadRecs(s);
 		var names = function (l) { return joinList(l.map(function (r) { return v(r, "who") || "[recipient]"; })); };
+		/* NG-06 (S1): a joint processor is another personal information processor (PIPL Article 20). A blank answer fails. */
+		if (!no(s, "joint")) return yes(s, "joint") ? "you decide purposes and methods jointly with another personal information processor (PIPL Article 20)" : "the question on joint processing is not answered";
 		if (oth.length) return names(oth) + (oth.length > 1 ? " are other personal information processors" : " is another personal information processor") + " (PIPL Article 23)";
-		if (ab.length) return names(ab) + (ab.length > 1 ? " are" : " is") + " outside mainland China";
+		/* NG-06 (S4): cnPlace recognises listed places only, so the reason does not call the place foreign. */
+		if (ab.length) return names(ab) + ": the location given is outside mainland China, or is not one the generator recognises as mainland China";
 		if (yes(s, "cnAbroad")) return "personal information goes to recipients outside mainland China";
 		if (!recs.length) return yes(s, "cnNoRecip") && no(s, "cnAbroad") ? "" : "you have not confirmed that no one else receives the personal information and that none goes outside mainland China";
 		if (cnShareUnread(s)) return no(s, "cnSmallShare") ? "" : yes(s, "cnSmallShare") ? "you provide personal information to another personal information processor or outside mainland China" :
@@ -3036,7 +3046,7 @@
 	/* Article 6: the reasons why publishing the rules alone is not enough; empty when all conditions hold. */
 	function cnArt6Why(s) {
 		var acts = pnActs(s), why = [], sf = cnShareFail(s);
-		if (!acts.length || acts.some(function (a) { return !no(a, "cnSens"); }) || !no(s, "cnKids")) why.push("a purpose uses sensitive personal information, or the questions on sensitive personal information and on minors under 14 are not all answered No (Articles 6 and 7)");
+		if (!acts.length || acts.some(function (a) { return !no(a, "cnSens"); }) || !no(s, "cnKids")) why.push("a purpose uses sensitive personal information, or the questions on sensitive personal information and on minors under 14 are not all answered No: Article 6 does not cover sensitive personal information (Articles 6 and 7)");
 		if (!yes(s, "cnSmallNeed")) why.push("you have not confirmed that all the personal information is necessary to provide your products or services (Article 6(1))");
 		if (sf) why.push(sf + " (Article 6(2))");
 		if (!no(s, "cnSmallPublic")) why.push("you make personal information public, or have not answered that question (Article 6(2))");
@@ -3046,6 +3056,13 @@
 	function cnPlace(w) {
 		if (/\b(hong ?kong|kowloon|macao|macau|taiwan|taipei|kaohsiung)\b/i.test(w)) return false;
 		return /\b(mainland|china|prc|beijing|shanghai|shenzhen|guangzhou|hangzhou|chengdu|tianjin|wuhan|nanjing|suzhou|chongqing|xiamen|dalian|qingdao)\b/i.test(w);
+	}
+	/* NG-06 (S4): a location that reads as mainland China but names more than one place ("Shanghai and Singapore"),
+	   or has a comma-separated part that is neither a listed place nor a province. Used for a line in Z25 only. */
+	function cnMulti(w) {
+		if (/\b(and|or|plus)\b|[&+\/;]/i.test(w)) return true;
+		return w.split(",").some(function (p) { return /\S/.test(p) && !cnPlace(p) &&
+			!/^\s*(anhui|fujian|gansu|guangdong|guangxi|guizhou|hainan|hebei|heilongjiang|henan|hubei|hunan|inner mongolia|jiangsu|jiangxi|jilin|liaoning|ningxia|qinghai|shaanxi|shandong|shanxi|sichuan|tibet|xinjiang|yunnan|zhejiang)( province)?\s*$/i.test(p); });
 	}
 	function cnLaw(s, a) { return cnTrim(v(a, "cnLaw") || "[the law or administrative regulation]"); }
 	function cnRightsWay(s) { return v(s, "rightsContact") || (inReg(s, "in") ? v(s, "inLink") : "") || v(s, "ctrlEmail"); }
@@ -3093,6 +3110,8 @@
 	function cnShareBody(s) {
 		var b = [], all = arr(s, "recipients"), o = cnOthers(s), e = cnEntrusted(s), nr = cnNoRole(s);
 		if (!all.length) return [{ k: "p", x: yes(s, "cnNoRecip") && cnSmall(s) && !cnArt6Why(s).length ? "We do not provide your personal information to other personal information processors, no service provider processes it for us, and we do not make it public (CAC and MPS Order No. 25, Article 6(2))." :
+			/* NG-07 (R1): the notice names a joint processor (PIPL Article 20), so the sentence excepts it. */
+			yes(s, "cnNoRecip") && yes(s, "joint") ? "Apart from " + (v(s, "jointWho") || "the organisation we decide purposes and methods with") + ", we do not provide your personal information to other processors, and no service provider processes it for us." :
 			yes(s, "cnNoRecip") ? "We do not provide your personal information to other processors, and no service provider processes it for us." :
 			"[List the recipients, including service providers that process personal information for you, or confirm in the China section that there are none.]" }];
 		if (o.length) {
@@ -3359,8 +3378,8 @@
 		if (yes(s, "publicBody")) checks.push(chk("Z17", "warn", "State organs, and organisations authorised by law to manage public affairs, follow Articles 33 to 37: notice duties with exceptions (Article 35) and storage in China (Article 36). This generator does not model them."));
 		/* Z24, Z26: CAC and MPS Order No. 25 (NG-05) */
 		var small = cnSmall(s);
-		if (small) checks.push(chk("Z24", "check", "You answered that you process the personal information of fewer than 100,000 people in mainland China: CAC and MPS Order No. 25 (in force 1 September 2026) applies. Your rules need at least your name, the department or person that handles requests to exercise rights with contact details, and the purposes, processing methods, categories and retention periods (Article 4): rows Z01, Z04, Z06 and Z10 cover them. Sensitive personal information gets no relief: the rules give its necessity and its impact on people, and you obtain separate consent (Article 7). Personal information of minors under 14 still needs dedicated rules (Article 4). Not modelled: unified rules published by a park or property manager (Article 5), deletion when you stop the product or service, the five-yearly audit, the impact assessment form, incident notices, certification and penalties (Articles 12 to 21)."));
-		if (small && yes(s, "cnSmallPlatform")) checks.push(chk("Z26", "check", "Order No. 25, Article 8: you need no rules and no notice of your own while all three hold: you process personal information only through the platform and provide none to processors outside it; the platform has published processing rules for your activity and agreed rights and duties with you; you have declared that you follow those rules, the processing is necessary for your products or services, and it stays within their purposes, methods and categories. The platform's compliance audit and impact assessment then cover you. Beyond those limits you need your own rules, notice, audit and assessment, and this notice is those rules." +
+		if (small) checks.push(chk("Z24", "check", "You answered that you process the personal information of fewer than 100,000 people in mainland China: CAC and MPS Order No. 25 (in force 1 September 2026) applies. Your rules need at least your name, the department or person that handles requests to exercise rights with contact details, and the purposes, processing methods, categories and retention periods (Article 4): rows Z01, Z04, Z06 and Z10 cover them. Sensitive personal information gets no relief: the rules give its necessity and its impact on people, and you obtain separate consent (Article 7). Personal information of minors under 14 still needs dedicated rules (Article 4). Not modelled: unified rules published by a park or property manager (Article 5), consent by voluntarily providing the information needed (Article 7) and the rights mechanism (Article 11), deletion when you stop the product or service, the five-yearly audit, the impact assessment form, incident notices, certification and penalties (Articles 12 to 21)."));
+		if (small && yes(s, "cnSmallPlatform")) checks.push(chk("Z26", "check", "Order No. 25, Article 8: you need no rules and no notice of your own while all three hold: you process personal information only through the platform and provide none to processors outside it; the platform has published processing rules for your activity and agreed rights and duties with you; you have declared that you follow those rules, the processing is necessary for your products or services, and it stays within their purposes, methods and categories. Where the platform has carried out a compliance audit and an impact assessment that cover your processing on the platform, you need not repeat them. Beyond those limits you need your own rules, notice, audit and assessment, and this notice is those rules." +
 			(oth.length || cnAbroadRecs(s).length || yes(s, "cnAbroad") ? " You list recipients that are other processors or outside mainland China: check the first condition." : "")));
 		/* Delivery */
 		delivery.push(chk("Z18", "check", "Give the notice before processing, prominently. Publish these rules together in one prominent place that is easy to access, consult and save (Article 17; Regulations Article 21)."));
@@ -3375,10 +3394,24 @@
 		if (sens.length || cnAdmDecides(s) || oth.length || cnEntrusted(s).length || yes(s, "cnAbroad")) delivery.push(chk("Z23", "check", "Carry out a personal information protection impact assessment beforehand, and keep the report and records for at least three years (Articles 55 and 56)."));
 		if (small) {
 			var a6 = cnArt6Why(s);
-			delivery.push(chk("Z25", "check", a6.length ? "Order No. 25, Article 6 does not apply on your answers: " + a6.join("; ") + ". Give the notice to each person before processing, as row Z18 says." :
+			/* NG-06. C1: the California and US states sections have lists of their own, which the Article 6(2) test does not
+			   read (the other laws share the recipients list). C2: z07 holds what row Z07 still asks. S4: cnMulti. */
+			var z25disc = (inReg(s, "ca") && caCats(s).some(function (r) { return yes(r, "sold") || yes(r, "shared") || yes(r, "past12"); })) ||
+				(inReg(s, "us") && (usAnyRow(s, "shared") || usAnyRow(s, "sold")));
+			/* NG-07 (R2): the other laws share the recipients list for recipients, but keep transfer lists and, for Canada,
+			   related organisations of their own, which the Article 6(2) test does not read. */
+			var z25own = [["eu", "transfers", "the EU GDPR"], ["uk", "ukTransfers", "the UK GDPR"], ["ch", "chAbroad", "the Swiss FADP"], ["br", "brTransfers", "Brazil"], ["can", "canAbroad", "Canada"], ["in", "inAbroad", "India"],
+				["jp", "jpAbroad", "Japan"], ["kr", "krAbroad", "South Korea"], ["sg", "sgAbroad", "Singapore"], ["au", "auAbroad", "Australia"], ["za", "zaAbroad", "South Africa"]]
+				.filter(function (x) { return inReg(s, x[0]) && (yes(s, x[1]) || (x[0] === "can" && ((canQc(s) && yes(s, "canOutQc")) || (canFed(s) && yes(s, "canRelated"))))); }).map(function (x) { return x[2]; });
+			var z25multi = recs.filter(function (r) { var w = v(r, "where"); return !!w && cnPlace(w) && cnMulti(w); });
+			var z25more = !z25multi.length ? "" : " " + joinList(z25multi.map(function (r) { return v(r, "who") || "[recipient]"; })) + ": the location given names more than one place, or has a part the generator does not recognise. It is read as mainland China because one part is: check that every place is in mainland China, because a recipient outside it fails Article 6(2).";
+			delivery.push(chk("Z25", "check", (a6.length ? "Order No. 25, Article 6 does not apply on your answers: " + a6.join("; ") + ". Give the notice to each person before processing, as row Z18 says." :
 				"Order No. 25, Article 6: its conditions are met on your answers, so publishing these rules is enough as the notice. Draw attention to them with bold type, a larger font or a different colour, and keep them easy to consult and save. Offline, post them prominently at your premises; online, use the service agreement, a pop-up in the app or a notice on the website (Article 4)." +
 				(recs.length ? " The rules must also say expressly that you do not provide personal information to other personal information processors and do not make it public (Article 6(2)). The generator does not print that sentence next to a list of recipients: add it yourself, for example \"Apart from the service providers named above, which process personal information for us, we do not provide your personal information to other personal information processors, and we do not make it public.\"" :
-				" The notice says so expressly, as Article 6(2) requires.")));
+				" The notice says so expressly, as Article 6(2) requires.") +
+				(z07.length ? " Row Z07 asks you to check whether a purpose uses sensitive personal information: settle that first, because Article 6 does not cover sensitive personal information." : "") +
+				(z25disc ? " Another section of this notice lists disclosures to third parties: make sure the Article 6(2) statement is true for people in mainland China." : "") +
+				(z25own.length ? " Your answers for " + joinList(z25own) + " record a transfer, a disclosure or related organisations of their own, which this row does not read: make sure the Article 6(2) statement is true for people in mainland China." : "")) + z25more));
 			delivery.push(chk("Z27", "check", "On a merger, division, dissolution or bankruptcy, tell people the name and contact details of whoever receives the personal information: by a notice posted prominently at your premises or by text message; for your own online product or service, also by a pop-up notice in it; on a platform, by a notice on your seller page or mini program. Publish it at least 30 working days in advance and keep it public for at least 30 working days (Order No. 25, Article 9; PIPL Article 22)."));
 		}
 		return { checks: checks, delivery: delivery };
@@ -3956,7 +3989,7 @@
 		checks.push(/japan|\u65e5\u672c/i.test(v(s, "languages")) ? chk("T16", "check", "This generator writes English. Check the Japanese version.") :
 			chk("T16", "warn", "The APPI sets no language, but the information must be in a state people can know (Article 32): for people in Japan that normally means Japanese. This generator writes English only."));
 		checks.push(chk("T17", yes(s, "jpKids") ? "warn" : "check", (yes(s, "jpKids") ? "You handle children's personal information. " : "") + "Under the current law, where a minor cannot judge the consequences of consenting, get consent from a parent or legal representative (Guidelines 2-16). The 2026 amendment, not yet in force, adds rules for people under 16. Not modelled."));
-		checks.push(chk("T18", "check", "The 2026 amendment (Act No. 56 of 2026, promulgated 17 July 2026) takes effect on a date set by Cabinet Order within two years: it adds rules for people under 16 and for \"specified biometric personal information\" (new Article 16(5)), and changes the rules on statistics and AI development, entrusted processing and breach notices. Its penalty provisions apply from 17 January 2027, six months after promulgation (Supplementary Provisions, Article 1). Review the notice, and these rows, when the Cabinet Order, Rules and guidelines are published."));
+		checks.push(chk("T18", "check", "The 2026 amendment (Act No. 56 of 2026, promulgated 17 July 2026) takes effect on a date set by Cabinet Order within two years: it adds rules for people under 16 and for \"specified biometric personal information\" (new Article 16(5)), and changes the rules on statistics and AI development, entrusted processing and breach notices. Its penalty provisions apply from 17 January 2027, six months after promulgation (Supplementary Provisions, Article 1, item (iii)). Review the notice, and these rows, when the Cabinet Order, Rules and guidelines are published."));
 		if (yes(s, "publicBody")) checks.push(chk("T19", "warn", off ? "A public body outside Japan is not an administrative organ under Article 2(11). Check whether it handles the personal information of people in Japan as a business in connection with goods or services provided to them (Articles 16(2), 171)." :
 			"Japanese administrative organs, local governments and most incorporated administrative agencies follow Chapter 5 (Articles 60 to 129), not this notice. Legal persons in Annex 2 and some local incorporated administrative agencies follow the business rules, but Articles 32 to 39 do not apply to them (Article 58). This generator does not model public bodies."));
 		/* Personal related information (Article 31; review R10). */
@@ -8692,6 +8725,8 @@
 			blocks.push({ k: "p", x: "Nobody covered by this policy places on the market, puts into service or uses an AI system for any practice prohibited by Article 5 AI Act:" });
 			var a5eff = v(s, "effective");
 			blocks.push({ k: "ul", items: D.ART5.map(function (x) { return a5eff && a5eff < "2026-12-02" && /^\((ba|bb)\)/.test(x) ? x + " (from 2 December 2026)" : x; }) });
+			/* NG-06 (C9): the limits of points (ba) and (bb), Article 5(1a) and (1b), paraphrased. NG-07 (R3): point (1a)(a)(ii) in full. */
+			blocks.push({ k: "p", x: "Points (ba) and (bb) apply within the limits of Article 5(1a) and (1b): placing such a system on the market or putting it into service is prohibited only where that generation or manipulation is its intended purpose, or a reasonably foreseeable and reproducible outcome of its design, training, architecture, capabilities or user-facing functions, without significant technical modification, where the system lacks reasonable and adequate safeguards to reliably prevent it and to correct observed or reported misuse; use is prohibited only where the deployer uses the system for that purpose; and under point (ba) a change that does not increase the exposure of intimate parts or alter the nature of sexually explicit activities is not manipulation." });
 			var extra = lines(v(s, "extraBans"));
 			if (extra.length) { blocks.push({ k: "p", x: org + " also prohibits:" }); blocks.push({ k: "ul", items: extra }); }
 			blocks.push({ k: "h2", x: n++ + ". Approved tools and new uses" });
