@@ -2545,6 +2545,8 @@
 
 	var AIA_ART27_URL = "https://eur-lex.europa.eu/eli/reg/2024/1689/oj";
 	var EDPB_REC_01_2020_URL = "https://www.edpb.europa.eu/our-work-tools/our-documents/recommendations/recommendations-012020-measures-supplement-transfer_en";
+	var EDPB_STATEMENT_3_2026_URL = "https://www.edpb.europa.eu/documents/statement/statement-32026-on-use-of-other-model-clauses_en";
+	var EC_SCC_QA_URL = "https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/new-standard-contractual-clauses-questions-and-answers-overview_en";
 	var NIST_AI_600_1_URL = "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf";
 	var OWASP_LLM_URL = "https://genai.owasp.org/llm-top-10/";
 	var MITRE_ATLAS_URL = "https://atlas.mitre.org/";
@@ -3142,8 +3144,12 @@
 		{
 			key: "map",
 			title: "Step 1: Know your transfer",
-			intro: "Map the transfer, including onward transfers and remote access. Remote access from a third country is a transfer. Check that the data transferred is adequate, relevant and limited to what is necessary. An importer that received the data under Module 1, 2 or 3 of the 2021 standard contractual clauses can rely on the model clauses of the Council of Europe or of the Ibero-American Data Protection Network (RIPD) for its onward transfers, in the module that matches the parties' roles, where those clauses have one (EDPB Statement 3/2026 of 10 November 2026; the Commission's questions and answers on the clauses, question 34). It keeps all its duties under the 2021 clauses, Clauses 11(e) and 13(b) included, and a recipient that transfers the data further on the basis of adequacy should do so only to a country covered by a Commission adequacy decision.",
-			sources: [{ label: "EDPB Recommendations 01/2020", url: EDPB_REC_01_2020_URL }],
+			intro: "Map the transfer, including onward transfers and remote access. Remote access from a third country is a transfer. Check that the data transferred is adequate, relevant and limited to what is necessary. An importer that received the data under Module 1, 2 or 3 of the 2021 standard contractual clauses can rely on the model clauses of the Council of Europe or of the Ibero-American Data Protection Network (RIPD) for its onward transfers, on the conditions set in EDPB Statement 3/2026 of 10 November 2026 and in question 34 of the Commission's questions and answers on the clauses: the module that matches the parties' roles, where those clauses have one (the RIPD clauses have none for processor to processor); annexes completed with Annex I.B of the 2021 clauses in mind, purpose limitation and the higher protection of sensitive data kept; and all its duties under the 2021 clauses kept, Clauses 11(e) and 13(b) included. A recipient that transfers the data further on the basis of adequacy under those clauses should do so only to a country that also has a Commission adequacy decision.",
+			sources: [
+				{ label: "EDPB Recommendations 01/2020", url: EDPB_REC_01_2020_URL },
+				{ label: "EDPB Statement 3/2026", url: EDPB_STATEMENT_3_2026_URL },
+				{ label: "Commission SCC questions and answers, question 34", url: EC_SCC_QA_URL }
+			],
 			questions: [
 				{ id: "name", type: "text", label: "Transfer name (importer and service)" },
 				{ id: "tiaExporterRole", type: "select", label: "Your role as exporter", options: ["Controller", "Processor"] },
@@ -3160,7 +3166,11 @@
 		{
 			key: "tool",
 			title: "Step 2: Identify the transfer tool",
-			intro: "An adequacy decision first; otherwise an Article 46 safeguard. The Article 49 derogations are exceptions, interpreted restrictively, and not suited to regular or systematic transfers. The EDPB and the Commission address the Council of Europe and RIPD model clauses only for an importer's onward transfers of data it received under the 2021 standard contractual clauses; for the transfer out of the EEA, the 2021 clauses remain the standard contractual clauses (EDPB Statement 3/2026 of 10 November 2026).",
+			intro: "An adequacy decision first; otherwise an Article 46 safeguard. The Article 49 derogations are exceptions, interpreted restrictively, and not suited to regular or systematic transfers. The EDPB and the Commission recognise the Council of Europe and RIPD model clauses only for an importer's onward transfers of data it received under the 2021 standard contractual clauses; for the transfer out of the EEA, the 2021 clauses remain the standard contractual clauses (EDPB Statement 3/2026 of 10 November 2026; the Commission's questions and answers on the clauses, question 34).",
+			sources: [
+				{ label: "EDPB Statement 3/2026", url: EDPB_STATEMENT_3_2026_URL },
+				{ label: "Commission SCC questions and answers, question 34", url: EC_SCC_QA_URL }
+			],
 			questions: [
 				{ id: "tiaTool", type: "select", label: "Which tool does the transfer rely on?", options: TRANSFER_SAFEGUARDS },
 				{ id: "tiaDpfScope", type: "select", label: "Does the recipient's Data Privacy Framework certification cover this type of data (for example HR data) and is it active?", options: ["Yes", "No", "Not checked"],
