@@ -99,7 +99,7 @@
 
 	   The order matters and is set by the data, not by intuition. Within the
 	   1bn to 100bn band the median index for the five best evidenced violation
-	   types runs from 0.000028 to 0.00015, a spread of about five times. Moving
+	   types runs from 0.000027 to 0.00015, a spread of about five times. Moving
 	   from the 1m to 100m band to the 10bn plus band moves the median from
 	   0.0098 to 0.000057, a factor of about a hundred and seventy. Size is
 	   therefore the control worth protecting, so the ladder drops the sector
@@ -313,7 +313,7 @@
 			if (peers.droppedType) {
 				h += "That costs less than it sounds: once organisations of a similar size are compared with each other, "
 					+ "the violation type moves the index far less than size does. In the 1bn to 100bn band the five best evidenced "
-					+ "categories span about five times, from 0.0028% to 0.015% of turnover, while moving across the size range moves "
+					+ "categories span about five times, from 0.0027% to 0.015% of turnover, while moving across the size range moves "
 					+ "the median about a hundred and seventy times. That is why the band is protected first.";
 			}
 			h += "</div>";
