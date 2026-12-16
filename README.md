@@ -28,6 +28,7 @@ nav collapse and the assessment dropdown).
 | `gdpr-fines-analytics.html` | GDPR Fines Analytics. Build your own chart of every published fine: measure (count, total, average, median), group by country, sector, authority, violation type, GDPR Article or year, optionally split by a second dimension, filter by search, country, sector, violation type and year. Bar, column, donut and line charts, a linear or log scale for money, a data table, PNG and CSV download, and a Copy link button that reopens the exact view (the state lives in the URL hash). Data is the enforcement tracker's case list (3,275 decisions to 3 Sept 2026), rebuilt with `Claude outputs/fines-analytics-build/`. No state. | `pages/gdpr-fines-analytics/` : `analytics.js`, `analytics-data.js`, `analytics.css`, `chart.umd.min.js` (Chart.js 4.5.1, MIT, self-hosted so nothing third-party loads) |
 | `notice-generators.html` | Notice and policy generators (12 and 13 November 2026): a privacy notice for four audiences under the GDPR (Articles 12 to 14 and WP260) and, when ticked, the UK GDPR, the Swiss FADP, Brazil's LGPD, Canada's PIPEDA with the Quebec, Alberta and British Columbia laws, India's DPDP Act, China's PIPL, Japan's APPI, South Korea's PIPA, Singapore's PDPA, Australia's Privacy Act, South Africa's POPIA, the California CCPA and the consumer privacy laws of 22 other US states; an AI transparency notice (Article 50 AI Act and the Commission guidelines C(2026) 7702, plus Articles 26(7), 26(11) and 86), a data protection policy template built from the 71 GDPR Readiness activities, and an AI policy template with an optional responsible AI statement. Each output carries a completeness check citing its source row. Live preview, Save/Load/Clear/Forget in localStorage key `ng-v1`, downloads as HTML or Markdown, print to PDF. Built from `Claude outputs/notice-generators-build/`; rules in the project doc `claude/notice-generators-matrix.md`. | `pages/notice-generators/` : `ng.css`, `ng-data.js`, `ng.js`; also loads `pages/gdpr-readiness/readiness-data.js` read only |
 | `my-asteroids-game.html` | Asteroids game, keyboard and touch. | `pages/my-asteroids-game/` |
+| `office-day.html` | Office Day, a privacy game (16 December 2026, GAME-01): the player is the office privacy lead, shrunk to thumb size on a giant desk, and decides situations on a privacy desk (17 situations in six slots, a breach and an inspection letter) and an AI office (six situations, a scene of its own), with one or two phishing visitors a day. The order of the choices on a card is drawn anew every day. Each card shows the rule, its source (the fines study guide, Practical Privacy, Practical AI Act Advice or a digest) and, on the privacy desk, the figures of the fines study guide. Two worlds (desk and data), hints, two colleagues to ask, read aloud with a local browser voice only, autosave in four local storage entries (`officeDay.save.v1`, `.last.v1`, `.settings.v1`, `.seen.v1`), listed in both notices. The game runs in a frame, `pages/office-day/game.html` (noindex, no PWA block on purpose), so that the template's styles and the game's do not touch; the page around it carries the site chrome. Built files: edit the sources in `Claude outputs/office-day-build/` and run `build_office_day.py`, then `apply_seo.py`; raise `V` in the builder with every release. Doc: `claude/office-day-game.md`. | `pages/office-day/` : `game.html`, `office-day.js`, `office-day.css`, `office-day-page.css`, `office-day-page.js`, Baloo 2 (`baloo-2-latin-wght-normal.woff2`, `OFL.txt`); image `images/office-day.jpg` |
 
 ### Reference pages (written content, no state)
 
@@ -49,7 +50,9 @@ Fines Dashboard and Risk Matrix; AI holds AI Act Advice, AI Act Digest and AI Ri
 Cookie Compliance holds Cookie Digest and Cookie Scanner. The current page's topic and entry
 are marked active. Below 736px `main.js` now always collapses the header into the Menu
 panel, where each topic lists its pages inline, because the dropdowns open on hover. The
-Asteroids game is reachable from the home page Portfolio menu and the sitemap only. The home
+Asteroids game is reachable from the home page Portfolio menu and the sitemap only. Office Day
+is the last entry of the Privacy menu since 16 December 2026 (NAV-06), and has a home page tile
+and an entry under Other in the Portfolio menu (HOME-07). The home
 page sidebar's Portfolio submenu is grouped the same way (Privacy, AI, Cookie Compliance,
 Other) with the three digests added; the page sections themselves are unchanged.
 
@@ -267,7 +270,7 @@ order after a rebuild) and, one per pass, `source-verification-2026-09.md`,
   builders, the two crosswalk builders and the notice generators' `build_page.py`. It is idempotent,
   checks before writing that every sitemap page is in its table, and leaves the sitemap `lastmod`
   dates alone (`--lastmod page.html[=YYYY-MM-DD]` sets one on purpose). Brought up to date on
-  16 November 2026 (SEO-01): 21 pages, as in the sitemap; 22 since the privacy crosswalk was added the same day (NAV-05).
+  16 November 2026 (SEO-01): 21 pages, as in the sitemap; 22 since the privacy crosswalk was added the same day (NAV-05), 23 with Office Day (GAME-01, 16 December 2026).
 
 ## Homepage portfolio menu: required behaviour
 

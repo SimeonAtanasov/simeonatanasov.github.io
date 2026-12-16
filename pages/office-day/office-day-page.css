@@ -1,0 +1,75 @@
+/* Office Day, the page around the game. The game itself is pages/office-day/game.html in the frame below. */
+.od-frame-wrap {
+	position: relative;
+	margin: 0 0 2.5em 0;
+	border-radius: 0.6em;
+	overflow: hidden;
+	background: #24160f;
+	box-shadow: 0 0.6em 2em rgba(0, 0, 0, 0.35);
+}
+.od-frame {
+	display: block;
+	width: 100%;
+	height: 760px;
+	height: clamp(500px, calc(100vh - 6.5em), 880px);
+	border: 0;
+}
+.od-frame-wrap noscript p {
+	margin: 0;
+	padding: 2em;
+	color: #fff4dc;
+}
+/* The game's Full button asks for the whole window. Below the cookie banner (10020), above everything else. */
+html.od-filled, html.od-filled body {
+	overflow: hidden;
+}
+.od-frame-wrap.filled {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 10010;
+	margin: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+.od-frame-wrap.filled .od-frame {
+	height: 100%;
+}
+/* The site's Ask and Top buttons, while they lie over the game (set by office-day-page.js). */
+.sa-launch.od-aside, .site-top.od-aside {
+	visibility: hidden;
+	pointer-events: none;
+}
+.od-keys {
+	width: 100%;
+	margin: 0 0 2em 0;
+	border-collapse: collapse;
+}
+.od-keys th, .od-keys td {
+	padding: 0.45em 0.9em 0.45em 0;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+.od-keys th {
+	white-space: nowrap;
+	font-weight: 600;
+	color: #ffffff;
+}
+@media screen and (max-width: 736px) {
+	.od-frame-wrap {
+		margin-left: -2em;
+		margin-right: -2em;
+		border-radius: 0;
+	}
+	.od-frame {
+		height: calc(100vh - 3.5em);
+		height: calc(100dvh - 3.5em);
+		min-height: 440px;
+	}
+	.od-keys th {
+		white-space: normal;
+	}
+}

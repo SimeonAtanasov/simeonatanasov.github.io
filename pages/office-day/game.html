@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Day, the game frame</title>
+<!-- The game runs in this frame so that the site template's styles and the game's do not touch each other.
+     The page people visit, and the only one search engines should list, is office-day.html. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.simeonatanasov.com/office-day.html">
+<link rel="stylesheet" href="office-day.css?v=1">
+</head>
+<body>
+
+<header class="hud">
+  <div class="brand">Office Day</div>
+  <div class="pill clock" id="clock" aria-label="Time of day">09:00</div>
+  <div class="meters">
+    <div class="meter" id="m-trust" title="Trust"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17S2.5 12.4 2.5 7.4A3.9 3.9 0 0 1 10 5.9a3.9 3.9 0 0 1 7.5 1.5C17.500 12.4 10 17 10 17z" fill="#ef6a4c" stroke="#3b2418" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="ml">Trust</span><span class="bar"><i></i></span><b>60</b></div>
+    <div class="meter" id="m-risk" title="Risk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500 18 16.500H2z" fill="#f2b632" stroke="#3b2418" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8v4" stroke="#3b2418" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1" fill="#3b2418"/></svg><span class="ml">Risk</span><span class="bar"><i></i></span><b>25</b></div>
+    <div class="meter" id="m-att" title="Regulator attention"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.500 10S5 4.500 10 4.500 18.500 10 18.500 10 15 15.500 10 15.500 1.500 10 1.500 10z" fill="#fff" stroke="#3b2418" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.800" fill="#2fa7a0" stroke="#3b2418" stroke-width="1.4"/></svg><span class="ml">Regulator</span><span class="bar"><i></i></span><b>10</b></div>
+  </div>
+  <div class="btns">
+    <button class="tbtn" id="flip" type="button" aria-pressed="false">Flip world</button>
+    <button class="tbtn" id="read" type="button" aria-pressed="false">Read: off</button>
+    <button class="tbtn" id="mute" type="button" aria-pressed="false">Sound: on</button>
+    <button class="tbtn" id="restart" type="button">Restart</button>
+    <button class="tbtn" id="reset" type="button">Reset</button>
+    <button class="tbtn" id="fill" type="button" aria-pressed="false" hidden>Full</button>
+  </div>
+</header>
+
+<main class="stage">
+  <canvas id="c" aria-label="Top-down view of a giant desk"></canvas>
+  <div class="tasks" id="tasks" aria-live="polite"></div>
+  <button class="jumpbtn" id="jump" type="button" aria-label="Jump, then press again in the air to fly">Jump</button>
+  <button class="actbtn" id="act" type="button" hidden>Ask</button>
+  <div class="overlay" id="overlay">
+    <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="card-title" tabindex="-1">
+      <button class="mini" type="button" data-read aria-pressed="false">Read aloud</button>
+      <div class="eyebrow">A tiny privacy adventure</div>
+      <h1 id="card-title">Office Day</h1>
+      <div class="say"><span class="inka" data-inka></span><p>Bad news: the new data minimisation machine works. Worse news: it minimised you. I am Inka, the date stamp. I have seen every deadline on this desk since 1998.</p></div>
+      <p>You are the office privacy lead, now the size of a thumb, and the working day has not stopped. There are two places to work: the privacy desk and the AI office. In each, six situations are waiting. Take them in any order, and when all six are done a letter from the regulator closes the day. On the privacy desk the situations change from one day to the next.</p>
+      <div class="row" id="start-row" style="margin-bottom:12px"><button class="primary" id="start" type="button" data-level="privacy">Privacy desk</button><button class="primary" id="start-ai" type="button" data-level="ai" style="background:#5b6fb5">AI office</button></div>
+      <p class="note" id="save-note">Your progress is saved in this browser only, on this device.</p>
+      <ul>
+        <li><strong>Run</strong> to each situation when you are ready: arrow keys or WASD, or tap where you want to go. There is no timer and the six situations wait for you, so play around on the desk first if you like. Only the visitor gives up after a while. Run off one edge of the desk and you come back in on the opposite side. <strong>Space</strong> jumps; press it again in the air to fly for a few seconds.</li>
+        <li><strong>Flip worlds</strong> with F: the desk you can see, and the data you cannot. Look at the data before you decide and you get a clue.</li>
+        <li><strong>Decide.</strong> Each choice moves trust, risk and the regulator's attention. What you leave unfixed comes back in the afternoon.</li>
+        <li><strong>Stuck?</strong> Ask Inka for a hint in any decision, or walk up to the privacy expert or the manager and press E to hear their advice.</li>
+        <li><strong>Play.</strong> E also drinks the coffee, rings the bell, clicks the mouse, launches the paper planes and eats the cookie. Paper clips can be kicked. The camera blurs whoever it films.</li>
+      </ul>
+      <p class="note">The rules and figures are real: the figures and most of the privacy rules come from a study of the 3,461 fines on the GDPR Enforcement Tracker's list of 3 December 2026, the other rules from Practical Privacy, Practical AI Act Advice and the digests on this site. The desk, the people and Inka are invented.</p>
+    </div>
+  </div>
+  <div class="overlay" id="ask" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="ask-title" style="max-width:430px">
+      <h2 id="ask-title">Restart the day?</h2>
+      <p id="ask-text">Everything you did today is lost, and the saved game is replaced by the new day.</p>
+      <div class="row"><button class="primary" id="ask-yes" type="button">Restart</button><button class="ghost" id="ask-no" type="button">Keep playing</button></div>
+    </div>
+  </div>
+</main>
+
+<footer class="hint" id="hint" aria-live="polite"><span class="inka" data-inka></span><span id="foot"><span class="long">Arrow keys or WASD to run, or tap where you want to go. Space jumps, and again in the air to fly. F flips worlds. E asks a colleague, drinks the coffee or rings the bell. In a decision: 1, 2, 3, or H for a hint.</span><span class="short">Tap where you want to go. Jump twice to fly. The green button talks, drinks and rings.</span></span></footer>
+
+<script src="office-day.js?v=1"></script>
+</body>
+</html>
