@@ -3,6 +3,8 @@
 
 /* ---------- Content. Every rule and figure comes from the fines study guide (3,461 fines, GDPR Enforcement Tracker list of 3 December 2026),
    Practical Privacy, Practical AI Act Advice or, where a card's src says so, one of the three digests.
+   The Cyber bureau adds the GDPR and the NIS2 Directive as read on EUR-Lex on 16 December 2026, and each of its cards names the real
+   case its scene was built from (real): only what the official source says, as recorded in the source register of that day.
    Inka's quips are jokes, not rules; her hints only ask questions; her facts (fact) repeat a rule or a figure of the same card and add nothing to it. Each desk object (slot) holds several situations; a day draws one per slot. ---------- */
 var NPCS={
   expert:{name:"Privacy expert",hello:"Easy. I have had worse days than being three centimetres tall. Show me what you have got.",none:"Nothing open. Good. Let the coffee go cold in peace."},
@@ -545,10 +547,385 @@ ai:{
     hint:"Could you list, right now, every AI system this company uses?",
     expert:"Answer on time and in full. The inventory is the backbone: which systems, what for, who oversees them, which documents you hold from the provider.",
     manager:"Whatever we send goes out under my name. Make sure every line of it is true."}
+},
+cyber:{
+  name:"Cyber bureau",about:"Security situations built on real cases. The case and its official source are named after your decision",
+  intro:"Six lamps are lit on the console, one for each station. Each is a case that waits for you, so take them in any order.",
+  link:["Open the assessment tools","https://simeonatanasov.com/privacy-ai-assessment.html"],
+  notes:["24 H","72 H"],desk:"#6f8798",expert:"Archivist",manager:"Duty officer",here:"On the console",back:"Back to the console",
+  hello:"That tiny thing in the teal overalls is you. Mind the stamps.",
+  slots:[
+  {id:"request",prop:"intercom",at:[5,3],who:"The red phone",vars:[
+    {key:"threats",short:"Respond",dshort:"Unhandled warnings: 5 days",pattern:"Outside attack through missing basics",median:49000,title:"Restart and see",
+     call:"The red phone is ringing. Nobody rings the red phone to say that things are fine.",
+     text:"The red phone rings. It is your antivirus provider: for five days its tool has flagged threats on nine of your servers, and nobody has handled them. The server team has an answer ready: restart the nine servers tonight and see whether the warnings stop. It is Thursday evening, and the people who know the incident plan have gone home.",
+     data:"Servers with unhandled threat warnings: 9. First warning: 5 days ago. Incident declared: no. Last time the incident plan was practised: never.",
+     options:[
+      {grade:"good",label:"Call it an incident now. Isolate the nine servers, bring in the response team tonight, and find out how far it has spread before anything is restarted.",
+       out:"The nine servers come off the network. The response team finds an intruder who has been inside for weeks and was hours from the last step. It is a long night, and it is the cheap version of this story.",fx:{trust:8,risk:-8,att:2}},
+      {grade:"part",label:"Restart them, and open a ticket for the security team for the morning.",
+       out:"The warnings stop, because the servers are busy starting up. By morning they are back, on eleven servers. The ticket is number 214 in the queue.",fx:{risk:9}},
+      {grade:"bad",label:"Restart the servers and see. No need to wake anyone.",
+       out:"The warnings stop for an hour. A restart removes nothing: the intruder's access is in the accounts, not in the memory. At one in the morning the ransomware runs everywhere at once.",fx:{trust:-12,risk:16,att:8},flag:true}],
+     quip:{good:"You woke people up. They will forgive you. Around Tuesday.",part:"Ticket number 214. The intruder does not use the ticket system. I checked.",bad:"Turn it off and on again. The attacker did. It worked fine for him."},
+     rule:"A warning that repeats for days is an incident until somebody has shown that it is not. Declare it, isolate, and bring in the people whose job it is. Under NIS2 a significant incident then needs an early warning to the national response team or the authority within 24 hours of becoming aware of it.",
+     stat:"190 fines on the list are for outside attacks that got in through a missing basic, and warnings that were ignored are a root cause in 8 of them. Median fine EUR 49,000.",
+     src:"Fines study guide, pattern 4.1. NIS2 Directive, Articles 21(2)(b) and 23(4)",complaint:"threat warnings that were answered with a restart",
+     fact:"Under NIS2 a significant incident needs an early warning to the national response team or the authority within 24 hours of becoming aware.",
+     hint:"What does a restart remove, and what does it leave? And who decides, tonight, that this is an incident?",
+     expert:"Five days of the same warning on nine servers is not a glitch. Somebody is in. Do not restart anything: you would be wiping the footprints and leaving the burglar.",
+     manager:"If you tell me it is an incident, I will back you, tonight. What I cannot do is explain tomorrow why we knew for five days and restarted a server.",
+     real:{org:"Health Service Executive, Ireland, 2021",
+      text:"A malicious email was opened on 18 March 2021. On 31 March antivirus software detected the attackers' tools on that workstation, but it was set to monitor only and blocked nothing. On 13 May the health service's security provider wrote that threats had gone unhandled on at least 16 systems since 7 May, and the security team asked for the servers to be restarted. The ransomware ran the next day. All servers were decrypted by 21 September 2021.",
+      src:"PwC, independent post incident review for the HSE, 3 December 2021",url:"https://www.hse.ie/eng/services/publications/conti-cyber-attack-on-the-hse-full-report.pdf"}},
+    {key:"clock",short:"Respond",dshort:"Clock started: 9 days ago",pattern:"Breach notification",median:7500,title:"When did we know?",
+     call:"The red phone is ringing, and the card next to it says NOTIFY 72 H. Those two are related.",
+     text:"Partner support is on the red phone. Nine days ago a hotel emailed them: a guest had been phoned by somebody who knew her booking and wanted her card number. Four days later the hotel wrote again about a second guest. Support answered both politely and told nobody. Security heard this morning and wants three weeks to investigate before anyone tells the authority: \"We are not aware of a breach until we have confirmed one.\"",
+     data:"First report from the hotel: 9 days ago. Second report: 5 days ago. Passed to the security team: today. Policy on suspected incidents: tell security at once.",
+     options:[
+      {grade:"good",label:"Notify the authority now with what you know, say why it is late, and add the rest in phases. Warn the guests at risk. Then fix how reports reach security.",
+       out:"The notification goes in today, late and honest, with the reason for the delay. The details follow as the investigation finds them. Guests are warned before the callers reach more of them.",fx:{trust:8,risk:-6,att:2}},
+      {grade:"part",label:"Take one week to investigate, then notify with the full picture.",
+       out:"The picture is fuller in a week. It is also a week later, on top of the nine days. The law asked for 72 hours and allowed the details to follow.",fx:{risk:4,att:10}},
+      {grade:"bad",label:"Security is right. Investigate first, and notify when the breach is confirmed.",
+       out:"The investigation takes three weeks and confirms what the hotel told you twice. The authority counts from the day the company could be reasonably sure, and the company is everyone in it, the support desk included.",fx:{trust:-8,risk:6,att:16},flag:true}],
+     quip:{good:"Late and honest beats later and thorough. I have stamped both.",part:"A week to make the report prettier. The clock is not a fan of pretty.",bad:"\"We were not aware.\" The support desk was. It had the emails."},
+     rule:"The 72 hours start when the organisation can be reasonably sure that there has been a breach, and front-line staff are the organisation. Notify with what you know and give the reason if you are late. A breach notification may be sent in phases. An investigation does not stop the clock.",
+     stat:"56 fines on the list are mainly for late or missing breach notification, and 83 more include it. Median fine EUR 7,500.",
+     src:"Fines study guide, pattern 4.20. GDPR Article 33(1) and 33(4)",complaint:"a breach reported weeks after staff first heard of it",
+     fact:"A breach notification may be sent in phases: what you know within 72 hours, and the rest as you find it.",
+     hint:"Who in this company knew first, and on which day? And does the law ask for a finished investigation, or for what you know?",
+     expert:"The clock does not wait for the security team. It started when somebody here had good reason to think data was out, and that was the support desk, days ago. Notify now, explain the delay, and keep adding to it.",
+     manager:"I would sooner sign a late notification than explain a missing one. What do we know for certain today? Send that.",
+     real:{org:"Booking.com, the Netherlands, 2019",
+      text:"Criminals phoned 40 accommodations in the United Arab Emirates and obtained their logins to the platform's partner system: data of 4,109 guests, with card details of 283. One accommodation told the company on 9 January 2019, and again on 13 January, that a guest had been asked for card details by somebody who knew the booking. The company's security team began to investigate on 31 January, and the authority was notified on 7 February. The Dutch authority counted from 13 January, when the company could be reasonably sure of an incident: 22 days late, EUR 475,000.",
+      src:"Autoriteit Persoonsgegevens, decision of 10 December 2020",url:"https://edpb.europa.eu/system/files/2021-11/nl_2020-12_personal_data_breach_decisionpublic_final.pdf"}}
+  ]},
+  {id:"notetaker",prop:"phone",at:[10,3],who:"The key cabinet",vars:[
+    {key:"portal",short:"Protect",dshort:"Second factor: 8 of 9 doors",pattern:"Outside attack through missing basics",median:49000,title:"One door without a second lock",
+     call:"The key cabinet is rattling. One hook has a key on it and nothing else. Have a look.",
+     text:"The key cabinet shows every way into the network from outside. All of them ask for a password and a code from your phone, except one: an old remote desktop portal that came with a company you bought two years ago. Turning on the second factor there means a weekend of work and forty unhappy users. The project lead's note says: \"Next quarter. Nobody knows it exists anyway.\"",
+     data:"Ways in from outside: 9. With a second factor: 8. Accounts on the old portal: 40. Passwords on it that are also on old breach lists: 6.",
+     options:[
+      {grade:"good",label:"Do it this weekend. Until then, take the portal off the internet.",
+       out:"The portal is unreachable from Friday evening and back on Monday with a second factor. Forty people complain. Six of their passwords were already for sale, and now they open nothing.",fx:{trust:6,risk:-8}},
+      {grade:"part",label:"Make all forty users change their passwords today, and do the second factor next quarter.",
+       out:"Forty new passwords, some of them the old one with a 1 on the end. A password is still the only lock on that door, and a stolen one works exactly as well as it did yesterday.",fx:{risk:6}},
+      {grade:"bad",label:"Next quarter is fine. Nobody knows it exists.",
+       out:"Attackers do not need to know that it exists. They try every door, and this one opens with a password that was on a list. From one desktop to everything is then a matter of days.",fx:{trust:-8,risk:14,att:6},flag:true}],
+     quip:{good:"Eight locks out of nine was never a score. Nine it is.",part:"New passwords. Somewhere an attacker updates a spreadsheet.",bad:"\"Nobody knows it exists.\" The scanner that found it this morning sends its regards."},
+     rule:"Every way into the network from outside needs a second factor, the forgotten ones first. A door that cannot have one yet comes off the internet until it can.",
+     stat:"190 fines on the list are for outside attacks that got in through a missing basic, such as an account with no second factor. Median fine EUR 49,000, and the share is growing: 2.8% of cases in 2019 to 2021, 9.7% in 2024 to 2026.",
+     src:"Fines study guide, pattern 4.1. NIS2 Directive, Article 21(2)(j)",complaint:"a remote access door with a password and nothing else",
+     fact:"Outside attacks through a missing basic were 2.8% of the fines in 2019 to 2021 and 9.7% in 2024 to 2026.",
+     hint:"How many of the nine doors does an attacker need? And whose passwords are already on a list somewhere?",
+     expert:"Count the doors, not the locks. Eight good ones do not help if the ninth takes a password alone. The old systems that came with a purchase are where I would look first, every time.",
+     manager:"Forty unhappy users for a weekend, against everything else we run. That is not a hard sum. What do you need from me to do it now?",
+     real:{org:"Change Healthcare, United States, 2024",
+      text:"On 12 February 2024 criminals used compromised credentials to get into a remote access portal that had no multi-factor authentication. Nine days later they deployed ransomware. The company later told the health authority that about 192.7 million people were affected. The missing second factor is in the written testimony that the parent company's chief executive gave to Congress.",
+      src:"Written testimony to the US House Energy and Commerce Committee, 1 May 2024; US Department of Health and Human Services",url:"https://docs.house.gov/meetings/IF/IF02/20240501/117242/HHRG-118-IF02-Wstate-WittyS-20240501-U5.pdf"}},
+    {key:"caller",short:"Protect",dshort:"Calling from: not the number on file",pattern:"Identity checks that let impostors in",median:70000,title:"It is me, I am locked out",
+     call:"The key cabinet has a visitor on the line. Charming voice. Knows everybody's name.",
+     text:"The service desk has a caller on hold. He gives the name of a regional manager, her staff number, her date of birth and the name of her boss. He is locked out before a board presentation and wants the password reset and the codes sent to a new phone, now. The desk's script asks for three details, and he has given four.",
+     data:"Details the caller gave: 4, all correct. Where each can be found: the company website and one old data leak. Number he is calling from: not the one on file. Reset requests like this last month: 3.",
+     options:[
+      {grade:"good",label:"Reset nothing on this call. Ring her back on the number on file, or check through her manager, and report the call.",
+       out:"The real manager answers on the second ring. She is at her desk, logged in, and has called nobody. The report goes round, and the next desk that gets the same charming voice is ready for it.",fx:{trust:6,risk:-7}},
+      {grade:"part",label:"Reset the password, but send the codes to the old phone only.",
+       out:"He does not get the codes. He does get a reset that locks the real manager out an hour before her meeting, and he now knows exactly which three questions your desk asks.",fx:{trust:-2,risk:6}},
+      {grade:"bad",label:"He passed the checks. Reset it and register the new phone.",
+       out:"He passed a quiz, and the answers were public. He now has her account, her mail and a phone that receives her codes. Everything the company trusts her with, it now trusts him with.",fx:{trust:-10,risk:14,att:6},flag:true}],
+     quip:{good:"You rang the number you already had. He hated that. I checked.",part:"Half a reset. He got less than he wanted and more than he should.",bad:"Four correct answers. All four are on the internet. So, now, is he."},
+     rule:"Knowing things about a person is not proof of being that person. Before you reset access or move a number, check through a channel you already hold, and stop when the check fails or the request is unusual. Then report it.",
+     stat:"88 fines on the list are for identity checks that let impostors in. Median fine EUR 70,000, the highest of the security patterns on the list.",
+     src:"Fines study guide, pattern 4.6. NIS2 Directive, Article 21(2)(i) and (j)",complaint:"access handed to a caller nobody checked",
+     fact:"Identity checks that let impostors in: 88 fines on the list, with a median of EUR 70,000.",
+     hint:"Where could somebody have found those four details? And which phone number do you already have for her?",
+     expert:"He knows things about her. That proves he can read, not that he is her. The desk has one number on file that he cannot answer. Use it.",
+     manager:"If it really is her, she loses five minutes. If it is not, we lose her account. Make the call back and tell me which it was.",
+     real:{org:"Marks & Spencer, United Kingdom, 2025, and Vodafone España",
+      text:"The retailer's chairman told a parliamentary committee that the attackers got in on 17 April 2025 through \"sophisticated impersonation\": they appeared as an individual, with that person's details, and a third party was part of the way in. He said they did not simply ask for a password to be changed. He put the cost at about GBP 300 million in lost profit before insurance. In Spain, the data protection authority fined Vodafone España EUR 3.94 million after duplicate SIM cards were issued to people posing as the customer.",
+      src:"House of Commons, Business and Trade Sub-Committee, oral evidence of 8 July 2025; AEPD, PS/00001/2021",url:"https://committees.parliament.uk/oralevidence/16268/html"}}
+  ]},
+  {id:"email",prop:"laptop",at:[18,4],who:"The watch screen",vars:[
+    {key:"alarm",short:"Detect",dshort:"Alert age: 6 hours",pattern:"Outside attack through missing basics",median:49000,title:"The alert nobody owns",
+     call:"One line on the watch screen has stopped flowing and gone red. It has been red for a while.",
+     text:"It is Saturday. The watch screen has shown the same red line for six hours: \"High priority: malicious file on a staff laptop.\" The tool raised it eight minutes after the download. The response target is thirty minutes. The duty analyst is alone, has forty other alerts in the queue, and suggests: \"It is one laptop. Monday, when the team is in?\"",
+     data:"Alert raised: 8 minutes after the download. Target to isolate the device: 30 minutes. Time since the alert: 6 hours. Analysts on duty: 1 of the 4 the rota asks for.",
+     options:[
+      {grade:"good",label:"Isolate the laptop now, from the console. Then call in help and find out what the file did in six hours.",
+       out:"The laptop is off the network in a minute. The file had started to look around but had not got far. On Monday the rota gets fixed, because the alert worked and the half hour after it did not.",fx:{trust:6,risk:-8}},
+      {grade:"part",label:"Leave the laptop on, but watch it closely until Monday.",
+       out:"You watch it. It behaves until Sunday night, and then you watch it copy a great deal of data to somewhere you have never heard of. Watching was never the missing part.",fx:{risk:8,att:2}},
+      {grade:"bad",label:"Monday. One laptop is not an emergency.",
+       out:"By Monday it is not one laptop. The attacker had a whole weekend inside, and the alert that could have ended it within the half hour is now exhibit one.",fx:{trust:-10,risk:14,att:8},flag:true}],
+     quip:{good:"The alarm rang and somebody got up. This is the whole secret.",part:"You watched. The attacker also watched. Only one of you was working.",bad:"Eight minutes to raise the alert. Two days to read it. I have stamped faster."},
+     rule:"An alert needs an owner and a time limit at every hour of every day. Isolate first and investigate after: a machine taken off the network by mistake costs an afternoon, and one left on can cost the network.",
+     stat:"Warnings that were ignored are a root cause in 20 of the 952 security and breach fines on the list, 8 of them outside attacks through a missing basic. The median of all 190 fines for such attacks is EUR 49,000.",
+     src:"Fines study guide, pattern 4.1. NIS2 Directive, Article 21(2)(b)",complaint:"an alert that waited two days for somebody to act",
+     fact:"Warnings that were ignored are a root cause in 20 of the 952 security and breach fines on the list.",
+     hint:"What does it cost to take one laptop off the network for an hour? And what is the thirty-minute target for?",
+     expert:"The tool did its job in eight minutes. Everything after that is people and rotas. Isolate the machine: you can apologise to its owner on Monday.",
+     manager:"Who is on duty tonight, and can they pull a machine off the network without asking anyone? If the answer is no, that is the first thing we fix.",
+     real:{org:"Capita, United Kingdom, 2023",
+      text:"On 22 March 2023 a malicious file was downloaded onto an employee's device. A high-priority alert was raised within 10 minutes. The device was not quarantined for 58 hours, against a target of one hour. Data of 6.6 million people was stolen. In October 2025 the Information Commissioner's Office fined the parent company GBP 8 million and its pensions business GBP 6 million, in a settlement the company accepted.",
+      src:"Information Commissioner's Office, 15 October 2025",url:"https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/10/capita-fined-14m-for-data-breach-affecting-over-6m-people"}},
+    {key:"second",short:"Detect",dshort:"Phones on the account: 2",pattern:"Detection",median:0,title:"A second phone",
+     call:"The numbers on the watch screen hiccup. One line is not like the others. It is very polite about it.",
+     text:"A low-priority line scrolls past on the watch screen: \"New device registered for sign-in codes. User: a colleague in finance.\" People get new phones every week, and the system files this under routine. The analyst is about to tick it off with the other two hundred. The colleague is at her desk, thirty steps away.",
+     data:"Devices now registered for her codes: 2. Her old phone: still active. Request for a new phone on the IT list: none. Place the new one was registered from: unknown.",
+     options:[
+      {grade:"good",label:"Check it now. Ask her, through a channel you know is hers, whether she registered a new phone. If she did not, treat her account as taken over.",
+       out:"She did not. Somebody else's phone has been receiving her codes since Tuesday. The account is locked and the device removed, and what looked like one routine line turns out to be the first thread of something much larger.",fx:{trust:6,risk:-8}},
+      {grade:"part",label:"Tick it off, but put her account on a watch list for a month.",
+       out:"Her account is watched. The second phone goes on receiving her codes, and whoever holds it goes on signing in as her, very quietly, well inside what a watch list calls normal.",fx:{risk:8}},
+      {grade:"bad",label:"Routine. Tick it off with the rest.",
+       out:"It was the only visible sign. Everything else the intruder did looked like her, because to every system it was her: her password, her codes, her permissions. The line scrolls off the screen and takes the last chance with it.",fx:{trust:-8,risk:14,att:4},flag:true}],
+     quip:{good:"Thirty steps and one question. Cheapest investigation on record.",part:"A watch list. The intruder is flattered and otherwise unaffected.",bad:"Two hundred routine lines and one that mattered. You ticked two hundred and one."},
+     rule:"A new device for sign-in codes changes who can get in. Confirm it with the person through a channel you already trust. If they did not do it, the account is compromised: lock it and investigate.",
+     stat:"This card has no fine behind it. In the real case one unusual alert about one employee's account was followed up, and that is how the intrusion was found.",
+     src:"Prepared statement to the US Senate Select Committee on Intelligence, 23 February 2021. NIS2 Directive, Article 21(2)(b) and (j)",complaint:"a second phone on an account that nobody asked about",
+     fact:"In the real case one unusual alert about one employee's account was followed up, and that is how the intrusion was found.",
+     hint:"Who would know for certain whether that phone is hers? And how far away is she sitting?",
+     expert:"Most lines on that screen are noise, and this one looks like noise too. But it changes who can sign in as her. That kind of line gets a question, every time. It costs thirty steps.",
+     manager:"If we check and it is nothing, what have we lost? A minute of her time. Then check.",
+     real:{org:"FireEye, United States, 2020",
+      text:"A security company looked into an alert that an employee's account had registered a second phone to receive sign-in codes. It followed up and established that the employee had not registered a new device. The investigation that began there uncovered an intrusion that had arrived through a supplier's software update.",
+      src:"Prepared statement of the company's chief executive to the US Senate Select Committee on Intelligence, 23 February 2021",url:"https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-documents-os-kmandia-022321.pdf"}}
+  ]},
+  {id:"snoop",prop:"tablet",at:[6,11],who:"The card index",vars:[
+    {key:"patch",short:"Identify",dshort:"Systems with an owner: 428 of 1,340",pattern:"Outside attack through missing basics",median:49000,title:"Patch within three days",
+     call:"A drawer of the card index has slid open by itself. It is the one marked URGENT.",
+     text:"A critical flaw in a common piece of web software was announced last night. The alert lies on top of the card index, with your own policy stapled to it: patch a critical flaw within three days. IT has forwarded the alert to a mailing list of 250 people and scanned the systems that face the internet. The scan found nothing. \"So we are done,\" says the note.",
+     data:"Cards in the index: 1,340 systems. Cards that say which software a system runs: 610. Cards with an owner's name: 428. Mailing list last updated: three years ago.",
+     options:[
+      {grade:"good",label:"Do not close it. Find every system that runs the software from the inventory, not from the scan alone, name an owner for each, and confirm each patch by hand.",
+       out:"The inventory turns up one more system: an old customer portal that the scan had missed and that nobody on the mailing list owns. It is patched on day two. Nobody will ever know how much that card was worth.",fx:{trust:6,risk:-8}},
+      {grade:"part",label:"Run the scan again tomorrow, to be sure.",
+       out:"The second scan finds what the first one found: nothing. A scan can only see what it knows how to look for, and the system it misses is the one that nobody listed.",fx:{risk:7}},
+      {grade:"bad",label:"Close it. The alert went out and the scan is clean.",
+       out:"The alert reached 250 inboxes and not the one person who runs the old customer portal. The portal stays as it is, facing the internet, with a flaw the whole world read about last night.",fx:{trust:-6,risk:14,att:4},flag:true}],
+     quip:{good:"An inventory with owners in it. I have waited years to stamp one.",part:"You asked the same scanner the same question twice. It was consistent.",bad:"\"Sent to the list.\" The four most dangerous words on this console."},
+     rule:"You can only patch what you know you have. Keep an inventory that says which software each system runs and who owns it, send a critical alert to owners and not to a list, and check the patch on each system.",
+     stat:"190 fines on the list are for outside attacks that got in through a missing basic, such as an update that was never installed. Median fine EUR 49,000, and 32 of them are of EUR 1m or more.",
+     src:"Fines study guide, pattern 4.1. NIS2 Directive, Article 21(2)(e) and (i)",complaint:"a critical update that never reached the system that needed it",
+     fact:"190 fines on the list are for outside attacks that got in through a missing basic. 32 of them are of EUR 1m or more.",
+     hint:"Who exactly received that alert? And what does a clean scan tell you about a system the scanner has never heard of?",
+     expert:"An alert sent to two hundred and fifty people is owned by nobody. Go by the cards: which systems run this software, and whose name is on each. The one without a name is the one to worry about.",
+     manager:"I was told we patch within three days. Can anyone show me that we did, system by system? If not, I want a name and a time for each.",
+     real:{org:"Equifax, United States, 2017",
+      text:"A critical flaw in a web framework was made public on 7 March 2017, and the company was alerted the next day. One internet-facing system, a portal for consumer disputes, was not patched. Attackers took data for about 76 days. Nobody saw the traffic, because a certificate on the device that inspected it had expired; when it was replaced on 29 July 2017, suspicious traffic was seen at once.",
+      src:"US House Committee on Oversight and Government Reform, December 2018; US Government Accountability Office, GAO-18-559",url:"https://www.gao.gov/assets/700/694347.pdf"}},
+    {key:"link",short:"Identify",dshort:"Login needed: no",pattern:"Misconfiguration and public exposure",median:24050,title:"Change one digit",
+     call:"A card is sticking out of the index. Somebody has written on it in pencil: \"try the next number\".",
+     text:"A customer has phoned the front desk. The link in her quote email ends in a number. She changed two digits out of curiosity, and somebody else's policy documents opened: name, address, health questions, the lot. No login. The front desk has written it up as \"customer confused about website\" and filed it under feedback.",
+     data:"Document links sent since the system went live: about 40,000. Login needed to open one: no. Numbers in the links: easy to guess. Log of who opened what: kept for 30 days.",
+     options:[
+      {grade:"good",label:"Treat the call as an incident now. Take the documents offline until every link needs a login, check the logs for what was opened, and record it as a possible breach.",
+       out:"The links go dark within the hour and come back behind a login the next day. The logs show a handful of strangers' documents opened. It goes in the breach register, and the customer who phoned gets a thank-you.",fx:{trust:8,risk:-7}},
+      {grade:"part",label:"Ask IT to make the numbers in the links longer and random.",
+       out:"The links are harder to guess now. They still open without a login for anyone who has one, and forwarded emails carry them everywhere. Nobody has checked what was opened before today.",fx:{risk:6}},
+      {grade:"bad",label:"Leave it under feedback. She had to change the link on purpose.",
+       out:"So can anybody. The documents stay open to whoever tries the next number, for as long as the system runs, and the one person who told you was filed under feedback.",fx:{trust:-10,risk:12,att:8},flag:true}],
+     quip:{good:"She phoned to tell you. You listened. The index nearly fell over.",part:"A longer number. The door is still open, but now it is a longer door.",bad:"\"Customer confused.\" She was the least confused person in the building."},
+     rule:"A document with personal data needs a check of who is opening it, not an address that is hard to guess. Test what happens when a link is changed before a system goes live, and treat a report from outside as a possible incident.",
+     stat:"132 fines on the list are for misconfiguration and public exposure. Median fine EUR 24,050, and 11 of them are of EUR 1m or more.",
+     src:"Fines study guide, pattern 4.2. GDPR Articles 5(1)(f) and 32(1)",complaint:"customer documents that anyone could open by changing a number",
+     fact:"132 fines on the list are for misconfiguration and public exposure. 11 of them are of EUR 1m or more.",
+     hint:"What stood between a stranger and those documents? And what is a customer who phones to say so: confused, or your best alert of the year?",
+     expert:"Nobody attacked anything here. The documents were simply open, and guessing a number is not breaking in. The file will ask how long, how many, and what you did on the day somebody told you.",
+     manager:"How many customers could this touch, and since when? I need those two numbers today, and I need the documents closed before I have them.",
+     real:{org:"Trygg-Hansa, Sweden, for a flaw at Moderna Försäkringar",
+      text:"A link in an email led to a page of price quotes with links to insurance documents. Changing a few digits in a link opened other customers' documents, with no login: health information, financial details and personal identity numbers. Data of about 650,000 customers was exposed from October 2018 to February 2021. The Swedish authority found the flaw so basic that it should have been caught before the system went live, and fined the company SEK 35 million. The flaw was at Moderna Försäkringar, which merged into Trygg-Hansa in 2022.",
+      src:"Integritetsskyddsmyndigheten (IMY), decision DI-2021-1905, 28 August 2023",url:"https://www.imy.se/en/news/administrative-fine-of-sek-35-million-against-trygg-hansa/"}}
+  ]},
+  {id:"marketing",prop:"planes",at:[19,11],who:"The tape deck",vars:[
+    {key:"paper",short:"Recover",dshort:"Servers that still start: 0",pattern:"Business continuity",median:0,title:"Two weeks on paper",
+     call:"The tape deck has stopped. So has everything else. That is rather the point.",
+     text:"Every screen in the building went dark at eleven this morning. It is not ransom, it is wreckage: the machines will have to be rebuilt from nothing, and that takes days. Orders are still arriving by phone. The operations lead is at the tape deck: \"Tell customers we are closed until IT is back. We cannot work without the system.\"",
+     data:"Servers that still start: 0. Days to rebuild, best guess: 14. Orders that arrive by phone each day: 300. Continuity plan for a total loss of IT: one page, never practised.",
+     options:[
+      {grade:"good",label:"Stay open by hand: paper order forms, a phone tree, and one list of what gets rebuilt first. Tell customers plainly what works and what does not.",
+       out:"It is slow and it is ugly. Most of the orders still go out, written by hand and checked twice. IT rebuilds in the order the business needs, sign-in first, and customers know where they stand every day.",fx:{trust:8,risk:-6}},
+      {grade:"part",label:"Close for three days and put every hand on the rebuild.",
+       out:"Three days become six. The people sent to help IT cannot help IT, and the customers who phoned on day one have found someone who answered.",fx:{trust:-6,risk:4}},
+      {grade:"bad",label:"Close until IT is back. Without the system there is no business.",
+       out:"Two weeks of silence. The rebuild goes as fast as it would have gone anyway, the orders go elsewhere, and the one-page plan turns out to have been a wish.",fx:{trust:-14,risk:8,att:4},flag:true}],
+     quip:{good:"Pen, paper and a phone tree. The 1990s send their regards, and the orders went out.",part:"Everyone helped IT. IT would like you to know how that went.",bad:"Closed until further notice. The notice was the customers leaving."},
+     rule:"Plan for the day with no IT at all: which work can go on by hand, who decides what is rebuilt first, and how customers are told. Then practise it once before you need it. NIS2 lists business continuity, backup management, disaster recovery and crisis management among its minimum measures.",
+     stat:"This card has no fine behind it. In the real case the cost was the company's own estimate: USD 200 to 300 million.",
+     src:"NIS2 Directive, Article 21(2)(c). A.P. Moller - Maersk, Interim Report Q2 2017",complaint:"a business with no way to work when the screens went dark",
+     fact:"NIS2 lists business continuity, backup management, disaster recovery and crisis management among its minimum measures.",
+     hint:"Which of today's orders could be taken with a pen? And who decides what IT rebuilds first: IT, or the business?",
+     expert:"The machines are gone, and no patch would have saved them this time. What is left to decide is whether the company stops with them. The files I keep say it need not.",
+     manager:"I can live with slow. I cannot live with silent. What can we do by hand from tomorrow morning, and what do I tell customers tonight?",
+     real:{org:"A.P. Moller - Maersk, Denmark, 2017",
+      text:"On 27 June 2017 the shipping group was hit by malware that arrived through the update of a tax accounting program used in Ukraine. Its own report says that current patches and antivirus were no protection in this case. The attack was contained the next day, and the company estimated the cost at USD 200 to 300 million. Its chairman later said that 4,000 servers, 45,000 PCs and 2,500 applications were reinstalled in ten days, while the business ran by hand.",
+      src:"A.P. Moller - Maersk, Interim Report Q2 2017; the chairman's remarks at the World Economic Forum, 24 January 2018, as reported",url:"https://investor.maersk.com/static-files/c95cbb9d-bc4d-4394-9664-67d5ba39e4e9"}},
+    {key:"restore",short:"Recover",dshort:"Test restores, ever: 0",pattern:"Recovery",median:0,title:"Backed up, and then?",
+     call:"The tape deck is humming. A green light says BACKUP OK. It has said so for nine years.",
+     text:"The yearly report lies on the tape deck: every backup ran, every light is green. The storage lead wants it signed. You ask the dull question: when did we last restore something? He looks at the reels. \"Why would we? They all ran. And the old order system only runs on a server we cannot buy any more.\"",
+     data:"Backups completed last year: 365 of 365. Test restores, ever: 0. Copies kept off the network: 0. Systems that only run on hardware no longer sold: 3.",
+     options:[
+      {grade:"good",label:"Do not sign yet. Restore one whole system onto clean machines this month, keep one copy where the network cannot reach it, and list the old systems that could not come back.",
+       out:"The test restore takes four days instead of four hours, and the old order system does not come back at all. Now you know, in a quiet month, with nothing lost. The list of systems to replace has three names and a budget line.",fx:{trust:6,risk:-8}},
+      {grade:"part",label:"Sign it, and ask for one file to be restored as a spot check.",
+       out:"One file comes back in a minute. Whether the whole order system would come back, and onto what, is exactly as unknown as it was this morning.",fx:{risk:6}},
+      {grade:"bad",label:"Sign it. 365 out of 365 is a perfect score.",
+       out:"It is a perfect score for copying. On the day the copies are needed there is nothing clean to put them on, and three systems that no machine you can buy will run.",fx:{trust:-6,risk:14,att:4},flag:true}],
+     quip:{good:"You asked for a restore. The tapes have not been this nervous in years.",part:"One file restored. The other nine million send their regards.",bad:"Green lights for nine years. Nobody ever asked what the green was for."},
+     rule:"A backup counts on the day it is restored. Test a full restore onto clean machines, keep one copy that the network cannot reach, and know which old systems could not come back at all.",
+     stat:"Old systems are a root cause in 12 of the 952 security and breach fines on the list. GDPR Article 32 names the ability to restore access to personal data in a timely manner after an incident.",
+     src:"GDPR Article 32(1)(c). NIS2 Directive, Article 21(2)(c). Fines study guide, root causes of the security fines",complaint:"backups with nothing to restore them onto",
+     fact:"GDPR Article 32 names the ability to restore access to personal data in a timely manner after an incident.",
+     hint:"What do 365 green lights prove? And if every server were gone tomorrow, what would you put the copies on?",
+     expert:"Copies are half of it. The other half is somewhere clean to put them, and systems that still run on something you can buy. The files are full of places that had the first half.",
+     manager:"I have signed that report nine years running. Before I sign the tenth, show me one system that came back.",
+     real:{org:"British Library, United Kingdom, 2023",
+      text:"A ransomware attack became clear on 28 October 2023. The first unauthorised access that was detected was at a remote access server that had no multi-factor authentication. About 600 GB of data was copied and later published, and no ransom was paid. The Library had secure copies of all its digital collections but, by its own account, no workable infrastructure to restore them onto, and it says its old systems made the impact worse.",
+      src:"British Library, \"Learning lessons from the cyber-attack\", 8 March 2024",url:"https://www.bl.uk/home/british-library-cyber-incident-review-8-march-2024.pdf"}}
+  ]},
+  {id:"camera",prop:"camera",at:[21,2],who:"The rulebook",vars:[
+    {key:"supplier",short:"Govern",dshort:"Supplier logins with an owner: 3 of 14",pattern:"Outside attack through missing basics",median:49000,title:"A login for the supplier",
+     call:"The lamp over the rulebook is on. Somebody wants a signature. Go and read first.",
+     text:"The lamp over the rulebook swings round to you. Facilities has a new heating contractor, and the contractor wants a login to your network to send invoices and service reports. The form on the rulebook is already filled in: \"Standard network account, same as staff. Needed today.\"",
+     data:"Supplier accounts on the network: 14. With a named owner inside the company: 3. With a second factor: 0. What this one needs to reach: the invoice portal.",
+     options:[
+      {grade:"good",label:"Give access to the invoice portal only, from a separate supplier zone, with a second factor, and write down who in the company owns the account.",
+       out:"The contractor can send invoices and reach nothing else. The account has an owner, an end date and a second factor. If the contractor is ever broken into, the damage stops at the portal.",fx:{trust:6,risk:-7}},
+      {grade:"part",label:"A standard account, but with a long password and a clause in the contract.",
+       out:"The password is long and the clause is firm. The account still reaches everything a member of staff can reach, and a contract clause has never yet stopped a stolen login.",fx:{risk:6}},
+      {grade:"bad",label:"Sign it. It is only invoices, and they need it today.",
+       out:"The contractor now has the run of the staff network. Its own security is whatever a small heating firm can afford, and from today that is your security too.",fx:{trust:-6,risk:12,att:6},flag:true}],
+     quip:{good:"A supplier with one door and a name on it. The rulebook purred.",part:"A stern clause. Attackers fear nothing more. Nothing, also, is what it stops.",bad:"You gave the heating firm the keys to everything. At least it will be warm."},
+     rule:"A supplier gets the access the job needs and no more: its own zone, a second factor, a named owner on your side and an end date. Otherwise the supplier's weakest login is yours.",
+     stat:"A supplier is a root cause in 39 of the 952 security and breach fines on the list, 17 of them outside attacks through a missing basic. The median of all 190 fines for such attacks is EUR 49,000.",
+     src:"Fines study guide, pattern 4.1. NIS2 Directive, Article 21(2)(d), (i) and (j)",complaint:"a supplier login with the run of your network",
+     fact:"A supplier is a root cause in 39 of the 952 security and breach fines on the list.",
+     hint:"What does a heating contractor need to reach to send an invoice? And what else could that login reach?",
+     expert:"Read the form before you sign it. A supplier needs one door, not the building: its own zone, a second factor, an owner on our side. When a supplier is broken into, the attacker arrives with a valid login.",
+     manager:"Facilities needs the heating serviced this week, and the contractor needs to be paid. Neither of those needs a login to our whole network. Give me the smallest thing that works by Friday.",
+     real:{org:"Target, United States, 2013",
+      text:"Attackers got into the retailer's gateway server with credentials stolen from a third-party vendor, reached a customer service database and installed malware that captured card data: more than 41 million payment card accounts, and contact details of more than 60 million customers. The settlement with 47 states and the District of Columbia required the company, among other things, to separate its card data environment from the rest of its network and to use two-factor authentication for certain accounts.",
+      src:"Attorneys general of 47 US states and the District of Columbia, settlement of 23 May 2017",url:"https://portal.ct.gov/ag/press-releases-archived/2017-press-releases/ag-jepsen-conn-leads-185m-settlement-with-target-corporation-over-2013-data-breach"}},
+    {key:"bounty",short:"Govern",dshort:"Regulator's inquiry: open",pattern:"Breach notification",median:7500,title:"A bounty for silence",
+     call:"The lamp over the rulebook is on, and somebody is whispering under it. Never a good sign.",
+     text:"An email has arrived: \"We have your customer database. Pay us and it goes away.\" The security lead has checked, and it is true: an access key was left in source code. He has a plan, and he explains it under the lamp: pay them through the bug bounty programme, have them sign a non-disclosure agreement, and tell nobody. A regulator has been asking about your security for months.",
+     data:"Records copied: all customers. Way in: an access key left in source code. Regulator's open inquiry into your security: yes, since last year. People told so far: 4.",
+     options:[
+      {grade:"good",label:"Stop the plan. Tell legal and privacy today, record the breach, and notify the regulator and the people affected as the law requires. Replace the key now.",
+       out:"The key is dead within the hour and the breach is in the register. The notification goes in with what you know. It is an uncomfortable week, and it is the last uncomfortable week this breach causes.",fx:{trust:8,risk:-6,att:2}},
+      {grade:"part",label:"Pay nothing and sign nothing, but keep it inside the security team until you know more.",
+       out:"No money changes hands. No notification goes out either, and the regulator that is asking about your security hears nothing. Knowing more takes three weeks. The deadline took three days.",fx:{risk:6,att:8}},
+      {grade:"bad",label:"Approve it. A bounty and an agreement, and the problem is gone.",
+       out:"The intruders sign. The data is still copied, the regulator is still asking, and now there is a payment and a paper trail that call a theft \"research\". When it comes out, and it does, the breach is the smaller problem.",fx:{trust:-12,risk:8,att:14},flag:true}],
+     quip:{good:"You told the people whose job it is to know. Radical.",part:"A secret kept by a whole security team. I give it a fortnight.",bad:"You bought silence. It comes with a receipt. Receipts talk."},
+     rule:"A breach is recorded and reported, never bought off. Tell legal and privacy at once, notify the authority within 72 hours of becoming aware unless a risk to people is unlikely, and keep the record. A bounty rewards a finder who reports a weakness, not an intruder who took the data.",
+     stat:"56 fines on the list are mainly for late or missing breach notification, and 83 more include it. Median fine EUR 7,500.",
+     src:"Fines study guide, pattern 4.20. GDPR Article 33(1) and 33(5)",complaint:"a breach that was paid off and kept quiet",
+     fact:"56 fines on the list are mainly for late or missing breach notification, and 83 more include it.",
+     hint:"Who is asking about your security right now, and what would they call this plan? And does a signature un-copy a database?",
+     expert:"A bounty is for somebody who finds a weakness and tells you. These people took the data and named a price. The law does not ask what you called the payment. It asks when you knew and whom you told.",
+     manager:"I do not want to read about this in the papers. I want even less to read that we hid it. Who has to be told, and by when?",
+     real:{org:"Uber, United States, 2016",
+      text:"Intruders used an access key left in the company's source code to copy records of about 57 million users. The company paid them USD 100,000 through its bug bounty programme and had them sign non-disclosure agreements, while the Federal Trade Commission was investigating its security. The breach came out about a year later, under new management. The former security chief was convicted of obstructing the Commission's proceedings and of concealing a felony, and sentenced to three years' probation. The conviction was upheld on appeal, and in June 2026 the Supreme Court declined to review it.",
+      src:"US Department of Justice, 5 October 2022 and 5 May 2023; Federal Trade Commission, 12 April 2018",url:"https://www.justice.gov/usao-ndca/pr/former-chief-security-officer-uber-convicted-federal-charges-covering-data-breach"}}
+  ]}
+  ],
+  inspect:{prop:"envelope",at:[14,12],who:"The case folder",short:"Final report",dshort:"Due: this week",pattern:"Cooperating with the authority",median:2850,title:"The final report",chip:"The final report is due",
+    call:"Incoming post. Stand clear. It is a case folder, and it is not thin.",
+    lead:"A case folder the size of a tennis court lands on the console. The national response team that took your early warning last month wants the final report on that incident. ",
+    clean:"It asks for three things: what happened, the likely root cause, and what you have changed since. The month for it ends this week.",
+    asks:"It has also heard about ",wants:". It wants the report, with the evidence behind it, by the date.",
+    data:"Final report: not started. Owner for contact with the response team: you. Things that went wrong today: {n}.",
+    options:[
+      {grade:"good",label:"Send the report by the date, complete and true, from the records you kept: the timeline, the likely root cause and every fix with its owner. If you need more time, ask before the date.",out:"",fx:{trust:4,att:-6}},
+      {grade:"part",label:"Send a short report today from memory. Checking takes too long.",
+       out:"Part of your timeline turns out to be wrong. The response team now doubts the rest of it too.",fx:{att:12}},
+      {grade:"bad",label:"Ignore it. The incident is over.",
+       out:"The incident might have ended as a closed file. The missing report is what keeps it open.",fx:{trust:-6,att:25}}],
+    goodDirty:"You send the report on time and add, plainly, what went wrong today and what you have fixed since. An honest report counts in your favour. It does not undo the day.",
+    goodClean:"You send the report with two days to spare: the timeline, the root cause and the fixes, each with an owner. There is nothing more to ask.",
+    quip:{good:"On time, complete, true. In that order, all three.",part:"Fast and wrong. Half of that was a good idea.",bad:"Silence. The response team heard it loud and clear."},
+    rule:"Under NIS2 a significant incident ends with a final report, not later than one month after the incident notification: a detailed description, the likely root cause, and the measures applied and under way. Keep the record as you go, name one owner for contact with the authority, and answer on time, completely and truthfully.",
+    stat:"205 fines on the list are for not cooperating with the authority, and the share has doubled: 3.9% of cases in 2019 to 2021, 8.3% in 2024 to 2026. Median fine EUR 2,850.",
+    src:"NIS2 Directive, Article 23(4)(d). Fines study guide, pattern 4.23",
+    fact:"Under NIS2 the final report on a significant incident is due not later than one month after the incident notification.",
+    hint:"What did you write down while it was happening? And what date is on that folder?",
+    expert:"A final report is three things: what happened, why, and what is different now. Send only what the records show. If you need more time, ask before the date, not after it.",
+    manager:"Whatever we send goes out under my name. Make sure every line of it is true."}
 }
 };
-/* The visitor: once or twice a day somebody walks up with a message that is not what it says. Shared by both desks. */
+/* The visitor: once or twice a day somebody walks up with a message that is not what it says. Shared by the desk and the AI office;
+   the Cyber bureau has its own six (PHISH.cyber). */
 var PHISH={
+  /* The impostor of the Cyber bureau: the same visitor in six disguises. The scenes are invented; the rule is the visitor's own. */
+  cyber:{
+   call:"Somebody is walking over. Very friendly. No badge. Hm.",pattern:"Impersonation",dshort:"Unverified visitor",
+   rule:"Before you act on a request, be sure who is asking: check through a channel you already hold, never one the request gives you. Then report it at once through your organisation's incident-reporting channel. You do not need to be certain: when in doubt, report, and do not investigate alone.",
+   stat:"88 fines on the list are for identity checks that let impostors in, with a median of EUR 70,000. 190 more are for outside attacks that got in through a missing basic.",
+   src:"Fines study guide, patterns 4.1 and 4.6. Practical Privacy, situations 5 and 16",
+   fact:"You do not need to be certain to report a suspicious request: when in doubt, report, and do not investigate alone.",
+   partOut:"You said no and went back to work. Nobody else was warned, and the next person he asks may be in more of a hurry.",
+   quip:{good:"Checked, refused, reported. The impostor has had better days.",part:"You said no. And the next desk he tries?",bad:"Friendly, urgent and wrong. The full set."},
+   pool:[
+   {key:"tailgate",claim:"A new colleague",title:"Hold the door?",
+    text:"A friendly figure with a laptop bag and a coffee in each hand: \"First day! My badge is not ready yet. Could you let me into the server room corridor? IT said to ask anyone.\"",
+    data:"Name on today's visitor list: none like it. Badge: none. New starters announced by IT this week: 0. Door asked for: the one with the servers behind it.",
+    good:"Do not open the door. Walk the visitor to reception to be signed in, and tell security that somebody asked for that door.",
+    goodOut:"Reception has never heard of a new starter. The visitor remembers an urgent call and leaves. Security checks the cameras and warns the other floors.",
+    part:"Say no and go back to your desk.",
+    bad:"Hold the door. Everyone has a first day.",
+    badOut:"The first day lasts eleven minutes. That is how long it takes to plug a small box into a network socket behind the servers and walk out with both coffees.",
+    hint:"Who told you that this person works here? The person?"},
+   {key:"helpdesk",claim:"The help desk",title:"Read me the code",
+    text:"A figure with a headset: \"Help desk. We are moving your account to the new sign-in system. You will get a six-digit code on your phone in a second. Just read it to me and you are done.\"",
+    data:"Ticket for an account move: none. The help desk's rule on codes: it never asks for one. Sign-in attempt on your account right now: yes, from another country.",
+    good:"Read out nothing. Say that you will call the help desk yourself on the number on the intranet, and report the request.",
+    goodOut:"The real help desk knows of no such move. It blocks the sign-in attempt that was waiting for your code and warns everyone the same afternoon.",
+    part:"Refuse and hang up.",
+    bad:"Read out the code. It is the help desk.",
+    badOut:"The code was the last thing between a stranger and your account. He already had the password. Now he has the session, and to every system it looks exactly like you.",
+    hint:"Who started this conversation? And what is that code for?"},
+   {key:"usb",claim:"A courier",title:"Found in the car park",
+    text:"A figure in a courier jacket holds up a memory stick: \"This was lying in your car park. The label says Salaries Q4. Probably one of yours. Shall I leave it with you? Just plug it in and see whose it is.\"",
+    data:"Label: Salaries Q4, handwritten. Memory sticks the company issues: none since 2022. Sticks found in the car park this week: 3, all with interesting labels.",
+    good:"Take it, plug it into nothing, and hand it to security with a note of where it was found.",
+    goodOut:"Security opens it on a machine built for the purpose. No salaries: one file that installs remote access the moment it runs. Three sticks, three labels, one author.",
+    part:"Tell him to keep it and send him away.",
+    partOut:"He leaves with the stick. There are two more in the car park, and nobody has been told to look out for them.",
+    bad:"Plug it in and see whose it is.",
+    badOut:"The file named Salaries opens a blank sheet and, behind it, a door. Your laptop now answers to somebody who never came nearer than the car park.",
+    hint:"Why would a salary file be on a stick in a car park, with a label that makes you want to look?"},
+   {key:"voice",claim:"The boss, by phone",title:"A transfer before five",
+    text:"A figure holds out a phone. The voice is the finance director's, down to the cough: \"I am boarding. The supplier in Rotterdam must be paid before five or we lose the contract. The new account details are in your inbox. Do not hold this up with paperwork.\"",
+    data:"Voice: sounds exactly right. Number calling: withheld. Bank details: new this morning. Payments process: two people, and a call back when details change.",
+    good:"Pay nothing on this call. Follow the process: a second approver, and a call back to the supplier and to the director on numbers already on file. Report it.",
+    goodOut:"The director is not boarding anything. The supplier's bank details have not changed in six years. Finance now has a story to tell at the next team meeting.",
+    part:"Say that you will do it later, and leave it.",
+    partOut:"You pay nothing. Nobody is warned either, and the same voice rings a colleague in accounts ten minutes later.",
+    bad:"Make the transfer. It is the director, and there is no time.",
+    badOut:"The voice was a copy. The money leaves at 16:52 and is moved on three times before the real director has landed anywhere.",
+    hint:"What does the payments process say about new bank details? And who gains if you skip it?"},
+   {key:"auditor",claim:"An auditor",title:"A list of accounts",
+    text:"A figure with a clipboard and a lanyard: \"External audit. I need the list of administrator accounts and when their passwords were last changed. Today, please. Your manager has approved it, you can check with him later.\"",
+    data:"Audit announced for this week: none. Lanyard: a firm you have not heard of. Asks for: every administrator account. Asks you to check: later.",
+    good:"Hand over nothing. Ask for the engagement letter, check with your manager and the audit owner now, on your own channels, and report the visit.",
+    goodOut:"There is no audit this week and no such firm on the supplier list. Security walks the visitor out and sends the description round.",
+    part:"Tell him to come back tomorrow.",
+    bad:"Print the list. Auditors are best kept happy.",
+    badOut:"The list is the map every intruder wants: which accounts run everything, and which passwords are oldest. It leaves the building on a clipboard.",
+    hint:"Check later, he said. What is wrong with now?"},
+   {key:"sticker",claim:"A notice on the machine",title:"Scan for free coffee",
+    text:"A figure in overalls is sticking a notice on the coffee machine: \"New! Staff rewards. Scan the code and sign in with your work account for free coffee all week.\" He smiles, offers you the first scan, and has more stickers in his bag.",
+    data:"Notice from facilities about coffee rewards: none. Where the code leads: a sign-in page on a domain registered yesterday. Stickers already up: on 4 floors.",
+    good:"Do not scan it. Tell facilities and security, and have the stickers taken down.",
+    goodOut:"Facilities has no rewards scheme. Security finds the stickers on four floors and has the fake sign-in page blocked before lunch. Eleven people had scanned it, and none of their accounts was used.",
+    part:"Do not scan it, and walk on.",
+    bad:"Scan it and sign in. Free coffee is free coffee.",
+    badOut:"The page looks like your sign-in page and passes your password straight on to the real one, so everything seems to work. The coffee, sadly, is not free.",
+    hint:"Who put that there? And why does coffee need your work password?"}
+   ]},
   call:"Somebody is walking over with a message for you. Very friendly. Hm.",
   rule:"Report phishing, suspicious links and suspicious logins at once through your organisation's incident-reporting channel. You do not need to be certain: when in doubt, report, and do not investigate alone.",
   stat:"The fines list does not count phishing as such. It counts what the attacker finds behind the click: 190 fines are for outside attacks that got in through a missing basic, such as an account with no second factor. Median fine EUR 49,000, and the share is growing: 2.8% of cases in 2019 to 2021, 9.7% in 2024 to 2026.",
@@ -612,6 +989,10 @@ var HERO={
     sub:"The night watch of the AI office. No rogue system gets past you.",
     clean:"Every call right. The night watch of the AI office, and no rogue system got past you.",
     alt:"A caped hero with red-tinted glasses and a node emblem on the chest, drawn like a comic book cover, facing you."},
+  cyber:{name:"Cyber Defender",line:"You are the Cyber Defender",
+    sub:"Half mortal, half firewall. Nothing got past the gate today.",
+    clean:"Every call right. Half mortal, half firewall, and nothing got past the gate.",
+    alt:"A caped figure with a copper braid, a wreath of light and a keyhole shield on the chest, drawn like a comic book cover, facing you."},
   locked:"Badge not earned today. Close the day without measures and the cape is yours.",
   spotless:"spotless day"
 };
@@ -630,8 +1011,15 @@ var LLAMA={
   sheep:{name:"Bit",
     hello:"Bzzt. I am Bit, the electric sheep. On the desk I am a llama. Stop, walk up to me and press E to pet me, and I will tell you what I know.",
     pet:["Bzzt. Petting registered. Petting appreciated.","Wool: synthetic. Affection: real.","That purring is a fan. It is a happy fan.","Yes, I dream. No, not of androids."]},
-  portal:{ai:"Through the portal and into the laptop. Your day on the desk is waiting where you left it.",
-    privacy:"Back on the desk. Gravity, coffee, paper. The AI office is waiting where you left it."},
+  /* In the Cyber bureau the animal is Patch, a small dragon. His facts repeat a figure or a rule from the bureau's cards. */
+  dragon:{name:"Patch",
+    hello:"Hrrm. I am Patch, the bureau dragon. I follow you. Stop, walk up to me and press E to pet me, and I will tell you what I know.",
+    pet:["Prrr. That is a smoke ring. It means yes.","A dragon keeps a hoard. Mine is copies, and I keep them somewhere else.","Warm. I am always warm. It is the tail.","Report it and I will toast it. That is the deal."],
+    fire:["Hrrm. Sorry. That was a sneeze. The sprinkler has it.","Toasted. The sprinkler disagrees, as usual.","It was only one sheet. There are more sheets.","I breathe fire. The console breathes water. We have an understanding."],
+    toast:"Reported, so I toasted his note. That is the deal."},
+  portal:{ai:"Through the portal and into the laptop. Whatever you left elsewhere is waiting as it was.",
+    privacy:"Back on the desk. Gravity, coffee, paper. Whatever you left elsewhere is waiting as it was.",
+    cyber:"Down the tube and out onto the console. Steel, lamps, paper. Whatever you left elsewhere is waiting as it was."},
   hello:"Hmm. I am Anon, the office llama. I follow you. Stop, walk up to me and press E to pet me, and I will tell you what I know.",
   about:"About \"{what}\":",
   pet:["Hmmm. Llamas hum when they are content. I am humming.","Yes. There. Pet me again and I will think of something useful.","Prrr. That is the spot.","Soft, warm, and in nobody's database. That is me."],
@@ -660,7 +1048,22 @@ var LLAMA={
     "Recruitment and hiring tools are on the high-risk list. The duties for those systems apply from 2 December 2027.",              /* ranking */
     "Every member state had to designate at least one market surveillance authority by 2 August 2025.",                              /* the letter */
     "Market surveillance authorities have had their enforcement powers since 2 August 2026. Hmm. They can ask you things."           /* the letter */
-   ]}
+   ]
+   ,cyber:[
+    "The bureau's cards rest on 952 security and breach fines, out of the 3,461 on the list. Hrrm. I counted twice.",              /* the start card */
+    "190 fines on the list are for outside attacks that got in through a missing basic. 32 of them are of EUR 1m or more.",        /* patch */
+    "Outside attacks through a missing basic were 2.8% of the fines in 2019 to 2021 and 9.7% in 2024 to 2026.",                    /* portal */
+    "Identity checks that let impostors in: 88 fines on the list, with a median of EUR 70,000.",                                   /* caller */
+    "A supplier is a root cause in 39 of the 952 security and breach fines on the list.",                                          /* supplier */
+    "Warnings that were ignored are a root cause in 20 of the 952 security and breach fines on the list.",                         /* alarm */
+    "132 fines on the list are for misconfiguration and public exposure. 11 of them are of EUR 1m or more.",                       /* link */
+    "NIS2: an early warning within 24 hours of becoming aware of a significant incident.",                                         /* threats */
+    "NIS2: the final report is due not later than one month after the incident notification.",                                     /* the final report */
+    "A breach notification may be sent in phases: what you know within 72 hours, and the rest as you find it.",                    /* clock */
+    "56 fines on the list are mainly for late or missing breach notification, and 83 more include it.",                            /* bounty, clock */
+    "Old systems are a root cause in 12 of the 952 security and breach fines on the list."                                         /* restore */
+   ]
+  }
 };
 var NEXT_NONE=["Nothing is waiting yet. Give it a second.","Nothing left to fly to. Enjoy the desk."];
 var FACT_NONE=["Nothing is waiting right now. Ask me again when something blinks.","No open situation, no fact. I only stamp what is on the desk."];
@@ -674,9 +1077,36 @@ var MISSED_QUIP="Small legs. I know. Run anyway.";
 
 /* A day: one situation drawn for every slot of the chosen desk. */
 var level="privacy",picks={},SITS={},SIX=[],ORDER=[];
-function npcName(who){return (who==="expert"&&LEVELS[level].expert)||(NPCS[who]?NPCS[who]["name"]:"")||"";}
+/* Life around the player: colleagues who walk by, the knitter on the privacy desk, the lambs in the AI office. It is small
+   talk and decoration. Nothing here is a rule, a figure or a hint, and nothing here is on a card. */
+var LIFE={
+  footer:"A colleague: ",
+  hello:{all:["You can do it!","Privacy is important.","How do you do?","Did you try the coffee?","Keep going. You are doing fine.","Good luck with the next one."],
+    privacy:["Six things on one desk. Rather you than me."],
+    ai:["I asked the chatbot. It said to ask you."],
+    cyber:["Quiet shift so far. Do not say that out loud."]},
+  pet:{privacy:["Ohh, nice llama. Can I pet it?","What a llama. May I pet it?"],
+    ai:["Cool sheep. Does it do \"bip bop\"?","Nice sheep. Does it beep if I pet it?"],
+    cyber:["Cool, fearless dragon you have. Can I pet it?","A dragon! Does it mind a pat?"]},
+  petted:{privacy:["So soft. Thank you.","Best llama on this desk."],
+    ai:["It does! Bip bop.","It beeped. I am keeping that."],
+    cyber:["Warm. Very warm.","It purrs. Like a small server."]},
+  /* in the Cyber bureau Patch wants to know who is walking about, and a colleague has a badge to show */
+  ask:["Are you an impostor?","Are you trying to hack us?","Who are you?","Show me your badge.","What is your name?","Where do you work? Which department?"],
+  badge:["No. Here is my badge. Finance.","Only the coffee machine. Facilities, see the badge.","Legal. It says so on my badge.","Here it is. My badge, my photo.","It is on my badge. Have a look.","Payroll, second floor. See the badge?"], /* the answer to the question with the same number */
+  knitter:{name:"Knitter",says:"The knitter: ",
+    none:"I am waiting for wool. Your llama sheds, you know, and I pick it up.",
+    scarf:"A scarf is on the needles. Handle three or four of those things on your desk and it will be done.",
+    more:"Gloves next, and a cap by the end of your day. Wool permitting.",
+    done:"All knitted. The wool is gone, and so is my afternoon.",
+    made:["One scarf. Llama-sized.","Gloves. Mind the thumbs.","A cap. With a bobble."],
+    say:["The knitter has left a scarf by the plant. It is made of Anon, more or less.","Gloves, by the plant. Knitted from what your llama left lying about.","And a cap. That is the whole set, and the day is nearly done."],
+    worn:["Anon is wearing the scarf. Anon is very pleased with Anon.","Gloves on. You can no longer feel the keys, but you look warm.","Cap on. The bobble is not up for discussion."]},
+  lambs:["A lamb! Three things done, and Bit has company.","A second lamb. They run on excitement and a very small battery.","Three lambs. That is a flock, and you have done all six."]
+};
+function npcName(who){if(who==="knitter")return level==="privacy"?LIFE.knitter.name:"";return (NPCS[who]&&LEVELS[level][who])||(NPCS[who]?NPCS[who]["name"]:"")||"";} /* a place may give the expert or the manager its own title */
 function buildDay(lv,pk){
-  if(typeof document!=="undefined"&&document.body)document.body.classList.toggle("ai",lv==="ai");
+  if(typeof document!=="undefined"&&document.body)document.body.classList.toggle("ai",lv==="ai");document.body.classList.toggle("cyber",lv==="cyber");
   var L=LEVELS[lv]||LEVELS.privacy;level=LEVELS[lv]?lv:"privacy";picks={};SITS={};SIX=[];
   L.slots.forEach(function(sl){
     var i=pk&&pk[sl.id]|0;if(i<0||i>=sl.vars.length)i=0;
@@ -686,13 +1116,14 @@ function buildDay(lv,pk){
   });
   ORDER=SIX.concat(["inspect"]);
   var ph=(pk&&pk._p&&pk._p.length===2)?pk._p:[0,1];picks._p=[ph[0]|0,ph[1]|0];
+  var PH=(level==="cyber"&&PHISH.cyber)?PHISH.cyber:PHISH; /* the bureau's visitor is the impostor */
   picks._p.forEach(function(pi,n){
-    var q=PHISH.pool[pi]||PHISH.pool[0];
-    SITS["phish"+(n+1)]={key:q.key,phish:true,who:"\""+q.claim+"\"",claim:q.claim,short:q.claim,dshort:"Unverified sender",pattern:"Phishing",median:0,title:q.title,
-      call:PHISH.call,text:q.text,data:q.data,hint:q.hint,fact:PHISH.fact,at:[10,7],limit:LIMIT,quip:PHISH.quip,rule:PHISH.rule,stat:PHISH.stat,src:PHISH.src,
+    var q=PH.pool[pi]||PH.pool[0];
+    SITS["phish"+(n+1)]={key:q.key,phish:true,who:"\""+q.claim+"\"",claim:q.claim,short:q.claim,dshort:PH.dshort||"Unverified sender",pattern:PH.pattern||"Phishing",median:0,title:q.title,
+      call:PH.call,text:q.text,data:q.data,hint:q.hint,fact:PH.fact,at:[10,7],limit:LIMIT,quip:PH.quip,rule:PH.rule,stat:PH.stat,src:PH.src,
       options:[
         {grade:"good",label:q.good,out:q.goodOut,fx:{trust:5,risk:-5}},
-        {grade:"part",label:q.part||"Delete it and get on with your day.",out:q.partOut||PHISH.partOut,fx:{risk:5}},
+        {grade:"part",label:q.part||"Delete it and get on with your day.",out:q.partOut||PH.partOut,fx:{risk:5}},
         {grade:"bad",label:q.bad,out:q.badOut,fx:{trust:-8,risk:13,att:4},storm:true}]};
   });
   var I=L.inspect,ins={},k2;for(k2 in I)ins[k2]=I[k2];ins.limit=LIMIT+12;ins.text="";SITS.inspect=ins;
@@ -722,7 +1153,7 @@ function drawPicks(lv,seen){
     sl.vars.forEach(function(v,i){var n=seen[lv+"."+v.key]|0;if(n<low){low=n;best=[i];}else if(n===low)best.push(i);});
     pk[sl.id]=best[Math.floor(Math.random()*best.length)];
   });
-  var n=PHISH.pool.length,a=Math.floor(Math.random()*n),b=(a+1+Math.floor(Math.random()*(n-1)))%n;pk._p=[a,b];
+  var n=((lv==="cyber"&&PHISH.cyber)?PHISH.cyber:PHISH).pool.length,a=Math.floor(Math.random()*n),b=(a+1+Math.floor(Math.random()*(n-1)))%n;pk._p=[a,b];
   return pk;
 }
 /* ---------- The desk ---------- */
@@ -789,6 +1220,21 @@ var SHEEP_SVG='<svg viewBox="0 0 54 62" width="100%" height="100%" aria-hidden="
   +'<circle cx="21.500" cy="35" r="2.900" fill="#0b1120"/><circle cx="32.500" cy="35" r="2.900" fill="#0b1120"/><circle cx="22.500" cy="33.900" r="1" fill="#fff"/><circle cx="33.500" cy="33.900" r="1" fill="#fff"/>'
   +'<ellipse cx="17" cy="40.500" rx="3" ry="2.200" fill="#ff8caa" opacity=".65"/><ellipse cx="37" cy="40.500" rx="3" ry="2.200" fill="#ff8caa" opacity=".65"/>'
   +'<path d="M24.500 40.500 q2.500 2.800 5 0" fill="none" stroke="#0b1120" stroke-width="1.900" stroke-linecap="round"/></svg>';
+var DRAGON_SVG='<svg viewBox="0 0 54 62" width="100%" height="100%" aria-hidden="true"><ellipse cx="27" cy="58" rx="18" ry="3.500" fill="rgba(30,42,53,.25)"/>'
+  +'<path d="M10 41 L2 24 L16 33 Z M44 41 L52 24 L38 33 Z" fill="#ffcf6b" stroke="#1e2a35" stroke-width="2.400" stroke-linejoin="round"/>'
+  +'<path d="M44 52 q9 0 7 -10" fill="none" stroke="#1e2a35" stroke-width="6.400" stroke-linecap="round"/><path d="M44 52 q9 0 7 -10" fill="none" stroke="#6a93b4" stroke-width="3.400" stroke-linecap="round"/>'
+  +'<path d="M51 42.500 q-4.500 -3.500 0 -9.500 q4.500 6 0 9.500 z" fill="#ff8a3c" stroke="#1e2a35" stroke-width="1.700" stroke-linejoin="round"/><ellipse cx="51" cy="39.500" rx="1.300" ry="2.100" fill="#ffe08a"/>'
+  +'<rect x="16" y="38" width="22" height="20" rx="9" fill="#6a93b4" stroke="#1e2a35" stroke-width="2.800"/><ellipse cx="27" cy="50.500" rx="7" ry="6" fill="#f3ead2"/>'
+  +'<path d="M22.500 49 q4.500 1.600 9 0 M23 52.500 q4 1.400 8 0" fill="none" stroke="#1e2a35" stroke-width="1" opacity=".35" stroke-linecap="round"/>'
+  +'<path d="M18 14 L14.500 4 L24 10 Z M36 14 L39.500 4 L30 10 Z" fill="#dbb556" stroke="#1e2a35" stroke-width="2.300" stroke-linejoin="round"/>'
+  +'<ellipse cx="27" cy="26" rx="16" ry="15" fill="#6a93b4" stroke="#1e2a35" stroke-width="2.800"/>'
+  +'<ellipse cx="27" cy="33.500" rx="9.500" ry="6.300" fill="#8fb3cf" stroke="#1e2a35" stroke-width="2.200"/>'
+  +'<circle cx="23.500" cy="31.800" r="1.100" fill="#1e2a35"/><circle cx="30.500" cy="31.800" r="1.100" fill="#1e2a35"/>'
+  +'<path d="M22.500 35.800 q4.500 2.800 9 0" fill="none" stroke="#1e2a35" stroke-width="1.900" stroke-linecap="round"/>'
+  +'<path d="M29.300 36.900 l1.100 2.700 l1.300 -3.100 z" fill="#fff" stroke="#1e2a35" stroke-width="1" stroke-linejoin="round"/>'
+  +'<circle cx="20" cy="22.500" r="4.300" fill="#fff" stroke="#1e2a35" stroke-width="1.800"/><circle cx="34" cy="22.500" r="4.300" fill="#fff" stroke="#1e2a35" stroke-width="1.800"/>'
+  +'<circle cx="20.800" cy="23" r="2.400" fill="#1e2a35"/><circle cx="34.800" cy="23" r="2.400" fill="#1e2a35"/><circle cx="21.700" cy="22" r=".85" fill="#fff"/><circle cx="35.700" cy="22" r=".85" fill="#fff"/>'
+  +'<ellipse cx="14.300" cy="29" rx="2.600" ry="1.900" fill="#ff8caa" opacity=".6"/><ellipse cx="39.700" cy="29" rx="2.600" ry="1.900" fill="#ff8caa" opacity=".6"/></svg>';
 function fillInka(root){var n=(root||document).querySelectorAll('[data-inka]');for(var i=0;i<n.length;i++)n[i].innerHTML=INKA_SVG;}
 fillInka();
 
@@ -801,6 +1247,7 @@ function reset(){
   bikes=0;clockT=0;phoneRings=0;phoneT=0;mobRings=0;factN=0;pencil=1;idleSharp=0;roll=null;dropT=0;bounceT=0;sharp={on:false,x:SHARP_HOME};actHeld=false;grindT=0;sharpSaid=0;sharpHold=false;bounceI=-1;pencilSolid();trail=[];auto=null;autoLast='';
   llama={x:player.x-42,y:player.y+10,dir:1,step:0,moving:false,pts:[],rt:0,pet:0,pets:0,z:0,vz:0,hopT:0,talk:0,factT:40,factN:Math.floor(Math.random()*20),hintN:0,hi:false};
   clips=[[12.300,5.800,.5],[17.300,11.200,-.8],[4.300,8.300,1.200],[9.600,10.300,.2],[19.500,2.600,2.100],[15.500,6.900,-.3]].map(function(c){return {x:c[0]*T,y:c[1]*T,rot:c[2],vx:0,vy:0,vr:0};});
+  fire=null;fireCool=40+Math.random()*25;fireN=0;RAIN.kick=0;lifeReset();
   paintMeters();
 }
 
@@ -822,7 +1269,9 @@ function saveGame(){
   }
   var o={v:1,clock:clock,meters:meters,flags:fl,log:log,queue:queue.map(function(q){return q.id;}),active:act,
     level:level,picks:picks,px:player.x,py:player.y,face:player.face,aware:aw,env:!!env,hints:hints,advice:advice,phish:[phishPlan,phishDone+((dialog&&dialog.done&&visitor&&visitor.id===dialog.id)?1:0)],ended:ended,at:Date.now()};
-  o.other=stash[level==='ai'?'privacy':'ai']||null; /* the day waiting on the other side is kept with this one */
+  /* the days that wait in the other places are kept with this one. other: the first of them, as the game stored it when it had two places */
+  o.others=Object.keys(stash).filter(function(k){return k!==level&&stash[k];}).map(function(k){return stash[k];});o.other=o.others[0]||null;
+  if(level==='privacy')o.knit=[knit.wool,knit.made,knit.worn]; /* what the knitter has made of Anon's wool, and who wears it */
   sset(KEY_SAVE,o);return o;
 }
 function saveSettings(){sset(KEY_SET,{muted:muted,read:readOn});}
@@ -843,7 +1292,14 @@ function resume(given,quiet){ /* given: a day handed over by the portal, and not
     if(!blocked(num(s.px,-1),num(s.py,-1))){player.x=+s.px;player.y=+s.py;}
     player.face=num(s.face,0);
     llama.x=player.x-30;llama.y=player.y+8;llama.hi=true;
-    if(!given&&s.other&&typeof s.other==='object'&&s.other.v===1&&LEVELS[s.other.level]&&s.other.level!==level){stash={};stash[s.other.level]=s.other;}
+    if(level==='privacy'&&Array.isArray(s.knit)&&Array.isArray(s.knit[1])&&Array.isArray(s.knit[2])){
+      knit.wool=Math.max(0,Math.min(9,Math.floor(num(s.knit[0],0))));
+      for(var ki=0;ki<3;ki++){knit.made[ki]=s.knit[1][ki]?1:0;knit.worn[ki]=(s.knit[1][ki]&&s.knit[2][ki])?1:0;}
+    }
+    if(!given){ /* others: the waiting days of all places; a save from before the third place has one, in other */
+      var ws=Array.isArray(s.others)?s.others:(s.other?[s.other]:[]);stash={};
+      ws.forEach(function(w){if(w&&typeof w==='object'&&w.v===1&&LEVELS[w.level]&&w.level!==level){delete w.other;delete w.others;stash[w.level]=w;}});
+    }
   }catch(e){sdel(KEY_SAVE);start();return;}
   paintMeters();overlay.hidden=true;$('ask').hidden=true;lastChip='';$('clock').textContent=fmtClock(clock);state='play';
   if(s.ended){endDay();return;}
@@ -996,7 +1452,13 @@ var sfx={
   mlem:function(){chime(660,.12,0,.018);chime(880,.15,.1,.016);},
   clink:function(i){var v=[.05,.034,.021,.012,.007][i]||.006;chime(2900-i*130,.05,0,v);chime(1750+i*40,.085,0,v*.6);},
   grind:function(){tone(95+Math.random()*40,.05,'sawtooth');tone(1700+Math.random()*900,.018,'square',.012);},
-  hero:function(){[523,659,784,1047,1319,1568].forEach(function(f,i){tone(f,.22,'triangle',i*.09);});tone(2093,.5,'triangle',.6);}
+  hero:function(){[523,659,784,1047,1319,1568].forEach(function(f,i){tone(f,.22,'triangle',i*.09);});tone(2093,.5,'triangle',.6);},
+  purr:function(){chime(110,.5,0,.05);chime(147,.55,.12,.04);chime(98,.7,.25,.032);},
+  whoosh:function(){tone(170,.3,'sawtooth',0,560);tone(90,.32,'triangle',.02,260);},
+  hiss:function(){for(var i=0;i<13;i++)chime(2700+Math.random()*2500,.1,i*.14,.007);},
+  bipbop:function(){chime(988,.1,0,.03);chime(659,.16,.13,.03);},
+  puff:function(){chime(392,.14,0,.02);},
+  hi:function(){chime(784,.1,0,.022);chime(988,.14,.09,.02);}
 };
 $('mute').addEventListener('click',function(){
   muted=!muted;paintMute();saveSettings();
@@ -1038,7 +1500,7 @@ function fmtClock(min){
 /* The footer keeps its height. A line too long for it grows upwards over the picture, and the two round buttons move up
    by as much, so that it never covers them. */
 function footLift(){var over=hintEl.classList.contains('talk')?Math.max(0,footEl.offsetHeight+10-hintEl.offsetHeight):0;canvas.parentNode.style.setProperty('--lift',over+'px');}
-function footIs(l){var f=l?(level==='ai'?2:1):0;if(footFace===f)return;footFace=f;var s=$('inka-btn').firstChild;if(s)s.innerHTML=f===2?SHEEP_SVG:f===1?LLAMA_SVG:INKA_SVG;} /* whose face is beside the line in the footer */
+function footIs(l){var f=l?(level==='ai'?2:level==='cyber'?3:1):0;if(footFace===f)return;footFace=f;var s=$('inka-btn').firstChild;if(s)s.innerHTML=f===3?DRAGON_SVG:f===2?SHEEP_SVG:f===1?LLAMA_SVG:INKA_SVG;} /* whose face is beside the line in the footer */
 function say(text,long,who){
   footEl.textContent=text;hintEl.classList.add('talk');toastT=long?Math.max(7,text.length/12):6;
   if(who==='llama'){footIs(true);llama.talk=toastT;}else{footIs(false);llama.talk=0;inkaHop=0.800;}
@@ -1068,7 +1530,7 @@ function sitText(id){
     var list=complaintList();
     if(!list.length)return s.lead+s.clean;
     var joined=list.length===1?list[0]:list.slice(0,-1).join('; ')+'; and '+list[list.length-1];
-    return s.lead+'It asks about '+joined+'. It wants an answer, with evidence, by a set date.';
+    return s.lead+(s.asks||'It asks about ')+joined+(s.wants||'. It wants an answer, with evidence, by a set date.');
   }
   return s.text;
 }
@@ -1141,7 +1603,7 @@ function openNpc(who){
   });
   card.appendChild(el('div','answers'));
   card.appendChild(opts);
-  var row=el('div','row'),c=el('button','primary','Back to the desk');c.type='button';c.addEventListener('click',leaveCard);row.style.marginTop='12px';row.appendChild(c);card.appendChild(row);
+  var row=el('div','row'),c=el('button','primary',LEVELS[level].back||'Back to the desk');c.type='button';c.addEventListener('click',leaveCard);row.style.marginTop='12px';row.appendChild(c);card.appendChild(row);
   addReadBtn();overlay.hidden=false;card.scrollTop=0;
   var first=opts.querySelector('button')?card:c;first.focus({preventScroll:true});card.scrollTop=0;
   if(readOn)readCard();
@@ -1191,7 +1653,12 @@ function resolve(id,grade,label,out,o){
   var b1=el('div','block');b1.appendChild(el('strong',null,'The rule'));b1.appendChild(el('span',null,s.rule));card.appendChild(b1);
   var b2=el('div','block');b2.appendChild(el('strong',null,s.median?'On the fines list':'Where this comes from'));b2.appendChild(el('span',null,s.stat));card.appendChild(b2);
   card.appendChild(el('p','note',s.src+'.'));
-  var c=el('button','primary',id==='inspect'?'See how the day ended':'Back to the desk');c.type='button';
+  if(s.real){ /* shown after the decision, never before: the case the scene was built from, in the words of its official source */
+    var b3=el('div','block real');b3.appendChild(el('strong',null,'The real case: '+s.real.org));b3.appendChild(el('span',null,s.real.text));card.appendChild(b3);
+    var np=el('p','note');np.appendChild(document.createTextNode('Source: '+s.real.src+'. '));
+    var lk=el('a',null,'Open the source');lk.href=s.real.url;lk.target='_blank';lk.rel='noopener noreferrer';np.appendChild(lk);card.appendChild(np);
+  }
+  var c=el('button','primary',id==='inspect'?'See how the day ended':(LEVELS[level].back||'Back to the desk'));c.type='button';
   c.addEventListener('click',closeDialog);card.appendChild(c);
   addReadBtn();overlay.hidden=false;c.focus({preventScroll:true});card.scrollTop=0;
   saveGame();if(readOn)readCard();
@@ -1212,7 +1679,8 @@ function closeDialog(){
   }
   if(d.planes){flags.marketingSent=true;planesT=6;}
   if(d.breach)spawn('breach');
-  if(visitor&&visitor.id===id){phishDone++;visitor.state='leaving';visitor.t=0;visitor.pts=null;visitor.happy=!!d.storm;if(d.storm)mailStorm();}
+  if(visitor&&visitor.id===id){phishDone++;visitor.state='leaving';visitor.t=0;visitor.pts=null;visitor.happy=!!d.storm;if(d.storm)mailStorm();
+    if(level==='cyber'&&d.grade==='good'&&!fire&&!reduceMotion){startFire(-1,visitor.x,visitor.y+6);say(LLAMA.dragon.toast,false,'llama');}} /* reported: Patch toasts the note he left */
   saveGame();canvas.focus();
 }
 
@@ -1228,7 +1696,7 @@ function verdict(){
 }
 /* The hero of a closed day and the badge under it. Both are drawn here as comic-book busts, facing the viewer, and both are
    people of the game's own: on the privacy desk a square-jawed hero in teal with an amber cape and a padlock on the chest; in the
-   AI office a woman with red-tinted glasses, a teal cape and a node in a hexagon. No figure, emblem or colours of an existing hero. */
+   AI office a woman with red-tinted glasses, a teal cape and a node in a hexagon; in the Cyber bureau a figure with a copper braid, a wreath of light and a keyhole shield. No figure, emblem or colours of an existing hero. */
 function heroSvg(kind){
   function dots(col,op){var s='';for(var y=8;y<190;y+=12)for(var x=(y/12%2?8:14);x<360;x+=12)s+='<circle cx="'+x+'" cy="'+y+'" r="'+(1.2+1.6*(y/190)).toFixed(2)+'"/>';return '<g fill="'+col+'" opacity="'+op+'">'+s+'</g>';}
   function rays(cx,cy,col,op){var s='',n=14;for(var i=0;i<n;i++){var a=i/n*Math.PI*2,b=a+Math.PI/n*.9;s+='<path d="M'+cx+' '+cy+' L'+(cx+Math.cos(a)*330).toFixed(1)+' '+(cy+Math.sin(a)*330).toFixed(1)+' L'+(cx+Math.cos(b)*330).toFixed(1)+' '+(cy+Math.sin(b)*330).toFixed(1)+' Z"/>';}return '<g class="hrays" fill="'+col+'" opacity="'+op+'">'+s+'</g>';}
@@ -1270,6 +1738,68 @@ function heroSvg(kind){
       +'<path d="M172 81 Q180 85.500 188 81" fill="none" '+L+' stroke-width="2.6"/><path d="M175 85.500 Q180 87.500 185 85.500" fill="none" stroke="#9c5f3f" stroke-width="2" stroke-linecap="round"/>'
       +'</g></g></svg>';
   }
+  if(kind==='cyber'){ /* The Cyber Defender. A demigod of the game's own: copper hair in a braid, a wreath of light,
+     seams of light on one cheek and the shoulders, an ink-blue cloak held by a key, a keyhole shield on the chest. */
+    k='#162029';L='stroke="'+k+'" stroke-linejoin="round" stroke-linecap="round"';
+    var lv='',q,side;
+    for(side=0;side<2;side++)for(q=0;q<6;q++){
+      var u=.04+q*.184,A=[150.500,51],Cc=[146,22],B=[176,11.500],
+        px=(1-u)*(1-u)*A[0]+2*u*(1-u)*Cc[0]+u*u*B[0],py=(1-u)*(1-u)*A[1]+2*u*(1-u)*Cc[1]+u*u*B[1],
+        tx=2*(1-u)*(Cc[0]-A[0])+2*u*(B[0]-Cc[0]),ty=2*(1-u)*(Cc[1]-A[1])+2*u*(B[1]-Cc[1]),
+        ang=Math.atan2(ty,tx)*180/Math.PI-(q%2?34:-30);
+      if(side){px=360-px;ang=180-ang;}
+      lv+='<ellipse cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" rx="5.6" ry="2.3" transform="rotate('+ang.toFixed(1)+' '+px.toFixed(1)+' '+py.toFixed(1)+')"/>';
+    }
+    var braid='',bq;for(bq=0;bq<6;bq++)braid+='<ellipse cx="'+(149-bq*3.1).toFixed(1)+'" cy="'+(80+bq*11.5).toFixed(1)+'" rx="'+(8.6-bq*.45).toFixed(1)+'" ry="7.2" transform="rotate('+(bq%2?24:-24)+' '+(149-bq*3.1).toFixed(1)+' '+(80+bq*11.5).toFixed(1)+')"/>';
+    return '<svg viewBox="0 0 360 190" role="img" aria-label="'+HERO.cyber.alt+'">'
+      +'<rect width="360" height="190" fill="#40586c"/>'+rays(180,70,'#4c657a',.9)+dots('#6a8499',.5)
+      /* two index cards drifting behind */
+      +'<g class="hdrift" fill="#f3ead2" stroke="#162029" stroke-width="1.5"><rect x="14" y="28" width="60" height="38" rx="3"/><rect x="290" y="20" width="56" height="36" rx="3"/></g>'
+      +'<g class="hdrift"><rect x="14" y="37" width="60" height="2" fill="#cf4a30"/><rect x="290" y="29" width="56" height="2" fill="#cf4a30"/>'
+      +'<g fill="#8399a8"><rect x="22" y="46" width="34" height="3" rx="1.5"/><rect x="22" y="54" width="44" height="3" rx="1.5"/><rect x="298" y="38" width="38" height="3" rx="1.5"/><rect x="298" y="46" width="26" height="3" rx="1.5"/></g></g>'
+      +'<g class="hin"><g class="hbob">'
+      /* the cloak */
+      +'<path class="hcape" d="M112 110 C74 126 50 162 34 196 L326 196 C310 162 286 126 248 110 Z" fill="#2a4062" '+L+' stroke-width="3.5"/>'
+      +'<path d="M112 110 C90 136 78 166 72 196 L34 196 C50 162 74 126 112 110 Z M248 110 C270 136 282 166 288 196 L326 196 C310 162 286 126 248 110 Z" fill="#1b2b45"/>'
+      /* shoulders and chest: a tunic of slate under the cloak */
+      +'<path d="M96 196 L100 154 C100 131 118 117 145 111 L165 103 Q180 112 195 103 L215 111 C242 117 260 131 260 154 L264 196 Z" fill="#5d7689" '+L+' stroke-width="3.5"/>'
+      +'<path d="M100 154 C100 172 99 186 96 196 L124 196 C122 180 124 166 130 153 C120 145 104 145 100 154 Z M260 154 C260 172 261 186 264 196 L236 196 C238 180 236 166 230 153 C240 145 256 145 260 154 Z" fill="#445a6c"/>'
+      +'<path d="M124 196 C122 180 124 166 130 153 M236 196 C238 180 236 166 230 153 M146 156 Q165 171 180 162 Q195 171 214 156" fill="none" '+L+' stroke-width="2.7"/>'
+      /* the cloak over both shoulders, and the seams of light in it */
+      +'<path d="M145 111 C124 116 106 128 100 150 C112 140 128 134 146 132 L160 118 Z M215 111 C236 116 254 128 260 150 C248 140 232 134 214 132 L200 118 Z" fill="#2a4062" '+L+' stroke-width="3"/>'
+      +'<g class="hvis" fill="none" stroke="#ffcf6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M108 144 l11 -9 l12 1 l9 -9"/><path d="M252 144 l-11 -9 l-12 1 l-9 -9"/></g>'
+      +'<g fill="#ffe7a8"><circle cx="119" cy="135" r="2"/><circle cx="131" cy="136" r="2"/><circle cx="241" cy="135" r="2"/><circle cx="229" cy="136" r="2"/></g>'
+      /* the chain of the cloak and its clasp, a key */
+      +'<path d="M150 124 Q180 140 210 124" fill="none" stroke="#162029" stroke-width="5.4" stroke-linecap="round"/><path d="M150 124 Q180 140 210 124" fill="none" stroke="#d6ae52" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 5.2"/>'
+      +'<g transform="translate(151.500 123.500) rotate(27)" '+L+' stroke-width="2.1" fill="#d6ae52"><rect x="5" y="-2" width="23" height="4" rx="1.6"/><rect x="18.500" y="2" width="3.400" height="5.600" rx=".8"/><rect x="24" y="2" width="3.400" height="4.200" rx=".8"/><circle cx="0" cy="0" r="6.400"/><circle cx="0" cy="0" r="2.400" fill="#2a4062" stroke-width="1.600"/></g>'
+      /* the emblem: a round shield with a keyhole in its boss */
+      +'<circle cx="180" cy="158" r="20" fill="#d6ae52" '+L+' stroke-width="3"/><circle cx="180" cy="158" r="14.500" fill="#33495c" '+L+' stroke-width="2.4"/>'
+      +'<path d="M180 150 a4.200 4.200 0 0 1 2.300 7.700 l2 8.300 h-8.600 l2 -8.300 a4.200 4.200 0 0 1 2.300 -7.700 z" fill="#f3ead2" '+L+' stroke-width="1.8"/>'
+      +'<path class="hvis" d="M167 150 a15 15 0 0 1 9 -6" fill="none" stroke="#fff1c9" stroke-width="2" stroke-linecap="round"/>'
+      /* neck and collar */
+      +'<path d="M162 86 L161 108 Q180 120 199 108 L198 86 Z" fill="#c08a64" '+L+' stroke-width="3"/>'
+      +'<path d="M162.500 100 Q180 111 197.500 100 L197.500 90 L162.500 90 Z" fill="#94623f"/>'
+      +'<path d="M157 103 L155 117 Q180 131 205 117 L203 103 Q180 116 157 103 Z" fill="#f3ead2" '+L+' stroke-width="3"/>'
+      /* hair behind, the braid over one shoulder */
+      +'<path d="M147 58 C141 22 161 4 182 4 C206 4 222 24 213 58 C213 72 211 82 207 90 L197 85 L163 85 L153 92 C148 82 147 70 147 58 Z" fill="#8c3f26" '+L+' stroke-width="3.2"/>'
+      +'<g fill="#a24a2b" '+L+' stroke-width="2.4">'+braid+'</g><rect x="127" y="141" width="13" height="6" rx="2.5" transform="rotate(-14 133 144)" fill="#d6ae52" '+L+' stroke-width="2"/>'
+      /* the face */
+      +'<path d="M154 48 C154 28 166 18 180 18 C194 18 206 28 206 48 L206 64 C206 80 195 92 180 95 C165 92 154 80 154 64 Z" fill="#c9926b" '+L+' stroke-width="3"/>'
+      +'<path d="M206 46 C205 62 202 76 195 84 C203 77 206 66 206 54 Z" fill="#a06e4b"/>'
+      +'<path d="M151.500 54 C148 31 160 15 180 14 C200 14 212 31 208.500 54 C204 41 197 32 188 27.500 C178 34 165 41 151.500 54 Z" fill="#8c3f26" '+L+' stroke-width="2.6"/>'
+      +'<path d="M162 28 C168 22 176 19 185 19" fill="none" stroke="#c8693f" stroke-width="2.4" stroke-linecap="round"/>'
+      /* the wreath of light */
+      +'<g class="hvis"><path d="M150.500 51 Q146 22 176 11.500 M209.500 51 Q214 22 184 11.500" fill="none" stroke="#ffcf6b" stroke-opacity=".4" stroke-width="8" stroke-linecap="round"/></g>'
+      +'<g fill="#ffd77e" stroke="#8a5a06" stroke-width="1.1">'+lv+'</g>'
+      /* brows, eyes with amber in them, the seam of light on the cheek, nose, mouth */
+      +'<path d="M160 45.500 L174 48.500 M200 45.500 L186 48.500" fill="none" '+L+' stroke-width="3.6"/>'
+      +'<path d="M160.500 55.500 Q167.500 51 175 55.500 Q167.500 59.500 160.500 55.500 Z M199.500 55.500 Q192.500 51 185 55.500 Q192.500 59.500 199.500 55.500 Z" fill="#fff" '+L+' stroke-width="1.9"/>'
+      +'<circle cx="168" cy="55.300" r="2.900" fill="#f2a41c"/><circle cx="192" cy="55.300" r="2.900" fill="#f2a41c"/><circle cx="168" cy="55.300" r="1.200" fill="'+k+'"/><circle cx="192" cy="55.300" r="1.200" fill="'+k+'"/><circle cx="168.900" cy="54.400" r=".8" fill="#fff"/><circle cx="192.900" cy="54.400" r=".8" fill="#fff"/>'
+      +'<g class="hvis"><path d="M159.500 63 l4.500 5.500 l-2 6.500 l5.500 5.500" fill="none" stroke="#ffcf6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="164" cy="68.500" r="1.500" fill="#ffe7a8"/><circle cx="162" cy="75" r="1.500" fill="#ffe7a8"/></g>'
+      +'<path d="M180 57 L178.500 67.500 Q180 70 184 68.500" fill="none" '+L+' stroke-width="2.1"/>'
+      +'<path d="M172 80.500 Q180 84.500 188 80.500" fill="none" '+L+' stroke-width="2.6"/><path d="M175.500 85.500 Q180 87.500 184.500 85.500" fill="none" stroke="#a06e4b" stroke-width="2" stroke-linecap="round"/>'
+      +'</g></g></svg>';
+  }
   k='#24160f';L='stroke="'+k+'" stroke-linejoin="round" stroke-linecap="round"';
   return '<svg viewBox="0 0 360 190" role="img" aria-label="'+HERO.privacy.alt+'"><defs><linearGradient id="hsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6cf"/><stop offset="1" stop-color="#fff4dc"/></linearGradient></defs>'
     +'<rect width="360" height="190" fill="url(#hsk)"/>'+rays(180,70,'#fff',.28)+dots('#2fa7a0',.2)
@@ -1304,6 +1834,9 @@ function heroSvg(kind){
     +'</g></g></svg>';
 }
 function badgeSvg(kind){
+  if(kind==='cyber')return '<svg viewBox="0 0 64 74" aria-hidden="true"><path d="M20 40 l-8 30 l11 -7 l6 9 l5 -26 z M44 40 l8 30 l-11 -7 l-6 9 l-5 -26 z" fill="#2a4062" stroke="#162029" stroke-width="2.500" stroke-linejoin="round"/>'
+    +'<circle cx="32" cy="27" r="24" fill="#d6ae52" stroke="#162029" stroke-width="3"/><circle cx="32" cy="27" r="17" fill="#33495c" stroke="#162029" stroke-width="2"/>'
+    +'<path d="M32 17 a5 5 0 0 1 2.800 9.200 l2.400 9.800 h-10.400 l2.400 -9.800 a5 5 0 0 1 2.800 -9.200 z" fill="#f3ead2" stroke="#162029" stroke-width="2" stroke-linejoin="round"/></svg>';
   if(kind==='ai')return '<svg viewBox="0 0 64 74" aria-hidden="true"><path d="M20 40 l-8 30 l11 -7 l6 9 l5 -26 z M44 40 l8 30 l-11 -7 l-6 9 l-5 -26 z" fill="#7ea6ff" stroke="#0b1120" stroke-width="2.500" stroke-linejoin="round"/>'
     +'<circle cx="32" cy="27" r="24" fill="#151e34" stroke="#5ad1c5" stroke-width="3"/><circle cx="32" cy="27" r="18" fill="none" stroke="#34436f" stroke-width="1.500"/>'
     +'<path d="M32 13 l11 6.500 v13 l-11 6.500 l-11 -6.500 v-13 z" fill="#1b2743" stroke="#a593ff" stroke-width="2.200" stroke-linejoin="round"/><circle cx="32" cy="26" r="4" fill="#5ad1c5"/></svg>';
@@ -1327,18 +1860,20 @@ function badgeBlock(kind,won,clean){
 }
 function endDay(){
   state='end';hush();var v=verdict();
-  var waiting=stash[level==='ai'?'privacy':'ai'];if(waiting)sset(KEY_SAVE,waiting);else sdel(KEY_SAVE); /* this day is over; the one on the other side, if any, is the one to come back to */
+  /* this day is over: a day that waits in another place becomes the saved one, and carries the third with it */
+  var waitK=Object.keys(stash).filter(function(k){return k!==level&&stash[k];});
+  if(waitK.length){var w0=stash[waitK[0]];w0.others=waitK.slice(1).map(function(k){return stash[k];});w0.other=w0.others[0]||null;sset(KEY_SAVE,w0);delete w0.others;delete w0.other;}else sdel(KEY_SAVE);
   sset(KEY_LAST,{desk:LEVELS[level].name,level:v.level,trust:Math.round(meters.trust),risk:Math.round(meters.risk),att:Math.round(meters.att),hints:hints,at:Date.now()});
   card.innerHTML='';
   card.appendChild(el('div','eyebrow','17:00, end of the day'));
   /* What the day's end says depends on the place (the AI Act knows no reprimand), on whether anything went wrong at all,
      and on what happened to the letter. */
-  var office=level==='ai',clean=log.every(function(l){return l.grade==='good';}),
+  var office=level==='ai'||level==='cyber',clean=log.every(function(l){return l.grade==='good';}), /* the bureau words its day's end as the AI office does */
     insp=log.filter(function(l){return l.id==='inspect';})[0],ig=insp?insp.grade:'missed';
   var titles=office?{closed:'File closed',reprimand:'Findings and a date to fix them',fine:'A formal case is opened'}
     :{closed:'Case closed',reprimand:'Reprimand and an order to fix',fine:'A fine is on its way'};
   var texts={
-    closed:clean?'The authority found nothing to act on. A quiet day like this is what good '+(office?'AI governance':'privacy work')+' looks like from the outside.'
+    closed:clean?'The authority found nothing to act on. A quiet day like this is what good '+(level==='cyber'?'security work':office?'AI governance':'privacy work')+' looks like from the outside.'
       :'The authority closes the file without measures. Not everything went right today, but what went wrong was limited.',
     reprimand:(office?'No penalty this time.':'No fine this time.')+' The authority sets a date for the fixes and will check that they were made.',
     fine:v.silent?(v.complaints?'The authority opens a formal case. What decided it was the letter you did not answer, as much as the day itself.'
@@ -1346,6 +1881,7 @@ function endDay(){
       :ig==='part'?'The authority opens a formal case. Too much was left unfixed during the day, and part of your answer to its letter turned out to be wrong.'
       :'The authority opens a formal case. You answered its letter properly, but too much was left unfixed during the day.'
   };
+  if(level==='cyber')texts.fine=texts.fine.replace('the letter you did not answer','the final report you did not send').replace('part of your answer to its letter turned out to be wrong','part of your final report turned out to be wrong').replace('You answered its letter properly','You sent the final report properly');
   var quips={closed:clean?'A spotless day. The machine that shrank you is being unplugged as we speak. Probably.'
       :'Closed. Not spotless, but closed. I stamped it before anyone could look again.',
     reprimand:'Not a disaster. Not a triumph. I have stamped "could do better" on your forehead. It will wash off.',
@@ -1353,7 +1889,7 @@ function endDay(){
       :'Well. On the bright side, you are very small, so the fine looks enormous from every angle.'};
   var h=el('h2','verdict '+v.level,titles[v.level]);h.id='card-title';card.appendChild(h);
   card.appendChild(el('p',null,texts[v.level]));
-  var kind=office?'ai':'privacy',won=v.level==='closed';
+  var kind=level==='cyber'?'cyber':(office?'ai':'privacy'),won=v.level==='closed';
   if(won){card.appendChild(heroBlock(kind,clean));sfx.hero();}
   card.appendChild(sayBlock(quips[v.level]));
   card.appendChild(badgeBlock(kind,won,clean));
@@ -1378,7 +1914,8 @@ function endDay(){
   card.appendChild(ul);
   var row=el('div','row');
   var again=el('button','primary','Play the day again');again.type='button';again.addEventListener('click',function(){start(level);});row.appendChild(again);
-  var other=level==='ai'?'privacy':'ai',ob=el('button','ghost','Switch to the '+LEVELS[other].name);ob.type='button';ob.addEventListener('click',function(){var s=stash[other];if(s){delete stash[other];resume(s);}else start(other);});row.appendChild(ob);
+  Object.keys(LEVELS).filter(function(k){return k!==level;}).forEach(function(other){
+    var ob=el('button','ghost',(stash[other]?'Back to the ':'Switch to the ')+LEVELS[other].name);ob.type='button';ob.addEventListener('click',function(){var s=stash[other];if(s){delete stash[other];resume(s);}else start(other);});row.appendChild(ob);});
   var a=el('a',null,LEVELS[level].link[0]);a.href=LEVELS[level].link[1];row.appendChild(a);
   card.appendChild(row);
   addReadBtn();overlay.hidden=false;again.focus({preventScroll:true});card.scrollTop=0;
@@ -1390,7 +1927,7 @@ var KEYMAP={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a
 window.addEventListener('keydown',function(e){
   if(paused){if(e.key==='Escape')askClose();return;}
   if(state==='dialog'&&dialog&&!dialog.done&&e.key==='Escape'){leaveCard();e.preventDefault();return;}
-  if(state==='dialog'&&dialog&&dialog.npc&&/^[1-9]$/.test(e.key)){var nb=card.querySelectorAll('.opt')[+e.key-1];if(nb)nb.click();e.preventDefault();return;}
+  if(state==='dialog'&&dialog&&(dialog.npc||dialog.travel)&&/^[1-9]$/.test(e.key)){var nb=card.querySelectorAll('.opt')[+e.key-1];if(nb)nb.click();e.preventDefault();return;}
   if(state==='dialog'&&dialog&&dialog.id&&!dialog.done&&(e.key==='1'||e.key==='2'||e.key==='3')){choose(+e.key-1);e.preventDefault();return;}
   if(state==='dialog'&&dialog&&!dialog.done&&(e.key==='h'||e.key==='H')){showHint();e.preventDefault();return;}
   if(state!=='play')return;
@@ -1492,7 +2029,7 @@ function air(dt){
       if(!wasDrift){var lc=Math.floor(player.x/T),lr=Math.floor(player.y/T);
         if((lc===11||lc===12)&&(lr===8||lr===9)&&!isActive('breach'))ringClock();
         else if(level!=='ai'&&lc>=2&&lc<=4&&(lr===2||lr===3))ringPhone();
-        else if(level!=='ai'&&(lc===8||lc===9)&&lr>=1&&lr<=3)ringMobile();}
+        else if(level==='privacy'&&(lc===8||lc===9)&&lr>=1&&lr<=3)ringMobile();}
       player.drift=true;
       var nf=nearestFree(Math.floor(player.x/T),Math.floor(player.y/T));
       if(nf){var dx=(nf[0]+.5)*T-player.x,dy=(nf[1]+.5)*T-player.y,d=Math.hypot(dx,dy)||1,st=Math.min(d,300*dt);player.x+=dx/d*st;player.y+=dy/d*st;}
@@ -1560,7 +2097,7 @@ function spawnVisitor(){
   var left=player.x>W/2,y=(2+Math.floor(Math.random()*11)+.5)*T,x=left?T*1.500:W-T*1.500;
   var nf=nearestFree(Math.floor(x/T),Math.floor(y/T));if(nf){x=(nf[0]+.5)*T;y=(nf[1]+.5)*T;}
   visitor={id:'phish'+(phishDone+1),x:x,y:y,sx:x,sy:y,state:'coming',t:0,seen:false,face:0,step:0,pts:null,rt:0,away:true};
-  sfx.spawn();say(PHISH.call);
+  sfx.spawn();say(SITS[visitor.id].call);
 }
 function walkVisitor(dt,tx,ty,speed){
   var v=visitor;v.rt-=dt;
@@ -1587,7 +2124,7 @@ function stepVisitor(dt){
   }
 }
 function mailStorm(){
-  if(reduceMotion)return;
+  if(reduceMotion||level==='cyber')return; /* the bureau's visitor brings no email */
   for(var i=0;i<16;i++){var a=Math.random()*Math.PI*2;parts.push({k:'plane',x:16*T,y:2.500*T,vx:Math.cos(a)*(180+Math.random()*160),vy:Math.sin(a)*(180+Math.random()*160),life:2,max:2,size:11,delay:i*.05});}
 }
 function drawVisitor(){
@@ -1622,6 +2159,8 @@ var ACTS=[
   {id:'clock',x:12*T,y:9*T,r:86,label:'Ring',py:62},
   {id:'deskphone',x:3.500*T,y:3*T,r:96,label:'Ring',py:62},
   {id:'mobile',x:9*T,y:2.500*T,r:96,label:'Ring',py:84},
+  {id:'walker',x:-999,y:-999,r:46,label:'Chat',pill:'E: say hello',py:36}, /* the nearest colleague who is walking by */
+  {id:'knitter',x:17.600*T,y:13.750*T,r:48,label:'Ask',py:38},
   {id:'sharpener',x:SHARP_HOME,y:SHARP_Y,r:64,label:'Push',pill:'E: push'},
   {id:'portal',x:PORTAL.x,y:PORTAL.y,r:50,label:'Go',py:46},
   {id:'llama',x:0,y:0,r:36,label:'Pet',pill:'E: pet '+LLAMA.name,py:42}
@@ -1634,9 +2173,14 @@ function findAct(){
     if(a.id==='cookie'&&bites>=3)return;
     if(a.id==='clock'&&isActive('breach'))return;
     if((a.id==='deskphone'||a.id==='mobile')&&level==='ai')return;
+    if(a.id==='mobile'&&level==='cyber')return; /* a key cabinet stands where the mobile phone lies on the desk */
+    if(a.id==='knitter'&&level!=='privacy')return; /* she sits on the privacy desk only */
+    if(a.id==='walker')return; /* a colleague who walks by comes last: see below */
     if(a.id==='sharpener'&&(pencil<=0||dropT>0||roll))return;
     var d=Math.hypot(player.x-a.x,player.y-a.y);if(d<a.r&&d/a.r<bd){bd=d/a.r;best=a;}
   });
+  /* a thing on the desk comes first: E next to the bell rings the bell, also when a colleague happens to stand there */
+  if(!best&&Math.hypot(player.x-WALK_ACT.x,player.y-WALK_ACT.y)<WALK_ACT.r)best=WALK_ACT;
   return best;
 }
 function drink(){
@@ -1745,8 +2289,9 @@ function llamaOffSolid(){
   var nf=nearestFree(c,r);if(nf){llama.x=(nf[0]+.5)*T;llama.y=(nf[1]+.5)*T;llama.pts=[];llama.vz=170;llama.z=1;}
 }
 function petLlama(){
-  var L=llama,PT=petOf();L.pets++;L.pet=1.300;L.pts=[];if(level==='ai')sfx.boop();else sfx.hum();
-  if(!reduceMotion)for(var i=0;i<4;i++)parts.push({k:'heart',x:L.x+(Math.random()-.5)*22,y:L.y-34*LS,vx:(Math.random()-.5)*28,vy:-32-Math.random()*22,life:1.200,max:1.200,size:7+Math.random()*3,delay:i*.1,col:level==='ai'?'#5ad1c5':'#ef6a4c'});
+  var L=llama,PT=petOf();L.pets++;L.pet=1.300;L.pts=[];if(level==='ai')sfx.boop();else if(level==='cyber')sfx.purr();else sfx.hum();
+  if(!reduceMotion)for(var i=0;i<4;i++)parts.push({k:'heart',x:L.x+(Math.random()-.5)*22,y:L.y-34*LS,vx:(Math.random()-.5)*28,vy:-32-Math.random()*22,life:1.200,max:1.200,size:7+Math.random()*3,delay:i*.1,col:level==='ai'?'#5ad1c5':level==='cyber'?'#ffb648':'#ef6a4c'});
+  if(level==='cyber'&&L.pets%3===0&&fireReady()){var bi=nearestBurn(1e9);if(bi>=0){startFire(bi);say(PT.fire[(fireN-1)%PT.fire.length],false,'llama');return;}} /* every third time: a happy flame */
   if(L.pets%2){say(PT.pet[Math.floor(L.pets/2)%PT.pet.length],false,'llama');return;}
   var ids=active.map(function(a){return a.id;}).filter(function(id){return SITS[id]&&SITS[id].hint;});
   if(ids.length){var id=ids[L.hintN++%ids.length];say(LLAMA.about.replace('{what}',SITS[id].title)+' '+SITS[id].hint,true,'llama');}
@@ -1777,6 +2322,7 @@ function stepLlama(dt){
   LLAMA_ACT.x=L.x;LLAMA_ACT.y=L.y;LLAMA_ACT.pill='E: pet '+petOf().name;
   if(state!=='play'||toastT>0)return;
   if(!L.hi&&playT>9){L.hi=true;llamaSay(petOf().hello);return;}
+  if(level==='cyber'){fireCool-=dt;if(fireCool<=0){fireCool=70+Math.random()*50;var bi=nearestBurn(250);if(bi>=0&&fireReady()&&!L.moving){startFire(bi);llamaSay(petOf().fire[(fireN-1)%petOf().fire.length]);return;}}} /* now and then, near a loose sheet */
   L.factT-=dt;if(L.factT<=0){L.factT=55+Math.random()*30;llamaSay(nextLlamaFact());}
 }
 /* The ribbon behind the player: three thin stripes in the colours of the place (teal, mustard and coral on the desk; teal,
@@ -1790,7 +2336,7 @@ function stepTrail(){
 }
 function drawTrail(){
   if(reduceMotion||trail.length<2)return;
-  var cols=MODE==='data'?['#b6ff5a']:AI?[AC.teal,AC.blue,AC.vio]:['#2fa7a0','#f2b632','#ef6a4c'],w=MODE==='data'?2:3.200,i,k;
+  var cols=MODE==='data'?['#b6ff5a']:AI?[AC.teal,AC.blue,AC.vio]:level==='cyber'?['#f3ead2','#ffb648','#9fb8c8']:['#2fa7a0','#f2b632','#ef6a4c'],w=MODE==='data'?2:3.200,i,k;
   ctx.lineCap='round';
   for(i=1;i<trail.length;i++){
     var a=trail[i-1],b=trail[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d,f=1-(tAnim-b.t)/TRAIL_LIFE;
@@ -1819,6 +2365,7 @@ function llamaParts(L,walk,happy,o){
   ctx.fillStyle='#ef6a4c';ctx.strokeStyle=o;ctx.lineWidth=1.600;R(-7.500,-23.500,11,9.500,2.500)();ctx.fill();
   ctx.fillStyle='#f2b632';ctx.fillRect(-4.500,-23.500,1.800,9.500);ctx.fillStyle='#2fa7a0';ctx.fillRect(-.9,-23.500,1.800,9.500);R(-7.500,-23.500,11,9.500,2.500)();ctx.stroke();
   legs([-3,3.500],0);
+  if(knit.worn[0])scarfOnLlama(o);
   /* ears, head, muzzle */
   var ear=reduceMotion?0:Math.sin(tAnim*2.300)*.5+(happy?-1:0);
   ctx.fillStyle='#f3dcb4';ctx.strokeStyle=o;ctx.lineWidth=1.800;
@@ -1874,10 +2421,10 @@ function drawLlama(){
   ctx.fillStyle='rgba(70,35,10,'+(.26*sh).toFixed(3)+')';ctx.beginPath();ctx.ellipse(x+1,L.y+1,14*sh*LS,5*sh*LS,0,0,7);ctx.fill();
   ctx.save();ctx.translate(x,y-bob);ctx.scale(L.dir*LS,LS);ctx.rotate(wig);
   ctx.lineJoin='round';ctx.lineCap='round';
-  if(level==='ai')sheepParts(L,walk,happy);else llamaParts(L,walk,happy,o);
+  if(level==='ai')sheepParts(L,walk,happy);else if(level==='cyber')dragonParts(L,walk,happy);else llamaParts(L,walk,happy,o);
   ctx.restore();
   if(L.talk>0){ /* it is saying something: a small bubble over its head */
-    var bx=x+L.dir*6*LS,by=y-(level==='ai'?49:52)*LS-bob,t3=reduceMotion?1:tAnim*5;
+    var bx=x+L.dir*6*LS,by=y-(level==='ai'?49:level==='cyber'?48:52)*LS-bob,t3=reduceMotion?1:tAnim*5;
     ctx.fillStyle=AI?'#1b2743':'#fff';ctx.strokeStyle=o===OUT&&AI?'#5ad1c5':o;ctx.lineWidth=2;R(bx-11,by-7,22,13,6.500)();ctx.fill();ctx.stroke();
     ctx.fillStyle=AI?'#5ad1c5':o;for(i=0;i<3;i++){ctx.globalAlpha=reduceMotion?1:.35+.65*Math.max(0,Math.sin(t3-i*.9));ctx.beginPath();ctx.arc(bx-5+i*5,by-.5,1.500,0,7);ctx.fill();}ctx.globalAlpha=1;
   }
@@ -1914,11 +2461,12 @@ function stepAuto(){
 }
 /* The portal: a round door on the left edge, on the desk and in the AI office. E on it takes the player to the
    other place. The day that is left waits there as it is and is picked up again on the way back. */
-function petOf(){return level==='ai'?LLAMA.sheep:LLAMA;} /* the llama of the desk is an electric sheep in the AI office */
-function usePortal(){
+function petOf(){return level==='ai'?LLAMA.sheep:(level==='cyber'?LLAMA.dragon:LLAMA);} /* the llama of the desk is an electric sheep in the AI office and a small dragon in the Cyber bureau */
+function usePortal(to){ /* to: a place; without one, the next place in order */
   if(state!=='play'||paused)return;
-  var from=level,to=from==='ai'?'privacy':'ai',cur=saveGame();
-  if(cur){delete cur.other;stash[from]=cur;}
+  var from=level,ks=Object.keys(LEVELS);if(typeof to!=='string'||!LEVELS[to]||to===from)to=ks[(ks.indexOf(from)+1)%ks.length];
+  var cur=saveGame();
+  if(cur){delete cur.other;delete cur.others;stash[from]=cur;}
   hush();sfx.flip();
   var s=stash[to];
   if(s){delete stash[to];resume(s,true);}else start(to,true);
@@ -1927,9 +2475,34 @@ function usePortal(){
   llama.x=player.x+40;llama.y=player.y+8;llama.pts=[];llama.dir=-1;trail=[];view.init=false;
   ringSpot(PORTAL.x,PORTAL.y);say(LLAMA.portal[to],true);saveGame();
 }
+/* With three places the portal asks where to go: a small card with the two other places on it. */
+function doneIn(s){return (s&&Array.isArray(s.log))?s.log.filter(function(l){return l&&l.id!=='inspect'&&l.id!=='breach'&&String(l.id).indexOf('phish')!==0;}).length:0;}
+function openTravel(){
+  if(state!=='play'||paused)return;
+  state='dialog';dialog={travel:true};keys={};target=null;path=null;hush();
+  card.innerHTML='';
+  card.appendChild(el('div','eyebrow',(level==='cyber'?'The tube':'The portal')+', '+fmtClock(clock)));
+  var h=el('h2',null,'Where to?');h.id='card-title';card.appendChild(h);
+  card.appendChild(el('p',null,'The day you leave waits for you as it is.'));
+  var opts=el('div','opts');
+  Object.keys(LEVELS).filter(function(k){return k!==level;}).forEach(function(k,i){
+    var b=el('button','opt');b.type='button';
+    b.appendChild(el('kbd',null,String(i+1)));b.appendChild(el('span',null,LEVELS[k].name+(stash[k]?': your day there is waiting, '+doneIn(stash[k])+' of 6 done':': a new day')));
+    b.addEventListener('click',function(){dialog=null;overlay.hidden=true;state='play';usePortal(k);});
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+  var row=el('div','row'),c=el('button','ghost','Stay here');c.type='button';c.addEventListener('click',leaveCard);row.style.marginTop='12px';row.appendChild(c);card.appendChild(row);
+  addReadBtn();overlay.hidden=false;card.scrollTop=0;card.focus({preventScroll:true});
+  if(readOn)readCard();
+}
+/* What the green button and the label say next to an object: two of the bureau's objects do something of their own. */
+function actWord(a){if(level==='cyber'){if(a.id==='ramp')return 'Restore';if(a.id==='mouse')return 'Flip';}return a.label;}
+function actPillText(a){if(level==='cyber'){if(a.id==='ramp')return 'E: run a test restore';if(a.id==='mouse')return 'E: flip the switch';}return a.pill||'E: '+a.label.toLowerCase()+(a.id==='ramp'?' the planes':'');}
 function drawPortal(){
   var x=PORTAL.x,y=PORTAL.y,t=reduceMotion?.6:tAnim,toAI=level!=='ai',i;
   if(MODE==='data'){NEON='#b6ff5a';S(C(x,y,29),'#fff',{flat:1});S(C(x,y,17),'#fff',{flat:1});return;}
+  if(level==='cyber'){cbTube();return;}
   if(AI)G(C(x,y,32),AC.amber);else S(C(x,y,32),'#5b6fb5',{sh:2});
   var g=ctx.createRadialGradient(x,y,2,x,y,26);
   if(toAI){g.addColorStop(0,'#2a3a6b');g.addColorStop(1,'#0b1120');}else{g.addColorStop(0,'#fff4dc');g.addColorStop(1,'#d9a066');}
@@ -1940,11 +2513,13 @@ function drawPortal(){
   ctx.globalAlpha=1;ctx.strokeStyle=AI?AC.amber:OUT;ctx.lineWidth=AI?1.600:2.500;ctx.beginPath();ctx.arc(x,y,26,0,7);ctx.stroke();
 }
 function clickMouse(){
+  if(level==='cyber'){clicks++;mouseT=.9;sfx.click();if(clicks===1)say('Click. One machine is off the network. That is all the switch does, and it is enough.');return;}
   clicks++;mouseT=.22;sfx.click();
   if(clicks===1)say('Click. Somewhere, a very large cursor just moved.');
 }
 function pushPlanes(){
   if(planesT>0)return;
+  if(level==='cyber'){pushes++;planesT=4.500;sfx.flip();if(pushes===1)say('A test restore. The reel came back, so the copy is real. There is no other test.');else if(pushes===3)say('Restored again. Patch approves. He has started a second hoard.');return;}
   pushes++;planesT=4.500;sfx.flip();if(!reduceMotion)flyPlanes();
   if(pushes===1)say(isDone('marketing')?'Wheee. Paper aviation at its finest.':(level==='ai'?'Those were only the test prints. The real video is still waiting for your decision.':'Those were only the test prints. The real list is still waiting for your decision.'));
 }
@@ -1961,7 +2536,7 @@ function doAct(){
   if(a.id==='mug')drink();else if(a.id==='bell')ringBell();else if(a.id==='mouse')clickMouse();
   else if(a.id==='ramp')pushPlanes();else if(a.id==='cookie')eatCookie();else if(a.id==='inka')inkaFact();
   else if(a.id==='clock')ringClock();else if(a.id==='deskphone')ringPhone();else if(a.id==='mobile')ringMobile();
-  else if(a.id==='sharpener')pushSharp();else if(a.id==='llama')petLlama();else if(a.id==='portal')usePortal();else openNpc(a.id);
+  else if(a.id==='sharpener')pushSharp();else if(a.id==='llama')petLlama();else if(a.id==='portal')openTravel();else if(a.id==='walker')chatWalker();else if(a.id==='knitter')chatKnitter();else openNpc(a.id);
 }
 /* Paper clips can be kicked around: they slide, spin and bounce off the big objects. */
 function stepClips(dt){
@@ -2010,6 +2585,8 @@ function stepParts(dt){
     p.life-=dt;if(p.life<=0){parts.splice(i,1);continue;}
     p.x+=p.vx*dt;p.y+=p.vy*dt;
     if(p.k==='conf'){p.vx*=.96;p.vy=p.vy*.96+260*dt;p.rot+=p.vr*dt;}
+    else if(p.k==='smoke'){p.vx+=16*dt;p.vy*=.985;}
+    else if(p.k==='drop'){p.vy+=520*dt;}
   }
 }
 
@@ -2019,16 +2596,17 @@ function keyClicks(){
   var c=Math.floor((player.x-DECK.x)/T),r=Math.floor((player.y-DECK.y)/T);
   var k=(player.z<3&&c>=0&&c<DECK.cols&&r>=0&&r<DECK.rows)?r*DECK.cols+c:-1;
   if(k!==lastKey){lastKey=k;if(k>=0)sfx.key(k);}
+  if(k>=0&&level==='cyber'){RAIN.kick=Math.max(RAIN.kick,player.moving?1:.55);RAIN.fx=(player.x-DECK.x)/(DECK.cols*T);} /* on the keys of the bureau: the numbers on the watch screen answer */
 }
 function update(dt){
-  playT+=dt;move(dt);stepTrail();keyClicks();
+  playT+=dt;move(dt);stepTrail();keyClicks();if(level==='cyber'){rainStep(dt);fireStep(dt);}
   if(caf>0){caf-=dt;if(!reduceMotion&&Math.random()<dt*9)parts.push({k:'conf',x:player.x+(Math.random()-.5)*22,y:player.y-player.z*.9-12,vx:(Math.random()-.5)*40,vy:-50,life:.5,max:.5,size:3,col:'#f2b632',rot:0,vr:8});}
   if(coffee<5){refillT+=dt;if(refillT>30){coffee=5;refillT=0;}}
-  stepLlama(dt);nearAct=findAct();stepSharp(dt);stepClips(dt);stepVisitor(dt);
+  stepLlama(dt);nearAct=findAct();stepSharp(dt);stepClips(dt);stepVisitor(dt);stepLife(dt);
   if(state!=='play')return;
   if(planesT>0)planesT-=dt;
   if(cookieT>0){cookieT-=dt;if(cookieT<=0)bites=0;}
-  masked=inCameraView();
+  masked=level!=='cyber'&&inCameraView(); /* in the bureau it is a lamp, and a lamp blurs nobody */
   if(masked&&!maskSaid){maskSaid=true;say('The camera just blurred you. Somebody switched on masking. I am almost proud.');}
   if(TIMED){
     var quiet=active.length===0;
@@ -2077,7 +2655,7 @@ function paintChips(){
     list.push('S'+LEVELS[level].name+': '+n+' of '+SIX.length+' done');
     SIX.forEach(function(id){list.push((isDone(id)?'D✓ ':'O')+SITS[id].short);});
     if(isActive('breach'))list.push('UBreach clock');else if(isDone('breach'))list.push('D✓ Breach clock');
-    if(isActive('inspect'))list.push('ULetter from the authority');
+    if(isActive('inspect'))list.push('U'+(SITS.inspect.chip||'Letter from the authority'));
     else if(n>=SIX.length&&queue.length&&!isActive('breach'))list.push('QAll six done. Something is on its way.');
   }
   var key=list.join('|');if(key===lastChip)return;lastChip=key;
@@ -2090,7 +2668,7 @@ function paintChips(){
 var OUT='#3b2418',AI=false,HOLO=false;
 /* The AI office (see drawScene): AC is its whole palette. Low on purpose: nothing white, one light per object. */
 var AC={teal:'#5ad1c5',blue:'#7ea6ff',vio:'#a593ff',amber:'#f1bf6b',coral:'#ff8a8f',glass:'#151e34',face:'#1b2743',pit:'#0b1120',line:'#34436f',text:'#d6e0f6',dim:'#6f7da6'};
-function ff(){return (level==='ai'&&MODE==='desk')?'"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,sans-serif':'"Baloo 2",ui-rounded,system-ui,sans-serif';}
+function ff(){if(level==='cyber'&&MODE==='desk')return MONO;return (level==='ai'&&MODE==='desk')?'"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,sans-serif':'"Baloo 2",ui-rounded,system-ui,sans-serif';}
 function hue(col){ /* which light of the office a desk colour becomes */
   var m=/^#([0-9a-f]{6})$/i.exec(col);if(!m)return AC.blue;
   var n=parseInt(m[1],16),r=n>>16,g=(n>>8)&255,b=n&255;
@@ -2132,7 +2710,7 @@ function S(build,col,o){
     var lw=o.lw||3,d=o.flat?0:(o.d==null?(o.sh?Math.min(o.sh,6):7):o.d);
     if(HOLO){G(build,hue(col),{flat:o.flat,noline:o.noline});return;}
     if(!o.flat){
-      ctx.save();ctx.translate(5,d+(o.sh||5)*1.200);build();ctx.fillStyle=AI?'rgba(0,0,0,.3)':'rgba(70,35,10,.24)';ctx.fill();ctx.restore();
+      ctx.save();ctx.translate(5,d+(o.sh||5)*1.200);build();ctx.fillStyle=AI?'rgba(0,0,0,.3)':(level==='cyber'?'rgba(16,26,36,.3)':'rgba(70,35,10,.24)');ctx.fill();ctx.restore();
       if(d>0){
         ctx.fillStyle=shade(col);ctx.strokeStyle=OUT;ctx.lineWidth=lw;ctx.lineJoin='round';
         ctx.save();ctx.translate(0,d);build();ctx.fill();ctx.stroke();ctx.restore();
@@ -2159,7 +2737,7 @@ function rnd(i){var x=Math.sin(i*127.100+311.700)*43758.545;return x-Math.floor(
 
 function drawGround(){
   ctx.setTransform(1,0,0,1,0,0);
-  ctx.fillStyle=MODE==='desk'?(level==='ai'?'#090d18':'#24160f'):'#0a0720';ctx.fillRect(0,0,view.cw,view.ch);
+  ctx.fillStyle=MODE==='desk'?(level==='ai'?'#090d18':level==='cyber'?'#141d26':'#24160f'):'#0a0720';ctx.fillRect(0,0,view.cw,view.ch);
   ctx.setTransform(view.s,0,0,view.s,view.ox+view.sx,view.oy+view.sy);
   var slab=R(16,16,W-32,H-32,34);
   if(MODE==='desk'&&level==='ai'){ /* a dark room inside the computer: matt floor, faint grid, a dock under each app, slow traces */
@@ -2193,6 +2771,8 @@ function drawGround(){
     ctx.font='600 12px '+ff();ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle=AC.dim;ctx.fillText('A I   G O V E R N A N C E   O F F I C E',W-76,29);
     ctx.restore();
     slab();ctx.lineWidth=9;ctx.strokeStyle='rgba(126,166,255,.07)';ctx.stroke();ctx.lineWidth=1.500;ctx.strokeStyle=AC.line;ctx.stroke();
+  }else if(MODE==='desk'&&level==='cyber'){
+    cbGround(slab);
   }else if(MODE==='desk'){
     ctx.fillStyle='rgba(0,0,0,.4)';R(30,40,W-40,H-40,40)();ctx.fill();
     var aiDesk=false;slab();ctx.fillStyle=LEVELS[level].desk;ctx.fill();
@@ -2226,7 +2806,7 @@ function drawCone(){
   var a=camAngle(),cr=camReach(),L=cr.L,sp=cr.sp,on=isActive('camera');
   var pts=[CAM.x,CAM.y,CAM.x+Math.cos(a-sp)*L,CAM.y+Math.sin(a-sp)*L,CAM.x+Math.cos(a+sp)*L,CAM.y+Math.sin(a+sp)*L];
   P(pts)();
-  if(MODE==='desk'){ctx.fillStyle=AI?(on?'rgba(255,138,143,.12)':'rgba(126,166,255,.08)'):(on?'rgba(239,106,76,.2)':'rgba(255,255,255,.16)');ctx.fill();
+  if(MODE==='desk'){ctx.fillStyle=AI?(on?'rgba(255,138,143,.12)':'rgba(126,166,255,.08)'):(level==='cyber'?(on?'rgba(255,196,110,.36)':'rgba(255,228,165,.26)'):(on?'rgba(239,106,76,.2)':'rgba(255,255,255,.16)'));ctx.fill();
     if(AI){ctx.strokeStyle=on?'rgba(255,138,143,.4)':'rgba(126,166,255,.28)';ctx.lineWidth=1;ctx.setLineDash([3,6]);ctx.stroke();ctx.setLineDash([]);}}
   else{ctx.fillStyle=on?'rgba(255,79,216,.2)':'rgba(61,242,255,.1)';ctx.fill();ctx.strokeStyle=on?'#ff4fd8':'#3df2ff';ctx.lineWidth=1.500;ctx.setLineDash([6,6]);ctx.stroke();ctx.setLineDash([]);}
 }
@@ -2533,6 +3113,7 @@ function drawPlayer(){
     S(C(2,0,7.800),'#f3c79e',{flat:1,lw:2.500});
     ctx.fillStyle=OUT;ctx.beginPath();ctx.arc(1.500,0,7.800,Math.PI*.55,Math.PI*1.450);ctx.fill();
     ctx.beginPath();ctx.arc(-7.500,0,3.600,0,7);ctx.fill();
+    if(level==='privacy')knitOnPlayer();
     ctx.restore();
     if(masked){ /* in the camera's view: a privacy mosaic instead of a person */
       var MC=['#2fa7a0','#f3c79e','#3b2418','#ef6a4c','#7fc9c4','#c79a74'],cs=6*sc,tk=reduceMotion?0:Math.floor(tAnim*5);
@@ -2555,6 +3136,8 @@ function drawParts(){
       ctx.beginPath();ctx.moveTo(0,6);ctx.bezierCurveTo(-11,-2,-6,-10,0,-4);ctx.bezierCurveTo(6,-10,11,-2,0,6);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();ctx.globalAlpha=1;}
     else if(p.k==='ring'){ctx.strokeStyle=MODE==='desk'?'rgba(242,182,50,'+f+')':'rgba(61,242,255,'+f+')';ctx.lineWidth=4*f+1;ctx.beginPath();ctx.arc(p.x,p.y,26+(1-f)*60,0,7);ctx.stroke();}
     else if(p.k==='plane'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.atan2(p.vy,p.vx));NEON='#ff4fd8';S(P([-14,-9,16,0,-14,9,-8,0]),'#fff',{sh:8,lw:2,d:0});ctx.restore();}
+    else if(p.k==='smoke'){if(MODE!=='desk')return;ctx.fillStyle='rgba('+p.col+','+(f*.5).toFixed(2)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.size*(2.100-f),0,7);ctx.fill();}
+    else if(p.k==='drop'){if(MODE!=='desk')return;ctx.strokeStyle='rgba(190,226,246,'+Math.min(1,f*2).toFixed(2)+')';ctx.lineWidth=p.size;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*.02,p.y-p.vy*.02);ctx.stroke();}
   });
 }
 /* ---------- The AI office: its own objects on the desk's footprints. Each is what the cards call it: the procurement
@@ -2721,17 +3304,751 @@ function aiFern(){ /* the plant, grown from light */
     ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(74,0);for(var v=1;v<5;v++){ctx.moveTo(8+v*13,0);ctx.lineTo(16+v*13,-7);ctx.moveTo(8+v*13,0);ctx.lineTo(16+v*13,7);}ctx.globalAlpha=.4;ctx.stroke();ctx.globalAlpha=1;
     ctx.restore();}
 }
+/* ---------- The Cyber bureau: a duty console of enamelled steel with cream keys, brass and amber lamps, on the desk's
+   footprints. Six stations, one for each function of the NIST Cybersecurity Framework: the red phone (Respond), the key
+   cabinet (Protect), the watch screen (Detect), the card index (Identify), the tape deck (Recover) and the rulebook
+   under the lamp (Govern). A place of the game's own: no figure, emblem or prop of an existing work. ---------- */
+var CB={out:'#1e2a35',steel:'#6f8798',steelD:'#566d7e',steelL:'#8399a8',navy:'#33495c',navyD:'#263847',cream:'#f3ead2',paper:'#fbf5e4',brass:'#d6ae52',brassD:'#a07f2c',amber:'#ffb648',red:'#cf4a30',redD:'#8f2a1b',ink:'#22303c',pale:'#c9dbe6'};
+function cbPlate(x,y,s){ /* a small brass plate with a name engraved in it */
+  ctx.font='700 11px '+ff();var w=ctx.measureText(s).width+18;
+  ctx.fillStyle='rgba(18,28,38,.3)';R(x+1.5,y+2.5,w,17,3)();ctx.fill();
+  R(x,y,w,17,3)();ctx.fillStyle=CB.brass;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=CB.out;ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(x+3,y+2.5,w-6,1.5);
+  ctx.fillStyle=CB.out;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(s,x+9,y+9.5);
+  ctx.fillStyle=CB.brassD;ctx.beginPath();ctx.arc(x+4.5,y+8.5,1.2,0,7);ctx.arc(x+w-4.5,y+8.5,1.2,0,7);ctx.fill();
+}
+function cbGround(slab){
+  ctx.fillStyle='rgba(0,0,0,.45)';R(30,40,W-40,H-40,40)();ctx.fill();
+  slab();ctx.fillStyle=CB.steel;ctx.fill();
+  ctx.save();slab();ctx.clip();
+  var i,g;
+  /* brushed enamel */
+  ctx.strokeStyle='rgba(255,255,255,.045)';ctx.lineWidth=2;
+  for(i=0;i<60;i++){var gx=rnd(i)*W,gy=rnd(i+50)*H,gl=60+rnd(i+90)*200;ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx+gl,gy);ctx.stroke();}
+  /* the light of the lamps */
+  g=ctx.createRadialGradient(560,330,40,560,330,720);g.addColorStop(0,'rgba(255,232,186,.3)');g.addColorStop(1,'rgba(255,232,186,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  /* a recessed panel under each station */
+  [[1.600,1.500,3.700,2.900],[7.700,.600,2.600,3.700],[12.600,.600,6.800,5.900],[2.600,9.700,3.700,3.600],[19.600,9.600,3.800,2.900],[19.800,1.050,4.900,2.400]].forEach(function(z){
+    R(z[0]*T,z[1]*T,z[2]*T,z[3]*T,14)();ctx.fillStyle='rgba(38,56,71,.2)';ctx.fill();ctx.strokeStyle='rgba(30,42,53,.4)';ctx.lineWidth=2;ctx.stroke();
+    R(z[0]*T+2,z[1]*T+3,z[2]*T-4,z[3]*T-4,13)();ctx.strokeStyle='rgba(255,255,255,.1)';ctx.lineWidth=1.5;ctx.stroke();});
+  /* the seams between the plates of the console, and their rivets */
+  var SE=[[11.400,6.700,11.400,15.700],[.4,6.700,12.300,6.700],[19.300,6.700,25.700,6.700],[19.300,3.900,19.300,9.300]];
+  SE.forEach(function(s){
+    ctx.strokeStyle='rgba(30,42,53,.3)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(s[0]*T,s[1]*T);ctx.lineTo(s[2]*T,s[3]*T);ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(s[0]*T+2.5,s[1]*T+2.5);ctx.lineTo(s[2]*T+2.5,s[3]*T+2.5);ctx.stroke();});
+  function rivet(x,y){ctx.fillStyle='rgba(18,28,38,.35)';ctx.beginPath();ctx.arc(x+1,y+1.5,4.2,0,7);ctx.fill();ctx.fillStyle=CB.steelL;ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(30,42,53,.55)';ctx.lineWidth=1.2;ctx.stroke();ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.arc(x-1.2,y-1.2,1.3,0,7);ctx.fill();}
+  for(i=1;i<COLS;i+=2){rivet(i*T+24,31);rivet(i*T+24,H-31);}
+  for(i=2;i<ROWS-1;i+=2){rivet(31,i*T);rivet(W-31,i*T);}
+  [[11.400,7.200],[11.400,15.300],[.9,6.700],[19.300,4.300],[19.300,8.900],[25.200,6.700]].forEach(function(p){rivet(p[0]*T,p[1]*T);});
+  /* the name of the place, on a plate */
+  ctx.font='700 12px '+ff();var nm='C Y B E R   B U R E A U',nw=ctx.measureText(nm).width+26;
+  R(W-70-nw,21,nw,19,3)();ctx.fillStyle=CB.brass;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=CB.out;ctx.stroke();
+  ctx.fillStyle=CB.out;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(nm,W-70-nw+13,31);
+  /* the name of each station */
+  cbPlate(2.050*T,4.230*T,'RESPOND');cbPlate(8.050*T,4.230*T,'PROTECT');cbPlate(13.050*T,6.130*T,'DETECT');
+  cbPlate(3.050*T,13.060*T,'IDENTIFY');cbPlate(20.050*T,12.130*T,'RECOVER');cbPlate(20.000*T,3.000*T,'GOVERN');
+  ctx.restore();
+  slab();ctx.lineWidth=6;ctx.strokeStyle=CB.out;ctx.stroke();
+}
+function cbFlat(){
+  /* two index cards with the two clocks, paperclips, crumbs and the open rulebook: you can walk over these */
+  NEON='#3df2ff';var i;
+  ctx.save();ctx.translate(5.900*T,5.700*T);ctx.rotate(-.12);
+  S(R(-47,-35,94,70,3),CB.paper,{sh:2,d:0});
+  if(MODE==='desk'){ctx.fillStyle=CB.red;ctx.fillRect(-47,-20,94,2.2);
+    ctx.strokeStyle='rgba(51,73,92,.3)';ctx.lineWidth=1.4;ctx.beginPath();for(i=0;i<3;i++){ctx.moveTo(-39,6+i*10);ctx.lineTo(39,6+i*10);}ctx.stroke();
+    ctx.font='700 9px '+ff();ctx.fillStyle=CB.steelD;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('EARLY WARNING',-39,-27);
+    txt(LEVELS[level].notes[0],0,-6,19,CB.out);}
+  ctx.restore();
+  ctx.save();ctx.translate(7.100*T,4.500*T);ctx.rotate(.16);
+  S(R(-39,-29,78,58,3),CB.pale,{sh:2,d:0});
+  if(MODE==='desk'){ctx.fillStyle=CB.navy;ctx.fillRect(-39,-16,78,2.2);ctx.font='700 9px '+ff();ctx.fillStyle=CB.navy;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('NOTIFY',-32,-22);
+    txt(LEVELS[level].notes[1],0,5,19,CB.out);}
+  ctx.restore();
+  /* the rulebook, open under the lamp */
+  ctx.save();ctx.translate(20.950*T,1.800*T);ctx.rotate(-.05);
+  S(R(-46,-28,92,56,5),CB.navy,{sh:2,d:2,lw:2.500});
+  S(R(-41,-24,40,48,2),CB.paper,{flat:1,lw:2});S(R(1,-24,40,48,2),CB.paper,{flat:1,lw:2});
+  if(MODE==='desk'){
+    ctx.strokeStyle='rgba(51,73,92,.38)';ctx.lineWidth=1.5;ctx.beginPath();
+    for(i=0;i<5;i++){ctx.moveTo(-36,-15+i*8);ctx.lineTo(-6-(i===4?12:0),-15+i*8);ctx.moveTo(6,-15+i*8);ctx.lineTo(36-(i===2?14:0),-15+i*8);}ctx.stroke();
+    ctx.fillStyle=CB.red;ctx.fillRect(22,-24,5,34);P([22,10,27,10,24.500,15])();ctx.fill();
+    for(i=0;i<3;i++){ctx.fillStyle=CB.brass;ctx.strokeStyle=CB.out;ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(0,-15+i*15,3.2,0,7);ctx.fill();ctx.stroke();}
+  }
+  ctx.restore();
+  if(MODE==='desk'){
+    ctx.strokeStyle='#c7d2da';ctx.lineWidth=3;ctx.lineCap='round';
+    clips.forEach(function(c){ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.rot);ctx.beginPath();ctx.moveTo(-14,-5);ctx.lineTo(10,-5);ctx.arc(10,0,5,-1.570,1.570);ctx.lineTo(-10,5);ctx.arc(-10,1,4,1.570,4.710);ctx.lineTo(8,-3);ctx.stroke();ctx.restore();});
+    ctx.fillStyle='#b8803f';[[21.300,7.900],[20.700,8.200],[21.800,8.500],[20.400,7.500]].forEach(function(c,k){ctx.beginPath();ctx.arc(c[0]*T,c[1]*T,2+k%2,0,7);ctx.fill();});
+  }
+}
+function cbPhone(){ /* Respond: the red phone */
+  neonFor('request');var x=2*T,y=2*T,on=isActive('request'),i;
+  S(R(x+4,y+4,136,88,22),CB.red);
+  S(R(x+12,y+11,36,74,18),CB.redD,{sh:3});
+  S(C(x+30,y+27,10),'#b33b26',{flat:1,lw:2,deskOnly:1});S(C(x+30,y+69,10),'#b33b26',{flat:1,lw:2,deskOnly:1});
+  S(C(x+93,y+48,33),CB.cream,{sh:3});
+  var spin=(phoneT>0&&!reduceMotion)?Math.sin(phoneT*9)*.5:0;
+  for(i=0;i<10;i++){var a=-.35+i*.53+spin;S(C(x+93+Math.cos(a)*23,y+48+Math.sin(a)*23,4.700),CB.ink,{flat:1,noline:1,deskOnly:1});}
+  S(C(x+93,y+48,11.500),CB.brass,{flat:1,lw:2});
+  var blink=(on&&(reduceMotion||Math.sin(tAnim*10)>0))||(phoneT>0&&(reduceMotion||Math.sin(tAnim*30)>0));
+  S(C(x+129,y+17,6),blink?CB.amber:'#7a5a2a',{flat:1,lw:2});
+  if(blink&&MODE==='desk'){ctx.fillStyle='rgba(255,182,72,.32)';ctx.beginPath();ctx.arc(x+129,y+17,14,0,7);ctx.fill();}
+}
+function cbKey(kx,ky){
+  S(R(kx-1.700,ky+4,3.400,14,1),CB.brass,{flat:1,lw:1.500});
+  S(R(kx+1,ky+11,4,2.600,.8),CB.brass,{flat:1,lw:1.300,deskOnly:1});S(R(kx+1,ky+15,3,2.600,.8),CB.brass,{flat:1,lw:1.300,deskOnly:1});
+  S(C(kx,ky+1,5.200),CB.brass,{flat:1,lw:1.800});S(C(kx,ky+1,1.900),CB.cream,{flat:1,lw:1.200,deskOnly:1});
+}
+function cbCabinet(){ /* Protect: the key cabinet */
+  neonFor('notetaker');var x=8*T,y=1*T,on=isActive('notetaker'),r,c;
+  S(R(x+8,y+6,80,132,9),CB.navy);
+  S(R(x+15,y+15,66,114,5),CB.cream,{flat:1,lw:2});
+  for(r=0;r<3;r++)for(c=0;c<3;c++){
+    var kx=x+27+c*21,ky=y+31+r*34,gone=on&&r===1&&c===2;
+    if(MODE==='desk'){ctx.fillStyle=CB.ink;ctx.beginPath();ctx.arc(kx,ky-7,2.300,0,7);ctx.fill();}
+    if(gone){if(MODE==='desk'&&(reduceMotion||Math.sin(tAnim*6)>0)){ctx.strokeStyle=CB.red;ctx.lineWidth=2;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(kx,ky+6,9,0,7);ctx.stroke();ctx.setLineDash([]);}continue;}
+    if(r===2&&c===0){ /* the hardware key */
+      S(R(kx-3.500,ky-5,7,7,1.500),'#c7d2da',{flat:1,lw:1.500,deskOnly:1});S(R(kx-6,ky+1,12,18,3),CB.ink,{flat:1,lw:1.800});
+      S(C(kx,ky+10,2.600),(reduceMotion||Math.sin(tAnim*3)>-.4)?'#7fdcaa':'#2f6b4c',{flat:1,noline:1,deskOnly:1});continue;}
+    cbKey(kx,ky);
+  }
+}
+function cbScreen(){ /* Detect: the watch screen, and the keys of the console in front of it */
+  neonFor('email');var x=13*T,y=1*T,on=isActive('email'),r,c;
+  S(R(DECK.x+2,DECK.y-4,284,146,12),CB.navy,{sh:4});
+  var pc=Math.floor((player.x-DECK.x)/T),pr=Math.floor((player.y-DECK.y)/T);
+  for(r=0;r<3;r++)for(c=0;c<6;c++){
+    var ack=(c===5&&r===1),down=(c===pc&&r===pr&&player.z<3),kx=DECK.x+c*T+24,ky=DECK.y+r*T+19+(down?4:0);
+    S(C(kx,ky,17.500),ack?CB.red:CB.cream,{sh:down?1:5,lw:2.500});
+    if(MODE==='desk'){ctx.strokeStyle=ack?'rgba(255,255,255,.4)':'rgba(160,127,44,.65)';ctx.lineWidth=1.600;ctx.beginPath();ctx.arc(kx,ky,13,0,7);ctx.stroke();
+      if(ack)txt('ACK',kx,ky+1,10,'#fff');}
+  }
+  S(R(x+2,y+4,284,90,10),CB.navy);
+  S(R(x+12,y+12,226,70,5),'#07130d',{flat:1,lw:2});
+  if(MODE==='desk'){
+    if(RAIN.cv){
+      ctx.save();R(x+13,y+13,224,68,4)();ctx.clip();
+      ctx.drawImage(RAIN.cv,x+12.200,y+12,RAIN.cols*RAIN.cw,RAIN.rows*RAIN.ch);
+      var quiet=1-Math.min(1,RAIN.kick*1.700); /* while somebody walks on the keys the line gives way to the figure in the numbers */
+      if(on&&quiet>.02){ /* a case is waiting here: one line of the flow stands still, in red */
+        ctx.globalAlpha=quiet;
+        ctx.fillStyle=(reduceMotion||Math.sin(tAnim*7)>0)?'rgba(255,92,72,.92)':'rgba(255,92,72,.5)';ctx.fillRect(x+12,y+43,226,8.500);
+        ctx.font='700 7px '+MONO;ctx.fillStyle='#07130d';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('0 4 1 7   A L E R T   W A I T I N G   0 4 1 7',x+125,y+47.500);
+        ctx.globalAlpha=1;}
+      ctx.fillStyle='rgba(0,0,0,.17)';for(r=0;r<35;r++)ctx.fillRect(x+12,y+12+r*2,226,.7);
+      var gl=ctx.createLinearGradient(0,y+12,0,y+82);gl.addColorStop(0,'rgba(255,255,255,.11)');gl.addColorStop(.4,'rgba(255,255,255,0)');ctx.fillStyle=gl;ctx.fillRect(x+12,y+12,226,70);
+      ctx.restore();
+    }
+    /* six lamps beside the screen: the six stations. Amber while something is waiting there, green when it is done */
+    SIX.forEach(function(id,k){var bx=x+254+(k%2)*19,by=y+25+Math.floor(k/2)*22,g2=gradeOf(id);
+      ctx.strokeStyle=CB.brass;ctx.lineWidth=1.600;ctx.beginPath();ctx.arc(bx,by,8.500,0,7);ctx.stroke();
+      lamp(bx,by,6.200,g2?'#7fdcaa':CB.amber,!!g2||!!isActive(id));});
+  }
+}
+
+function cbSwitch(){ /* the red switch under its cover */
+  NEON='#3df2ff';var x=20*T,y=4*T,up=mouseT>0,i;
+  S(R(x+4,y+6,40,84,8),CB.cream,{d:5});
+  if(MODE==='desk'){ctx.save();R(x+8,y+10,32,11,3)();ctx.clip();ctx.fillStyle=CB.brass;ctx.fillRect(x+8,y+10,32,11);ctx.strokeStyle=CB.ink;ctx.lineWidth=4;ctx.beginPath();
+    for(i=-1;i<6;i++){ctx.moveTo(x+4+i*9,y+23);ctx.lineTo(x+13+i*9,y+8);}ctx.stroke();ctx.restore();ctx.strokeStyle=CB.out;ctx.lineWidth=1.500;R(x+8,y+10,32,11,3)();ctx.stroke();}
+  S(R(x+14,y+(up?36:50),20,26,7),CB.red,{sh:2,d:3,lw:2.200});
+  S(R(x+9,y+(up?12:30),30,52,8),'rgba(200,232,244,.4)',{flat:1,lw:2});
+  if(MODE==='desk'){ctx.fillStyle='rgba(255,255,255,.5)';R(x+13,y+(up?16:34),4,26,2)();ctx.fill();}
+}
+function cbLamp(){ /* Govern: the lamp over the rulebook. Where it looks, somebody is looking. */
+  neonFor('camera');var a=camAngle();
+  S(C(CAM.x,CAM.y,34),CB.brass);S(C(CAM.x,CAM.y,22),CB.brassD,{flat:1,lw:2.500,deskOnly:1});
+  ctx.save();ctx.translate(CAM.x,CAM.y);ctx.rotate(a);
+  S(R(-5,-5,32,10,5),CB.ink,{sh:3,d:0,lw:2.200});
+  S(P([18,-11,48,-23,48,23,18,11]),CB.navy,{sh:4,d:0});
+  S(R(46,-23,7,46,3),CB.amber,{flat:1,lw:2});
+  S(C(0,0,7.500),CB.cream,{flat:1,lw:2});
+  ctx.restore();
+}
+function cbMug(){
+  NEON=isActive('camera')?'#ff4fd8':'#3df2ff';var cx=23*T,cy=6*T,i;
+  S(R(cx+30,cy-12,26,24,10),CB.cream);S(C(cx,cy,42),CB.cream);
+  if(MODE==='desk'){ctx.strokeStyle=CB.navy;ctx.lineWidth=4.500;ctx.beginPath();ctx.arc(cx,cy,37,0,7);ctx.stroke();}
+  S(C(cx,cy,32),'#e9eef2',{flat:1,lw:2.500});
+  if(coffee>0)S(C(cx,cy+(5-coffee)*1.200,32-(5-coffee)*4.500),'#6b3f24',{flat:1,lw:2});else S(C(cx,cy+6,9),'#b98f6c',{flat:1,noline:1,deskOnly:1});
+  if(MODE==='desk'){
+    ctx.fillStyle='rgba(255,255,255,.2)';ctx.beginPath();ctx.ellipse(cx-10,cy-10,12,6,-.6,0,7);ctx.fill();
+    if(!reduceMotion&&coffee>0)for(i=0;i<3;i++){var ph=(tAnim*.5+i/3)%1;ctx.fillStyle='rgba(255,255,255,'+(0.350*(1-ph))+')';ctx.beginPath();ctx.arc(cx-10+i*10+Math.sin(tAnim*2+i)*5,cy-ph*46,7+ph*9,0,7);ctx.fill();}
+  }
+  drawCookie();
+}
+function cbBell(){
+  NEON='#3df2ff';var cx=6.500*T,cy=1.500*T,w=(bellT>0&&!reduceMotion)?Math.sin(bellT*46)*bellT*3:0;
+  S(C(cx,cy,25),CB.navy,{d:4});S(C(cx+w,cy-3,20),CB.brass,{d:5});S(C(cx+w,cy-6,6),CB.cream,{d:3,lw:2.500});
+}
+function cbClock(){
+  neonFor('breach');var cx=12*T,cy=9*T,a=isActive('breach'),i;
+  ctx.save();ctx.translate(cx,cy);if((a||clockT>0)&&!reduceMotion)ctx.rotate(Math.sin(tAnim*34)*.07);
+  S(C(-27,-30,14),CB.brass);S(C(27,-30,14),CB.brass);
+  S(C(0,0,42),a?'#e02b2b':CB.navy);S(C(0,0,32),CB.paper,{flat:1,lw:2.500});
+  var f=a?(TIMED?Math.max(0,a.left/a.limit):1-((tAnim*.12)%1)):.82,ang=-Math.PI/2+(1-f)*Math.PI*2;
+  if(MODE==='desk'){
+    if(a){ctx.fillStyle='rgba(224,43,43,.25)';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,30,-Math.PI/2,ang);ctx.closePath();ctx.fill();}
+    ctx.strokeStyle=OUT;ctx.lineCap='round';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(ang)*24,Math.sin(ang)*24);ctx.stroke();
+    ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-15);ctx.stroke();
+    for(i=0;i<12;i++){var t=i/12*Math.PI*2;ctx.fillStyle=i%3?OUT:CB.red;ctx.beginPath();ctx.arc(Math.cos(t)*27,Math.sin(t)*27,i%3?1.600:2.300,0,7);ctx.fill();}
+  }else if(a){txt(TIMED?Math.ceil(f*72)+'h':'72h',0,1,18,'#fff');}
+  ctx.restore();
+}
+function cbCards(){ /* Identify: the card index */
+  neonFor('snoop');var x=3*T,y=10*T,on=isActive('snoop'),r,c,k;
+  S(R(x+6,y+8,132,128,8),CB.navy);
+  for(r=0;r<3;r++)for(c=0;c<3;c++){
+    var dx=x+14+c*40,dy=y+17+r*38;
+    if(on&&r===1&&c===1){ /* one drawer is open: its cards from above, one of them sticking out */
+      S(R(dx,dy,36,34,3),CB.ink,{flat:1,lw:2});
+      for(k=0;k<5;k++)S(R(dx+3,dy+4+k*6-(k===2?3:0),30,k===2?7:4,1),k===2?'#ffd95a':CB.paper,{flat:1,lw:1.200,deskOnly:1});
+      continue;}
+    S(R(dx,dy,36,31,3),CB.cream,{sh:2,d:3,lw:2.200});
+    S(R(dx+8,dy+5,20,8,1.500),CB.paper,{flat:1,lw:1.400,deskOnly:1});
+    if(MODE==='desk'){ctx.fillStyle='rgba(51,73,92,.45)';ctx.fillRect(dx+11,dy+8,10+((r*3+c)*5)%5,2);}
+    S(C(dx+18,dy+22,3.700),CB.brass,{flat:1,lw:1.600,deskOnly:1});
+  }
+  var mx=x+86+(on&&!reduceMotion?Math.sin(tAnim*1.600)*22:0),my=y+84+(on&&!reduceMotion?Math.cos(tAnim*1.100)*12:0);
+  if(MODE==='desk'){ctx.strokeStyle=OUT;ctx.lineWidth=11;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(mx+22,my+22);ctx.lineTo(mx+50,my+50);ctx.stroke();
+    ctx.strokeStyle=CB.brassD;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(mx+22,my+22);ctx.lineTo(mx+50,my+50);ctx.stroke();}
+  S(C(mx,my,29),'rgba(190,228,246,.5)',{sh:6,lw:5,da:.2,d:0});
+}
+function cbStamps(){ /* the stamp rack */
+  NEON='#3df2ff';var x=8*T,y=12*T,i;
+  S(R(x+4,y+7,136,34,8),CB.navy);S(R(x+11,y+12,46,24,4),'#8a3140',{flat:1,lw:2.200});
+  for(i=0;i<3;i++){S(C(x+76+i*23,y+25,11),CB.ink,{sh:2,d:4,lw:2.200});S(C(x+76+i*23,y+23,5),i===1?CB.red:CB.brass,{flat:1,lw:1.600,deskOnly:1});}
+}
+function cbTapes(){ /* Recover: the tape deck. A copy that is somewhere else is the one you get back. E runs a test restore. */
+  neonFor('marketing');var x=20*T,y=10*T,gone=planesT>0, /* gone: a test restore is running */
+    on=isActive('marketing'),i,k;
+  S(R(x+2,y+6,140,84,10),CB.navy);S(R(x+10,y+13,124,70,6),CB.steelD,{flat:1,lw:2});
+  if(MODE==='desk'){ctx.strokeStyle='#4a2f1e';ctx.lineWidth=3;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x+26,y+62);ctx.lineTo(x+60,y+77);ctx.lineTo(x+84,y+77);ctx.lineTo(x+118,y+62);ctx.stroke();}
+  S(R(x+60,y+70,24,12,3),CB.brass,{flat:1,lw:2});
+  for(k=0;k<2;k++){var rx=x+38+k*68,ry=y+44,rot=reduceMotion?.4:tAnim*(gone?11:on?2.600:.8);
+    S(C(rx,ry,27),'#e9eef2',{sh:3,d:3});
+    S(C(rx,ry,k?15:22),'#5a3a26',{flat:1,lw:2,deskOnly:1});
+    S(C(rx,ry,9.500),CB.cream,{flat:1,lw:2});
+    if(MODE==='desk')for(i=0;i<3;i++){var a=rot+i*2.094;ctx.fillStyle=CB.ink;ctx.beginPath();ctx.arc(rx+Math.cos(a)*5.400,ry+Math.sin(a)*5.400,1.900,0,7);ctx.fill();}
+  }
+  if(gone&&MODE==='desk'){ctx.font='700 8px '+MONO;ctx.fillStyle='#7fdcaa';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('TEST RESTORE',x+72,y+21.500);}
+  S(C(x+128,y+20,3.500),(gone||reduceMotion||Math.sin(tAnim*2)>0)?'#7fdcaa':'#2f6b4c',{flat:1,lw:1.500,deskOnly:1});
+}
+function cbPlantPot(){NEON='#3df2ff';var cx=24*T,cy=14*T;S(C(cx,cy,36),CB.brass);S(C(cx,cy,27),'#4a2c19',{flat:1,lw:2.500});}
+function cbTube(){ /* the mouth of the pneumatic tube: the way to the other two places */
+  var x=PORTAL.x,y=PORTAL.y,t=reduceMotion?.6:tAnim,i;
+  S(C(x,y,33),CB.brass,{sh:2});
+  var g=ctx.createRadialGradient(x,y,2,x,y,26);g.addColorStop(0,'#0e161d');g.addColorStop(1,'#31475a');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,26,0,7);ctx.fill();
+  var cols=[CB.cream,CB.amber,'#9fb8c8'];ctx.lineCap='round';ctx.lineWidth=3.200;
+  for(i=0;i<3;i++){var a0=t*(1.700-i*.4)+i*2.100;ctx.strokeStyle=cols[i];ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(x,y,8+i*6.500,a0,a0+Math.PI*1.150);ctx.stroke();}
+  ctx.globalAlpha=1;ctx.strokeStyle=OUT;ctx.lineWidth=2.500;ctx.beginPath();ctx.arc(x,y,26,0,7);ctx.stroke();
+  for(i=0;i<6;i++){var b=i*1.047+.5;ctx.fillStyle=CB.brassD;ctx.beginPath();ctx.arc(x+Math.cos(b)*29.500,y+Math.sin(b)*29.500,1.700,0,7);ctx.fill();}
+}
+/* Patch, the cyber dragon of the bureau: small and round, drawn to be liked. Steel-blue scales, a cream belly, two brass
+   nubs for horns, a wing with traces in it and a tail that ends in a pilot light. A figure of the game's own. */
+function dragonParts(L,walk,happy){
+  var o='#1e2a35',bc='#6a93b4',bd='#4a7092',cr='#f3ead2',br='#dbb556',i,t=reduceMotion?0:tAnim;
+  function legs(xs,ph,col){xs.forEach(function(lx,k){var up=walk?Math.max(0,Math.sin(L.step+ph+k*Math.PI))*2.600:0;
+    ctx.fillStyle=col;ctx.strokeStyle=o;ctx.lineWidth=1.700;R(lx-2.600,-7.500,5.200,7.500-up,2.300)();ctx.fill();ctx.stroke();});}
+  /* the tail: a curl with a brass band, ending in a pilot light */
+  var fl=reduceMotion?0:Math.sin(t*9)*.9,fx=-20.500,fy=-15.500;
+  ctx.strokeStyle=o;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-8,-8.500);ctx.quadraticCurveTo(-19,-2.500,-19.500,-11.500);ctx.stroke();
+  ctx.strokeStyle=bc;ctx.lineWidth=4.600;ctx.beginPath();ctx.moveTo(-8,-8.500);ctx.quadraticCurveTo(-19,-2.500,-19.500,-11.500);ctx.stroke();
+  ctx.fillStyle=br;ctx.strokeStyle=o;ctx.lineWidth=1.200;R(-22.300,-11.600,5.600,2.800,1)();ctx.fill();ctx.stroke();
+  ctx.fillStyle='rgba(255,196,96,.2)';ctx.beginPath();ctx.arc(fx+.5,fy-2,6.500,0,7);ctx.fill();
+  ctx.fillStyle='#ff8a3c';ctx.strokeStyle=o;ctx.lineWidth=1.400;ctx.beginPath();ctx.moveTo(fx+1,fy+3.600);ctx.quadraticCurveTo(fx-5,fy+.5,fx+fl*.7,fy-8.500-fl);ctx.quadraticCurveTo(fx+6,fy,fx+1,fy+3.600);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.ellipse(fx+.6,fy-.2,1.700,2.800,0,0,7);ctx.fill();
+  legs([-3.500,7],Math.PI/2,bd);
+  /* the wing: three bones with a membrane between them, and a node at the end of each trace */
+  var wf=reduceMotion?0:Math.sin(t*(happy?17:2.600))*(happy?.26:.07);
+  ctx.save();ctx.translate(-1.500,-19.500);ctx.rotate(wf);
+  ctx.fillStyle='#ffcf6b';ctx.strokeStyle=o;ctx.lineWidth=1.600;
+  ctx.beginPath();ctx.moveTo(1.500,2);ctx.lineTo(-4.500,-13.500);ctx.quadraticCurveTo(-8,-7.500,-14,-9.500);ctx.quadraticCurveTo(-11.500,-4.500,-15.500,-1);ctx.quadraticCurveTo(-7,.5,1.500,2);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.strokeStyle='#b97c12';ctx.lineWidth=1.100;ctx.beginPath();ctx.moveTo(0,.5);ctx.lineTo(-4.300,-11.800);ctx.moveTo(-.5,.8);ctx.lineTo(-12.300,-8.500);ctx.moveTo(-1,1.200);ctx.lineTo(-13.600,-1.500);ctx.stroke();
+  ctx.fillStyle='#b97c12';[[-4.300,-11.800],[-12.300,-8.500],[-13.600,-1.500]].forEach(function(n){ctx.beginPath();ctx.arc(n[0],n[1],1.100,0,7);ctx.fill();});
+  ctx.restore();
+  /* the body, the belly and three plates along the back */
+  ctx.fillStyle=bc;ctx.strokeStyle=o;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(-2,-12.500,10.800,9,0,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle=cr;ctx.beginPath();ctx.ellipse(1,-9.300,6.800,5.300,0,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(30,42,53,.32)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-4,-11.300);ctx.quadraticCurveTo(1,-9.800,6,-11.300);ctx.moveTo(-3.500,-8);ctx.quadraticCurveTo(1,-6.700,5.500,-8);ctx.stroke();
+  ctx.fillStyle=br;ctx.strokeStyle=o;ctx.lineWidth=1.200;
+  [[-11.300,-16.400,-.55],[-7.500,-19.800,-.25]].forEach(function(s){ctx.save();ctx.translate(s[0],s[1]);ctx.rotate(s[2]);P([-2.200,1.300,0,-3.400,2.200,1.300])();ctx.fill();ctx.stroke();ctx.restore();});
+  ctx.fillStyle=br;ctx.beginPath();ctx.arc(-8.500,-11,1.100,0,7);ctx.arc(-9.500,-14.200,1.100,0,7);ctx.fill();
+  legs([-7,3.500],0,bc);
+  /* the head: as big as the body, a little forward. Two brass nubs for horns, a frill behind the cheek */
+  var hx=10.500,hy=-21.500;
+  ctx.lineCap='round';
+  [[hx-4.500,hy-6.500,hx-7.600,hy-10.300],[hx+.3,hy-8,hx-.7,hy-12.300]].forEach(function(h){
+    ctx.strokeStyle=o;ctx.lineWidth=4.800;ctx.beginPath();ctx.moveTo(h[0],h[1]);ctx.lineTo(h[2],h[3]);ctx.stroke();
+    ctx.strokeStyle=br;ctx.lineWidth=2.300;ctx.beginPath();ctx.moveTo(h[0],h[1]);ctx.lineTo(h[2],h[3]);ctx.stroke();});
+  ctx.fillStyle=bd;ctx.strokeStyle=o;ctx.lineWidth=1.500;P([hx-5.500,hy-3,hx-12.500,hy-4.500,hx-9.300,hy-.6,hx-12.800,hy+3.200,hx-5.500,hy+4])();ctx.fill();ctx.stroke();
+  ctx.fillStyle=bc;ctx.lineWidth=2;ctx.beginPath();ctx.arc(hx,hy,8.400,0,7);ctx.fill();ctx.stroke();
+  ctx.lineWidth=1.800;ctx.beginPath();ctx.ellipse(hx+6.800,hy+2.800,4.900,4,0,0,7);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.arc(hx+2.400,hy+1.800,4.600,0,7);ctx.fill();
+  ctx.fillStyle=cr;ctx.beginPath();ctx.ellipse(hx+6.300,hy+5,3.500,1.600,0,0,7);ctx.fill();
+  ctx.fillStyle=o;ctx.beginPath();ctx.arc(hx+9.700,hy+1.300,.85,0,7);ctx.fill();
+  if(happy){ctx.strokeStyle=o;ctx.lineWidth=1.600;ctx.beginPath();ctx.arc(hx+2.400,hy-.6,2.100,Math.PI*1.100,Math.PI*1.900);ctx.stroke();
+    ctx.strokeStyle='rgba(243,234,210,.85)';ctx.lineWidth=1.300;ctx.beginPath();ctx.arc(hx+14.500,hy-3.500+(reduceMotion?0:Math.sin(t*3)*.8),2.300,0,7);ctx.stroke();} /* a smoke ring */
+  else{ctx.fillStyle='#fff';ctx.strokeStyle=o;ctx.lineWidth=1.200;ctx.beginPath();ctx.arc(hx+2.400,hy-1.200,2.900,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle=o;ctx.beginPath();ctx.arc(hx+3.100,hy-1,1.750,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(hx+3.800,hy-1.800,.65,0,7);ctx.fill();}
+  ctx.fillStyle='rgba(255,140,170,.6)';ctx.beginPath();ctx.ellipse(hx+.3,hy+3.800,2.100,1.400,0,0,7);ctx.fill();
+  ctx.strokeStyle=o;ctx.lineWidth=1.200;ctx.beginPath();ctx.arc(hx+6.400,hy+3.200,2.300,Math.PI*.2,Math.PI*.8);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.lineWidth=.9;P([hx+8,hy+4.600,hx+8.900,hy+6.700,hx+9.800,hy+4.300])();ctx.fill();ctx.stroke();
+}
+/* The watch screen: digits flow down it in green. Walk on the keys and they shake and speed up, and a figure made of
+   brighter digits appears among them: you, where you stand on the keys. The flow is painted on a small canvas of its own
+   a few times a second and copied onto the screen, so that it costs next to nothing per frame. Digits only. */
+var MONO='ui-monospace,"Cascadia Mono","Segoe UI Mono","SF Mono",Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono","Courier New",monospace';
+var RAIN={cols:37,rows:10,cw:6.100,ch:7,k:3,cv:null,g:null,head:[],spd:[],len:[],dig:[],acc:1,kick:0,fx:.5,shown:-1};
+var RAIN_FIG=[['..XXX..','..XXX..','...X...','.XXXXX.','X.XXX.X','X.XXX.X','..XXX..','..X.X..','..X.X..','.XX.XX.'],
+              ['..XXX..','..XXX..','...X...','.XXXXX.','X.XXX.X','X.XXX.X','..XXX..','..X.X..','.X...X.','XX...XX']];
+function rainInit(){
+  var q=RAIN,c,r,col;
+  if(!q.cv){q.cv=document.createElement('canvas');q.cv.width=Math.round(q.cols*q.cw*q.k);q.cv.height=Math.round(q.rows*q.ch*q.k);q.g=q.cv.getContext('2d');}
+  q.head=[];q.spd=[];q.len=[];q.dig=[];
+  for(c=0;c<q.cols;c++){q.head.push(Math.random()*(q.rows+8)-4);q.spd.push(3.500+Math.random()*6);q.len.push(4+Math.floor(Math.random()*6));
+    col=[];for(r=0;r<q.rows;r++)col.push(Math.floor(Math.random()*10));q.dig.push(col);}
+  q.acc=1;q.kick=0;q.shown=-1;
+}
+function rainStep(dt){
+  var q=RAIN,c,n,k=q.kick;
+  if(!q.dig.length)rainInit();
+  if(k>0)q.kick=Math.max(0,k-dt*.75);
+  if(reduceMotion){var lv2=k>0?1:0;if(lv2!==q.shown){q.shown=lv2;rainPaint();}return;}
+  for(c=0;c<q.cols;c++){q.head[c]+=q.spd[c]*dt*(1+k*1.700);
+    if(q.head[c]-q.len[c]>q.rows){q.head[c]=-Math.random()*5;q.spd[c]=3.500+Math.random()*6;q.len[c]=4+Math.floor(Math.random()*6);}}
+  q.acc+=dt;
+  if(q.acc>=(k>0?.034:.075)){q.acc=0;n=k>0?46:9;while(n--)q.dig[Math.floor(Math.random()*q.cols)][Math.floor(Math.random()*q.rows)]=Math.floor(Math.random()*10);rainPaint();}
+}
+function rainPaint(){
+  var q=RAIN,g=q.g,cw=q.cw*q.k,ch=q.ch*q.k,c,r,k=Math.min(1,q.kick),fig=RAIN_FIG[(player&&Math.floor(player.step/3)%2)?1:0],fw=fig[0].length,
+    fc=Math.round(Math.max(0,Math.min(1,q.fx))*(q.cols-fw-4))+2;
+  g.fillStyle='#07130d';g.fillRect(0,0,q.cv.width,q.cv.height);
+  g.font='700 '+Math.round(ch*.96)+'px '+MONO;g.textAlign='center';g.textBaseline='middle';
+  for(c=0;c<q.cols;c++){
+    var h=q.head[c],L=q.len[c];
+    for(r=0;r<q.rows;r++){
+      var d=h-r,b=(d>=0&&d<=L)?1-d/L:0,inF=k>0&&c>=fc&&c<fc+fw&&fig[r].charAt(c-fc)==='X',jx=0;
+      if(inF)b=Math.max(b,.5+.5*k);else{b=Math.max(.13,b);if(k>0)b*=1-.5*k;}
+      if(k>0&&!reduceMotion)jx=(Math.random()-.5)*k*cw*.55;
+      g.fillStyle=inF?'rgba(226,255,232,'+b.toFixed(2)+')':((d>=0&&d<.95)?'rgba(196,255,212,'+b.toFixed(2)+')':'rgba(58,222,112,'+b.toFixed(2)+')');
+      g.fillText(String(q.dig[c][r]),(c+.5)*cw+jx,(r+.54)*ch);
+    }
+  }
+}
+/* Patch breathes fire now and then, and when he has been petted three times. A loose sheet on the console catches fire,
+   a small sprinkler head rises beside it and puts it out, the smoke drifts away, and a fresh sheet takes its place.
+   Nothing else on the console burns, and with reduced motion nothing burns at all. */
+var BURN=[{x:11.600*T,y:5.300*T,rot:.22},{x:3.350*T,y:9.150*T,rot:-.3},{x:17.300*T,y:13.650*T,rot:.12},{x:23.050*T,y:8.500*T,rot:-.16}];
+var fire=null,fireCool=50,fireN=0;
+function nearestBurn(maxD){var best=-1,bd=maxD,i,d;for(i=0;i<BURN.length;i++){d=Math.hypot(BURN[i].x-llama.x,BURN[i].y-llama.y);if(d<bd){bd=d;best=i;}}return best;}
+function fireReady(){return level==='cyber'&&state==='play'&&!paused&&!fire&&!reduceMotion;}
+function startFire(i,tx,ty){
+  if(i>=0){tx=BURN[i].x;ty=BURN[i].y;}
+  var L=llama;L.dir=tx>=L.x?1:-1;L.pts=[];
+  var fx=L.x+L.dir*15*LS,fy=L.y-19*LS,d=Math.hypot(tx-fx,ty-fy);
+  fire={i:i,x:tx,y:ty,fx:fx,fy:fy,fly:.22+d/900,t:0,hissed:false};fireN++;sfx.whoosh();
+}
+function fireStep(dt){
+  var f=fire,i;if(!f)return;
+  f.t+=dt;var u=f.t-f.fly; /* seconds since the sheet caught fire */
+  if(u<0){if(Math.random()<dt*40){var p=f.t/f.fly;parts.push({k:'smoke',x:f.fx+(f.x-f.fx)*p,y:f.fy+(f.y-f.fy)*p-Math.sin(Math.PI*p)*26,vx:0,vy:-12,life:.35,max:.35,size:3,col:'255,170,70'});}return;}
+  var fl=flameLevel();
+  if(fl>.05&&Math.random()<dt*(7+fl*9))parts.push({k:'smoke',x:f.x+(Math.random()-.5)*26,y:f.y-12-Math.random()*14,vx:8+Math.random()*16,vy:-34-Math.random()*26,life:1.500,max:1.500,size:4+Math.random()*4,col:'70,78,86'});
+  if(u>1.500&&u<3.500){
+    if(!f.hissed){f.hissed=true;sfx.hiss();}
+    for(i=0;i<2;i++)if(Math.random()<dt*46)parts.push({k:'drop',x:f.x+4+(Math.random()-.5)*8,y:f.y-24,vx:(Math.random()-.5)*74,vy:30+Math.random()*50,life:.26+Math.random()*.08,max:.34,size:1.600+Math.random()});
+    if(u>2.100&&Math.random()<dt*10)parts.push({k:'smoke',x:f.x+(Math.random()-.5)*30,y:f.y-8,vx:10+Math.random()*22,vy:-40-Math.random()*20,life:1.300,max:1.300,size:5+Math.random()*5,col:'214,224,230'});
+  }
+  if(u>(f.i<0?5.200:10.800))fire=null;
+}
+function flameLevel(){var f=fire;if(!f)return 0;var u=f.t-f.fly;if(u<0)return 0;return Math.min(1,u/.5)*(u<1.700?1:Math.max(0,1-(u-1.700)/1.300));}
+function sprinklerUp(){var f=fire;if(!f)return 0;var u=f.t-f.fly;return u<1.050?0:u<1.500?(u-1.050)/.45:u<3.900?1:u<4.400?1-(u-3.900)/.5:0;}
+function charLevel(k){var f=fire;if(!f||f.i!==k)return 0;var u=f.t-f.fly;return u<0?0:Math.min(1,u/1.400);}
+function swapLevel(k){var f=fire;if(!f||f.i!==k)return 0;var u=f.t-f.fly;return u<10?0:Math.min(1,(u-10)/.8);}
+function cbSheet(k,fresh){ /* one loose sheet; fresh: the new one that slides in after a fire */
+  var b=BURN[k],ch=fresh?0:charLevel(k),sw=swapLevel(k),i;
+  NEON='#3df2ff';
+  ctx.save();ctx.translate(b.x+(fresh?(1-sw)*-26:0),b.y);ctx.rotate(b.rot+(fresh?(1-sw)*-.5:0));
+  if(!fresh&&sw>0)ctx.globalAlpha=1-sw;
+  S(R(-23,-16,46,32,2),CB.paper,{sh:2,d:0});
+  if(MODE==='desk'){
+    ctx.strokeStyle='rgba(51,73,92,.3)';ctx.lineWidth=1.300;ctx.beginPath();for(i=0;i<4;i++){ctx.moveTo(-17,-9+i*6);ctx.lineTo(i===3?4:17,-9+i*6);}ctx.stroke();
+    if(ch>0){ctx.fillStyle='rgba(38,26,18,'+(ch*.62).toFixed(2)+')';R(-23,-16,46,32,2)();ctx.fill();
+      ctx.fillStyle='rgba(20,14,10,'+(ch*.8).toFixed(2)+')';[[-15,-8,7],[9,6,9],[14,-10,5],[-6,9,6]].forEach(function(s){ctx.beginPath();ctx.arc(s[0],s[1],s[2]*ch,0,7);ctx.fill();});}
+  }
+  ctx.restore();ctx.globalAlpha=1;
+}
+function cbSheets(){var k;for(k=0;k<BURN.length;k++){if(swapLevel(k)>0)cbSheet(k,true);cbSheet(k,false);}}
+function cbFire(){ /* the fireball on its way, the flames, the sprinkler, and the note the impostor left behind */
+  var f=fire;if(!f||MODE!=='desk')return;
+  var u=f.t-f.fly,t=tAnim,i;
+  if(u<0){var p=f.t/f.fly,bx=f.fx+(f.x-f.fx)*p,by=f.fy+(f.y-f.fy)*p-Math.sin(Math.PI*p)*26;
+    ctx.fillStyle='rgba(255,170,60,.3)';ctx.beginPath();ctx.arc(bx,by,11,0,7);ctx.fill();
+    ctx.fillStyle='#ff8a3c';ctx.strokeStyle=OUT;ctx.lineWidth=1.400;ctx.beginPath();ctx.arc(bx,by,6,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.arc(bx+1,by-1,2.800,0,7);ctx.fill();return;}
+  if(f.i<0){ /* a note with nothing true on it: it burns down to a smudge */
+    var gone=Math.min(1,u/4.200);ctx.save();ctx.translate(f.x,f.y);ctx.rotate(.3);ctx.globalAlpha=1-gone*gone;
+    S(R(-13,-9,26,18,2),'#fffaf0',{sh:2,d:0,lw:2});ctx.fillStyle='rgba(30,20,12,'+Math.min(.85,u/1.600).toFixed(2)+')';R(-13,-9,26,18,2)();ctx.fill();ctx.restore();ctx.globalAlpha=1;}
+  var fl=flameLevel(),up=sprinklerUp();
+  if(fl>0){
+    ctx.fillStyle='rgba(255,170,60,'+(.22*fl).toFixed(2)+')';ctx.beginPath();ctx.ellipse(f.x,f.y-6,30,20,0,0,7);ctx.fill();
+    for(i=0;i<5;i++){var ox=(i-2)*7.500,hh=(15+7*Math.sin(t*11+i*1.900)+(i===2?7:0))*fl,wv=Math.sin(t*8+i)*2.500;
+      ctx.fillStyle='#ff7a2e';ctx.beginPath();ctx.moveTo(f.x+ox-5.500,f.y+3);ctx.quadraticCurveTo(f.x+ox-6,f.y-hh*.5,f.x+ox+wv,f.y-hh);ctx.quadraticCurveTo(f.x+ox+6,f.y-hh*.5,f.x+ox+5.500,f.y+3);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#ffd866';ctx.beginPath();ctx.moveTo(f.x+ox-2.800,f.y+3);ctx.quadraticCurveTo(f.x+ox-3,f.y-hh*.3,f.x+ox+wv*.5,f.y-hh*.58);ctx.quadraticCurveTo(f.x+ox+3,f.y-hh*.3,f.x+ox+2.800,f.y+3);ctx.closePath();ctx.fill();}
+  }
+  if(up>0){ /* the sprinkler: a brass stem out of the console, an elbow, and a small head over the sheet */
+    var sx=f.x+31,sy=f.y+15,top=sy-52*up,hx2=f.x+4,hy2=top+6;
+    ctx.fillStyle='rgba(16,26,36,.3)';ctx.beginPath();ctx.ellipse(sx+2,sy+3,8,4,0,0,7);ctx.fill();
+    ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.strokeStyle=OUT;ctx.lineWidth=6.500;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx,top);ctx.lineTo(hx2,top);ctx.lineTo(hx2,hy2);ctx.stroke();
+    ctx.strokeStyle=CB.brass;ctx.lineWidth=3.600;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx,top);ctx.lineTo(hx2,top);ctx.lineTo(hx2,hy2);ctx.stroke();
+    S(C(sx,sy,6),CB.brassD,{flat:1,lw:2});
+    ctx.fillStyle=CB.brass;ctx.strokeStyle=OUT;ctx.lineWidth=1.600;P([hx2-7,hy2+1,hx2+7,hy2+1,hx2+3.500,hy2+6.500,hx2-3.500,hy2+6.500])();ctx.fill();ctx.stroke();
+    ctx.fillStyle=CB.red;ctx.beginPath();ctx.arc(hx2,hy2+1,1.800,0,7);ctx.fill();
+  }
+}
+/* ---------- Life around the player (GAME-09). Colleagues stroll across the place and say something cheerful when the
+   player walks past or presses E next to them; now and then one asks to pet the animal, walks over and does, and the
+   animal makes its small sound. In the Cyber bureau Patch asks each of them who they are, and they show a badge.
+   On the privacy desk Anon sheds tufts of wool; a knitter collects them and knits a scarf, a pair of gloves and a cap as
+   the day goes on, and leaves each by the plant to be put on. In the AI office electric lambs join Bit: one when three
+   situations are done, two after four, three when all six are done.
+   None of it stops the player or opens a card, nobody here is solid, and nothing of it is saved but what the knitter has
+   made and who wears it. A balloon is a few words over a head and goes away by itself. ---------- */
+var WLOOKS=[{body:'#6b8f71',skin:'#f0c9a0',hair:'#5a3b22',thing:'mug'},
+            {body:'#c2703d',skin:'#c9825b',hair:'#221a14',thing:'folder'},
+            {body:'#5b6fb5',skin:'#e9b98d',hair:'#d9b36a',thing:'laptop'},
+            {body:'#8a5a9e',skin:'#8d5a3b',hair:'#1d1b26',thing:'mug'},
+            {body:'#3f7f93',skin:'#f3c79e',hair:'#9a4a2a',thing:'folder'}];
+var WALK_ACT=ACTS.filter(function(a){return a.id==='walker';})[0],KNIT_ACT=ACTS.filter(function(a){return a.id==='knitter';})[0];
+var walkers=[],walkCool=7,walkN=0,greetN=0,greetGap=0,askCount=0;
+var KNIT={x:17.600*T,y:13.750*T,items:[[19.400*T,13.900*T],[20.550*T,13.900*T],[21.700*T,13.900*T]],at:[3,5,6]}; /* at: situations done before the scarf, the gloves and the cap */
+var knit=newKnit(),lambs=[],lambCool=1;
+function newKnit(){return {x:KNIT.x,y:KNIT.y,face:-Math.PI/2,step:0,moving:false,state:'sit',wool:0,made:[0,0,0],worn:[0,0,0],tufts:[],woolT:12+Math.random()*6,t:0,pts:null,rt:0,carry:-1,line:'',lineT:0,pop:[0,0,0]};}
+function lifeReset(){
+  walkers=[];walkCool=6+Math.random()*4;greetGap=0;lambs=[];lambCool=.8;knit=newKnit();
+  WALK_ACT.x=-999;WALK_ACT.y=-999;WALK_ACT.w=null;KNIT_ACT.x=KNIT.x;KNIT_ACT.y=KNIT.y;
+  if(llama){llama.ask='';llama.askT=0;}
+}
+/* One step of a walk along the free tiles. True when the walker is there, or when there is no way. */
+function walkTo(w,dt,tx,ty,speed){
+  w.rt-=dt;if(w.rt<=0||!w.pts){w.rt=.6;var r=routeFrom(w.x,w.y,tx,ty);w.pts=r?r.pts:null;}
+  if(!w.pts||!w.pts.length)return true;
+  var p=w.pts[0],dx=p.x-w.x,dy=p.y-w.y,d=Math.hypot(dx,dy);
+  if(d<5){w.pts.shift();return !w.pts.length;}
+  w.x+=dx/d*speed*dt;w.y+=dy/d*speed*dt;w.face=Math.atan2(dy,dx);w.step+=dt*8;w.moving=true;
+  return false;
+}
+function awayFromWork(x,y){ /* not on a situation that waits, not on the letter's place, not at the portal */
+  var ok=true;
+  SIX.forEach(function(id){var s=SITS[id];if(Math.hypot(x-(s.at[0]+.5)*T,y-(s.at[1]+.5)*T)<72)ok=false;});
+  if(Math.hypot(x-14.500*T,y-12.500*T)<84||Math.hypot(x-PORTAL.x,y-PORTAL.y)<76)ok=false;
+  return ok;
+}
+function walkSpot(near){ /* a free tile to stroll to; near: one that takes the walk past the player, at a polite distance */
+  for(var n=0;n<40;n++){
+    var c=1+Math.floor(Math.random()*(COLS-2)),r=1+Math.floor(Math.random()*(ROWS-2));
+    if(!freeTile(c,r)||(c>=13&&c<=18&&r>=3&&r<=5))continue; /* not on the keys either */
+    var x=(c+.5)*T,y=(r+.5)*T,dp=Math.hypot(x-player.x,y-player.y);
+    if(near&&n<28&&(dp<70||dp>170))continue;
+    if(awayFromWork(x,y)&&Math.hypot(x-KNIT.x,y-KNIT.y)>70)return {x:x,y:y};
+  }
+  return null;
+}
+function walkEdge(){ /* where a colleague comes in and leaves: a free tile on the rim, away from the player */
+  for(var n=0;n<30;n++){
+    var side=Math.floor(Math.random()*4),c=side===0?1:side===1?COLS-2:1+Math.floor(Math.random()*(COLS-2)),r=side===2?1:side===3?ROWS-2:1+Math.floor(Math.random()*(ROWS-2));
+    if(!freeTile(c,r))continue;
+    var x=(c+.5)*T,y=(r+.5)*T;
+    if(Math.hypot(x-player.x,y-player.y)>230&&Math.hypot(x-PORTAL.x,y-PORTAL.y)>90)return {x:x,y:y};
+  }
+  return null;
+}
+function spawnWalker(){
+  var e=walkEdge(),s=walkSpot(Math.random()<.65);if(!e||!s)return null;
+  var w={x:e.x,y:e.y,ex:e.x,ey:e.y,tx:s.x,ty:s.y,face:Math.atan2(s.y-e.y,s.x-e.x),step:0,moving:false,state:'stroll',t:0,stops:2+Math.floor(Math.random()*2),pause:0,
+    look:WLOOKS[walkN%WLOOKS.length],n:walkN++,pts:null,rt:0,line:'',lineT:0,greet:2.500,chats:0,asked:false,reply:0,pet:0,to:'player',next:null};
+  walkers.push(w);return w;
+}
+function wSay(w,text,secs){w.line=text;w.lineT=secs||3.200;}
+function greetWalker(w,asked){ /* asked: the player pressed E, so the line also goes to the footer, where it can be read aloud */
+  var pool=LIFE.hello.all.concat(LIFE.hello[level]||[]),pets=LIFE.pet[level]||LIFE.pet.privacy;
+  var petLine=!w.pet&&llama.pet<=0&&(asked?(w.chats%2===1):((w.n+greetN)%3===2));
+  var text=petLine?pets[greetN%pets.length]:pool[greetN%pool.length];greetN++;if(asked)w.chats++;
+  wSay(w,text,petLine?3.600:3);w.greet=16;greetGap=5;
+  if(petLine){w.state='chat';w.to='player';w.pause=1.400;w.next='topet';}
+  else if(asked){w.state='chat';w.to='player';w.pause=2.400;w.next=w.stops>=0?'stroll':'out';}
+  if(asked){sfx.hi();say(LIFE.footer+text);}
+}
+function chatWalker(){var w=WALK_ACT.w;if(!w||w.state==='topet'||Math.hypot(player.x-w.x,player.y-w.y)>70)return;greetWalker(w,true);}
+function petByWalker(w){ /* a colleague pets the animal, and the animal says what it says */
+  var L=llama,i,ps=LIFE.petted[level]||LIFE.petted.privacy;
+  L.pet=1.300;L.pts=[];w.pet=1;
+  if(level==='ai')sfx.bipbop();else if(level==='cyber')sfx.purr();else sfx.hum();
+  if(!reduceMotion)for(i=0;i<3;i++)parts.push({k:'heart',x:L.x+(Math.random()-.5)*22,y:L.y-34*LS,vx:(Math.random()-.5)*28,vy:-32-Math.random()*22,life:1.200,max:1.200,size:7+Math.random()*3,delay:i*.1,col:level==='ai'?'#5ad1c5':level==='cyber'?'#ffb648':'#ef6a4c'});
+  wSay(w,ps[w.n%ps.length],3);
+  w.state='chat';w.to='pet';w.pause=2.200;w.next=w.stops>=0?'stroll':'out';
+}
+function stepWalkers(dt){
+  var i,w,d,dl,L=llama;
+  if(state==='play'&&playT>6){walkCool-=dt;if(walkCool<=0){walkCool=15+Math.random()*12;if(walkers.length<3)spawnWalker();}}
+  if(L.askT>0)L.askT-=dt;if(greetGap>0)greetGap-=dt;
+  for(i=walkers.length-1;i>=0;i--){
+    w=walkers[i];w.t+=dt;w.moving=false;if(w.lineT>0)w.lineT-=dt;if(w.greet>0)w.greet-=dt;
+    d=Math.hypot(player.x-w.x,player.y-w.y);dl=Math.hypot(L.x-w.x,L.y-w.y);
+    if(w.state==='chat'){ /* stands and looks at whoever it is talking to */
+      w.face=w.to==='pet'?Math.atan2(L.y-w.y,L.x-w.x):Math.atan2(player.y-w.y,player.x-w.x);
+      w.pause-=dt;if(w.pause<=0){w.state=w.next||'stroll';w.next=null;w.pts=null;w.pause=w.state==='topet'?7:0;}
+    }else if(w.state==='topet'){ /* walks over to the animal; gives up if it keeps running away */
+      w.pause-=dt;
+      if(dl<34)petByWalker(w);
+      else if(w.pause<=0){w.state=w.stops>=0?'stroll':'out';w.pts=null;w.pause=0;}
+      else walkTo(w,dt,L.x,L.y,100);
+    }else if(w.state==='out'){
+      if(walkTo(w,dt,w.ex,w.ey,92)||w.t>120){walkers.splice(i,1);continue;}
+    }else if(w.pause>0)w.pause-=dt;
+    else if(walkTo(w,dt,w.tx,w.ty,74)){
+      if(w.stops-->0){var s=walkSpot(Math.random()<.4);if(s){w.tx=s.x;w.ty=s.y;}w.pause=1.500+Math.random()*3;w.pts=null;}
+      else{w.state='out';w.pts=null;}
+    }
+    /* the player walks past: a word in a balloon, and both walk on */
+    if((w.state==='stroll'||w.state==='out')&&d<96&&w.greet<=0&&greetGap<=0&&player.z<3&&state==='play')greetWalker(w,false);
+    /* in the bureau the dragon wants to know who this is, and a colleague has a badge */
+    if(level==='cyber'&&!w.asked&&dl<150&&w.t>2&&(w.state==='stroll'||w.state==='out')&&L.askT<=0&&L.pet<=0){
+      w.asked=true;L.ask=LIFE.ask[askCount%LIFE.ask.length];L.askT=2.400;L.dir=w.x>=L.x?1:-1;w.lineT=0;
+      w.next=w.state;w.state='chat';w.to='pet';w.pause=5.800;w.reply=2.500;w.greet=Math.max(w.greet,9); /* the answer comes when the question is gone */
+    }
+    if(w.reply>0){w.reply-=dt;if(w.reply<=0){wSay(w,LIFE.badge[askCount%LIFE.badge.length],3.400);askCount++;}}
+  }
+  /* E talks to the nearest colleague */
+  var best=null,bd=1e9;
+  walkers.forEach(function(q){var dd=Math.hypot(player.x-q.x,player.y-q.y);if(dd<bd&&q.state!=='topet'){bd=dd;best=q;}});
+  WALK_ACT.x=best?best.x:-999;WALK_ACT.y=best?best.y:-999;WALK_ACT.w=best;
+}
+function drawWalker(w){
+  if(MODE==='data'){ctx.strokeStyle='#7fd0ff';ctx.lineWidth=1.500;ctx.beginPath();ctx.arc(w.x,w.y,9,0,7);ctx.stroke();ctx.fillStyle='#7fd0ff';ctx.beginPath();ctx.arc(w.x,w.y,3,0,7);ctx.fill();return;}
+  var k=w.look,b=(w.moving&&!reduceMotion)?Math.sin(w.step*2)*.07:0;
+  ctx.fillStyle=AI?'rgba(0,0,0,.3)':'rgba(70,35,10,.26)';ctx.beginPath();ctx.ellipse(w.x+3,w.y+7,12,7,0,0,7);ctx.fill();
+  ctx.save();ctx.translate(w.x,w.y);ctx.rotate(w.face);ctx.scale(1.150*(1+b),1.150*(1-b));
+  S(E(0,0,9,12.500),k.body,{flat:1,lw:2.300});
+  if(k.thing==='mug'){S(C(9,8,3.800),'#fffaf0',{flat:1,lw:1.600});S(C(9,8,2),'#6b3f24',{flat:1,noline:1});}
+  else if(k.thing==='folder')S(R(5,3,9,9,1.500),'#f2b632',{flat:1,lw:1.600});
+  else S(R(6.500,-6.500,7,13,2),'#9fb2c0',{flat:1,lw:1.600});
+  if(level==='cyber'){S(R(2,-11.500,5,6,1.200),'#fffaf0',{flat:1,lw:1.300});ctx.fillStyle='#cf4a30';ctx.fillRect(2.600,-10.900,3.800,1.500);} /* a badge, worn where it can be seen */
+  S(C(2,0,7.500),k.skin,{flat:1,lw:2.300});
+  ctx.fillStyle=k.hair;ctx.strokeStyle=OUT;ctx.lineWidth=1.400;ctx.beginPath();ctx.arc(1.500,0,7.500,Math.PI*.5,Math.PI*1.500);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.restore();
+}
+/* ---------- The knitter and Anon's wool (privacy desk) ---------- */
+function knitMade(){return knit.made[0]+knit.made[1]+knit.made[2];}
+function knitDue(){ /* what she can finish now: in order, when enough of the day is done and she has the wool for it */
+  for(var i=0;i<3;i++)if(!knit.made[i])return (doneCount()>=KNIT.at[i]&&knit.wool>i)?i:-1;
+  return -1;
+}
+function kSay(text){knit.line=text;knit.lineT=3.400;}
+function chatKnitter(){
+  var n=knitMade(),LK=LIFE.knitter;
+  sfx.hi();say(LK.says+(n>=3?LK.done:n>=1?LK.more:knit.wool>0?LK.scarf:LK.none));
+}
+function stepKnit(dt){
+  var K=knit,L=llama,i,q,p;
+  K.t+=dt;K.moving=false;if(K.lineT>0)K.lineT-=dt;
+  KNIT_ACT.x=K.x;KNIT_ACT.y=K.y; /* her label and E go where she goes */
+  for(i=0;i<3;i++)if(K.pop[i]>0)K.pop[i]=Math.max(0,K.pop[i]-dt*2.500);
+  /* Anon sheds a tuft now and then, sooner when the knitter is waiting for wool */
+  var need=false;for(i=0;i<3;i++)if(!K.made[i]&&doneCount()>=KNIT.at[i]&&K.wool+K.tufts.length<=i)need=true;
+  K.woolT-=dt*(need?5:1);
+  if(K.woolT<=0&&state==='play'){
+    var tx=L.x-L.dir*11,ty=L.y+3;
+    if(K.tufts.length<2&&freeTile(Math.floor(tx/T),Math.floor(ty/T))&&(Math.abs(tx-KNIT.items[1][0])>90||Math.abs(ty-KNIT.items[1][1])>40)){ /* anywhere free, but not on top of what she has laid out */
+      K.woolT=(K.wool>=4?46:24)+Math.random()*12;K.tufts.push({x:tx,y:ty,t:0});sfx.puff(); /* it goes on shedding all day, more slowly once she has plenty */
+      if(!reduceMotion)for(i=0;i<4;i++)parts.push({k:'dust',x:tx+(Math.random()-.5)*14,y:ty,vx:(Math.random()-.5)*40,vy:-10-Math.random()*14,life:.4,max:.4,size:4});
+    }else K.woolT=1.500;
+  }
+  for(i=0;i<K.tufts.length;i++)K.tufts[i].t+=dt;
+  /* walking onto something she has made puts it on */
+  for(i=0;i<3;i++)if(K.made[i]&&!K.worn[i]&&state==='play'&&player.z<3&&!player.fly&&Math.hypot(player.x-KNIT.items[i][0],player.y-KNIT.items[i][1])<26){
+    K.worn[i]=1;sfx.good();if(!reduceMotion)confetti(KNIT.items[i][0],KNIT.items[i][1]);say(LIFE.knitter.worn[i]);saveGame();
+  }
+  if(K.state==='sit'){
+    K.face=-Math.PI/2;
+    var due=knitDue();
+    if(due>=0){K.state='bring';K.carry=due;K.pts=null;}
+    else if(K.tufts.length&&K.tufts[0].t>1.500){K.state='fetch';K.pts=null;}
+  }else if(K.state==='fetch'){
+    q=K.tufts[0];
+    if(!q){K.state='home';K.pts=null;}
+    else if(Math.hypot(q.x-K.x,q.y-K.y)<18||walkTo(K,dt,q.x,q.y,108)){K.tufts.shift();K.wool++;sfx.puff();K.pts=null;if(!K.tufts.length)K.state='home';}
+  }else if(K.state==='bring'){
+    p=KNIT.items[K.carry];
+    if(Math.hypot(p[0]-K.x,p[1]-22-K.y)<10||walkTo(K,dt,p[0],p[1]-22,96)){
+      K.made[K.carry]=1;K.pop[K.carry]=1;sfx.spawn();kSay(LIFE.knitter.made[K.carry]);say(LIFE.knitter.say[K.carry]);
+      K.face=Math.PI/2;K.carry=-1;K.state='home';K.pts=null;K.rt=1.200;saveGame();
+    }
+  }else if(K.rt>.6&&!K.pts){K.rt-=dt;} /* a moment beside what she has just put down */
+  else if(Math.hypot(KNIT.x-K.x,KNIT.y-K.y)<8||walkTo(K,dt,KNIT.x,KNIT.y,96)){K.state='sit';K.x=KNIT.x;K.y=KNIT.y;K.pts=null;}
+}
+function drawKnitItem(i,x,y,sc){
+  if(MODE!=='desk'){ctx.strokeStyle='#3df2ff';ctx.lineWidth=1.500;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.stroke();return;}
+  ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.fillStyle='rgba(70,35,10,.22)';ctx.beginPath();ctx.ellipse(1,10,15,5,0,0,7);ctx.fill();
+  if(i===0){ /* the scarf, lying in a curve, with its fringe */
+    var path=function(){ctx.beginPath();ctx.moveTo(-14,7);ctx.quadraticCurveTo(-3,-12,13,-2);};
+    ctx.strokeStyle=OUT;ctx.lineWidth=11.500;path();ctx.stroke();
+    ctx.strokeStyle='#2fa7a0';ctx.lineWidth=7.500;path();ctx.stroke();
+    ctx.strokeStyle='#f2b632';ctx.lineWidth=7.500;ctx.lineCap='butt';
+    ctx.beginPath();ctx.moveTo(-10.700,1.700);ctx.lineTo(-9.300,-.4);ctx.moveTo(-3.200,-6.300);ctx.lineTo(-.9,-6.900);ctx.moveTo(7,-5.600);ctx.lineTo(9.100,-4.600);ctx.stroke();
+    ctx.lineCap='round';ctx.strokeStyle=OUT;ctx.lineWidth=1.500;ctx.beginPath();ctx.moveTo(14.500,-5);ctx.lineTo(18,-6.500);ctx.moveTo(15.500,-1.500);ctx.lineTo(19,-1.500);ctx.moveTo(14.500,1.500);ctx.lineTo(17.500,3.500);ctx.stroke();
+  }else if(i===1){ /* a pair of gloves */
+    [-7.500,7.500].forEach(function(dx,k){
+      S(C(dx+(k?6:-6),1,3.200),'#ef6a4c',{flat:1,lw:1.800});
+      S(R(dx-5,-8,10,15,4.500),'#ef6a4c',{flat:1,lw:2});
+      ctx.fillStyle='#f2b632';ctx.strokeStyle=OUT;ctx.lineWidth=1.500;R(dx-5.500,4,11,4,1.800)();ctx.fill();ctx.stroke();
+    });
+  }else{ /* the cap, with its bobble */
+    S(function(){ctx.beginPath();ctx.arc(0,3,12,Math.PI,0);ctx.lineTo(12,6);ctx.lineTo(-12,6);ctx.closePath();},'#2fa7a0',{flat:1,lw:2.200});
+    ctx.strokeStyle='#7fd0c8';ctx.lineWidth=1.500;ctx.beginPath();ctx.moveTo(-5,-6.500);ctx.lineTo(-5,3);ctx.moveTo(0,-8.500);ctx.lineTo(0,3);ctx.moveTo(5,-6.500);ctx.lineTo(5,3);ctx.stroke();
+    S(R(-13.500,3,27,6,2.800),'#f2b632',{flat:1,lw:2});
+    S(C(0,-10.500,4.300),'#fff4dc',{flat:1,lw:1.800});
+  }
+  ctx.restore();
+}
+function drawKnitThings(){ /* what lies on the desk: the pin cushion she sits on, her yarn, the tufts Anon has shed, and what she has made */
+  var K=knit,i,x=KNIT.x,y=KNIT.y+2;
+  NEON='#3df2ff';
+  S(C(x,y,19),'#c94f4f',{sh:3,lw:2.500});
+  if(MODE==='desk'){
+    ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=1.500;
+    for(i=0;i<6;i++){var a=i/6*Math.PI*2+.3;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*17,y+Math.sin(a)*17);ctx.stroke();}
+    [[-15,-9,'#f2b632'],[15,-10,'#2fa7a0'],[16,9,'#fff4dc']].forEach(function(p){
+      ctx.strokeStyle='#9fb2c0';ctx.lineWidth=1.600;ctx.beginPath();ctx.moveTo(x+p[0]*.55,y+p[1]*.55);ctx.lineTo(x+p[0],y+p[1]);ctx.stroke();
+      ctx.fillStyle=p[2];ctx.strokeStyle=OUT;ctx.lineWidth=1.200;ctx.beginPath();ctx.arc(x+p[0],y+p[1],2.700,0,7);ctx.fill();ctx.stroke();});
+  }
+  /* the yarn: a ball that grows with the wool she has collected and shrinks as she knits it */
+  var left=Math.min(4,Math.max(0,K.wool-knitMade())),yr=6+left*2.400,yx=x-33,yy=y+7;
+  if(K.wool>0){
+    S(C(yx,yy,yr),'#fff7e6',{sh:2,lw:2});
+    if(MODE==='desk'){ctx.strokeStyle='rgba(138,106,74,.55)';ctx.lineWidth=1.200;ctx.beginPath();ctx.arc(yx,yy,yr*.62,.4,2.600);ctx.stroke();ctx.beginPath();ctx.arc(yx-1,yy+1,yr*.3,3.400,5.600);ctx.stroke();}
+  }
+  for(i=0;i<K.tufts.length;i++){
+    var q=K.tufts[i],up=(reduceMotion||q.t>.35)?0:Math.sin(q.t/.35*Math.PI)*9;
+    if(MODE!=='desk'){ctx.strokeStyle='#ffe66b';ctx.lineWidth=1.300;ctx.beginPath();ctx.arc(q.x,q.y,5,0,7);ctx.stroke();continue;}
+    ctx.fillStyle='rgba(70,35,10,.2)';ctx.beginPath();ctx.ellipse(q.x+1,q.y+4,8,3,0,0,7);ctx.fill();
+    ctx.fillStyle='#fff7e6';ctx.strokeStyle=OUT;ctx.lineWidth=1.600;
+    [[-4,0,4.600],[3.500,-1,5],[0,-4,4.300]].forEach(function(c){ctx.beginPath();ctx.arc(q.x+c[0],q.y+c[1]-up,c[2],0,7);ctx.fill();ctx.stroke();});
+    ctx.beginPath();ctx.arc(q.x,q.y-1.500-up,4.200,0,7);ctx.fill();
+  }
+  for(i=0;i<3;i++)if(K.made[i]&&!K.worn[i])drawKnitItem(i,KNIT.items[i][0],KNIT.items[i][1],1+.5*K.pop[i]);
+}
+function drawKnitter(){
+  var K=knit,x=K.x,y=K.y,sit=K.state==='sit',t=reduceMotion?0:tAnim,work=sit&&K.wool>knitMade()&&knitMade()<3;
+  if(MODE==='data'){ctx.strokeStyle='#ffc94a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,12,0,7);ctx.stroke();ctx.globalAlpha=.25;ctx.lineWidth=8;ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle='#ffc94a';ctx.beginPath();ctx.arc(x,y,4.500,0,7);ctx.fill();return;}
+  ctx.fillStyle='rgba(70,35,10,.28)';ctx.beginPath();ctx.ellipse(x+3,y+7,13,8,0,0,7);ctx.fill();
+  var b=(K.moving&&!reduceMotion)?Math.sin(K.step*2)*.07:0;
+  ctx.save();ctx.translate(x,y);ctx.rotate(K.face);ctx.scale(1.200*(1+b),1.200*(1-b));
+  S(E(0,0,9,12.500),'#b86a8a',{flat:1,lw:2.400}); /* a cardigan */
+  if(K.carry>=0)S(R(8,-5.500,8,11,3.500),K.carry===1?'#ef6a4c':'#2fa7a0',{flat:1,lw:1.600}); /* what she is bringing over */
+  else if(sit){ /* the needles, and the piece that hangs from them */
+    var nk=work?Math.sin(t*9)*1.700:0;
+    if(work||K.wool>0)S(R(10,-4.500,7,9,2),knitMade()===1?'#ef6a4c':'#2fa7a0',{flat:1,lw:1.500});
+    ctx.strokeStyle='#8a6a4a';ctx.lineWidth=1.700;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(5,-8.500-nk);ctx.lineTo(18,3+nk);ctx.moveTo(5,8.500+nk);ctx.lineTo(18,-3-nk);ctx.stroke();
+  }
+  S(C(2,0,7.600),'#f0c9a0',{flat:1,lw:2.400});
+  ctx.fillStyle='#d8d3cc';ctx.strokeStyle=OUT;ctx.lineWidth=1.400;ctx.beginPath();ctx.arc(1.500,0,7.600,Math.PI*.5,Math.PI*1.500);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.arc(-7.800,0,3.900,0,7);ctx.fill();ctx.stroke(); /* a bun */
+  ctx.restore();
+}
+function knitOnPlayer(){ /* the gloves and the cap, in the player's own turned frame: the nose points along x */
+  if(knit.worn[1]){S(C(4.500,-12.800,3.500),'#ef6a4c',{flat:1,lw:1.800});S(C(4.500,12.800,3.500),'#ef6a4c',{flat:1,lw:1.800});}
+  if(knit.worn[2]){
+    S(C(.8,0,8),'#2fa7a0',{flat:1,lw:2.200});
+    ctx.strokeStyle='#f2b632';ctx.lineWidth=2;ctx.beginPath();ctx.arc(.8,0,5.300,0,7);ctx.stroke();
+    S(C(.8,0,2.900),'#fff4dc',{flat:1,lw:1.600});
+  }
+}
+function scarfOnLlama(o){ /* in the llama's own frame, around the neck, one end hanging down */
+  ctx.lineCap='round';
+  function band(){ctx.beginPath();ctx.moveTo(4.800,-24.200);ctx.lineTo(12.500,-26.400);ctx.moveTo(6.200,-23.500);ctx.lineTo(4.200,-15.300);}
+  ctx.strokeStyle=o;ctx.lineWidth=7.400;band();ctx.stroke();
+  ctx.strokeStyle='#2fa7a0';ctx.lineWidth=4.600;band();ctx.stroke();
+  ctx.strokeStyle='#f2b632';ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(5.650,-21.200);ctx.lineTo(5.200,-19.400);ctx.moveTo(4.800,-17.700);ctx.lineTo(4.450,-16.300);ctx.stroke();ctx.lineCap='round';
+}
+/* ---------- Bit's lambs (AI office) ---------- */
+function lambGoal(){var d=doneCount();return level!=='ai'?0:d>=6?3:d>=4?2:d>=3?1:0;}
+function stepLambs(dt){
+  var want=lambGoal(),L=llama,k,q,i;
+  while(lambs.length>want)lambs.pop();
+  if(lambs.length<want&&state==='play'){
+    lambCool-=dt;
+    if(lambCool<=0){
+      lambCool=1.800;k=lambs.length;
+      lambs.push({x:L.x-L.dir*14,y:L.y+4,z:1,vz:reduceMotion?0:230,dir:L.dir,step:0,moving:false,t:0,gx:L.x-L.dir*30,gy:L.y+10,wait:.3,born:1});
+      if(playT>4){sfx.bipbop();say(LIFE.lambs[k],false,'llama');
+        if(!reduceMotion)for(i=0;i<8;i++)parts.push({k:'conf',x:L.x,y:L.y-10,vx:(Math.random()-.5)*150,vy:-60-Math.random()*90,life:.8,max:.8,size:4,col:i%2?'#5ad1c5':'#eef2fb',rot:0,vr:7});}
+    }
+  }
+  for(k=0;k<lambs.length;k++){
+    q=lambs[k];q.t+=dt;q.moving=false;if(q.born>0)q.born=Math.max(0,q.born-dt*1.800);
+    if(q.z>0){q.vz-=900*dt;q.z+=q.vz*dt;if(q.z<=0){q.z=0;q.vz=0;}}
+    var far=Math.hypot(L.x-q.x,L.y-q.y),dx=q.gx-q.x,dy=q.gy-q.y,dg=Math.hypot(dx,dy);
+    if(far>340){q.x=L.x-L.dir*18;q.y=L.y+6;q.gx=q.x;q.gy=q.y;q.z=1;q.vz=reduceMotion?0:200;continue;} /* left far behind: it catches up in one go */
+    q.wait-=dt;
+    if(dg<6||far>170&&q.wait<=0){ /* somewhere new to run to: around Bit, or after another lamb */
+      if(q.wait<=0){
+        var o=lambs[(k+1)%lambs.length],chase=lambs.length>1&&o!==q&&far<150&&Math.random()<.45,bx=chase?o.x:L.x,by=chase?o.y:L.y;
+        for(i=0;i<6;i++){
+          var a=Math.random()*6.283,r=(chase?14:30)+Math.random()*(far>170?24:78),gx=bx+Math.cos(a)*r,gy=by+Math.sin(a)*r*.7;
+          if(freeTile(Math.floor(gx/T),Math.floor(gy/T))){q.gx=gx;q.gy=gy;break;}
+        }
+        q.wait=far>170?.2:.3+Math.random()*1.500;
+        if(!reduceMotion&&q.z<=0&&Math.random()<.55){q.vz=150+Math.random()*90;q.z=1;} /* a hop for no reason */
+      }
+    }else if(dg>=6){
+      var sp=(far>170?250:118+k*16)*dt,nx=q.x+dx/dg*Math.min(sp,dg),ny=q.y+dy/dg*Math.min(sp,dg);
+      if(!freeTile(Math.floor(nx/T),Math.floor(ny/T))){q.gx=q.x;q.gy=q.y;q.wait=0;} /* something big is in the way */
+      else{q.x=nx;q.y=ny;if(Math.abs(dx)>1)q.dir=dx>0?1:-1;q.step+=dt*15;q.moving=true;}
+    }
+  }
+}
+function drawLamb(q){
+  if(MODE==='data'){ctx.strokeStyle='#ffe66b';ctx.lineWidth=1.500;ctx.beginPath();ctx.arc(q.x,q.y-4,5,0,7);ctx.stroke();return;}
+  var s=LS*.5*(1+.4*q.born),walk=q.moving&&!reduceMotion,bob=walk?Math.abs(Math.sin(q.step))*1.200:0,y=q.y-q.z*.9;
+  ctx.fillStyle='rgba(0,0,0,.26)';ctx.beginPath();ctx.ellipse(q.x+1,q.y+1,8,3,0,0,7);ctx.fill();
+  ctx.save();ctx.translate(q.x,y-bob);ctx.scale(q.dir*s,s);ctx.lineJoin='round';ctx.lineCap='round';sheepParts(q,walk,q.z>0);ctx.restore();
+}
+function stepLife(dt){
+  stepWalkers(dt);
+  if(level==='privacy')stepKnit(dt);
+  stepLambs(dt);
+}
+function drawLife(){
+  var i;
+  if(level==='privacy')drawKnitThings();
+  for(i=0;i<walkers.length;i++)drawWalker(walkers[i]);
+  if(level==='privacy')drawKnitter();
+  if(level==='ai')for(i=0;i<lambs.length;i++)drawLamb(lambs[i]);
+}
 function drawScene(){
   AI=MODE==='desk'&&level==='ai';HOLO=false;OUT=AI?'#141b30':'#3b2418';
+  if(level==='cyber'){ /* the bureau draws its own things in both worlds: on the console as they are, in the data as their outlines */
+    if(MODE==='desk')OUT=CB.out;
+    drawGround();ctx.save();if(MODE==='desk'){R(19,19,W-38,H-38,31)();ctx.clip();}drawCone();ctx.restore();cbFlat();cbSheets();drawPortal();
+    cbPlantPot();cbPhone();cbCabinet();cbScreen();cbSwitch();cbLamp();cbMug();drawPencil();cbCards();cbStamps();cbTapes();cbClock();drawEnvelope();cbBell();drawInka();drawStamps();drawNpcs();drawVisitor();drawLife();
+    cbFire();drawMarkers();drawTrail();drawPair();drawParts();drawLeaves();
+    return;
+  }
   if(AI){
     drawGround();drawCone();aiFlat();drawPortal();HOLO=true;drawAftermath();HOLO=false;
     aiPlant();aiConsole();aiChat();aiWorkspace();aiPuck();aiLens();aiCup();HOLO=false;aiStylus();aiRanking();aiBlade();aiQueue();aiRing();aiPacket();aiBeacon();
-    drawInka();drawStamps();drawNpcs();drawVisitor();drawMarkers();drawTrail();drawPair();
+    drawInka();drawStamps();drawNpcs();drawVisitor();drawLife();drawMarkers();drawTrail();drawPair();
     HOLO=true;drawParts();HOLO=false;aiFern();
     return;
   }
   drawGround();drawCone();drawFlat();drawPortal();drawAftermath();
-  drawPlantPot();drawIntercom();drawPhone();drawLaptop();drawMouse();drawCameraProp();drawMug();drawPencil();drawTablet();drawStapler();drawRamp();drawClock();drawEnvelope();drawBell();drawInka();drawStamps();drawNpcs();drawVisitor();
+  drawPlantPot();drawIntercom();drawPhone();drawLaptop();drawMouse();drawCameraProp();drawMug();drawPencil();drawTablet();drawStapler();drawRamp();drawClock();drawEnvelope();drawBell();drawInka();drawStamps();drawNpcs();drawVisitor();drawLife();
   drawMarkers();drawTrail();drawPair();drawParts();drawLeaves();
 }
 function resize(){
@@ -2762,7 +4079,7 @@ function draw(){
       ctx.strokeStyle='#ff4fd8';ctx.lineWidth=12*view.dpr;ctx.globalAlpha=.4;ctx.stroke();ctx.globalAlpha=1;}
   }
   /* screen-space layer: labels and arrows */
-  AI=false;HOLO=false;OUT='#3b2418';var office=level==='ai'&&flipTo!==1;
+  AI=false;HOLO=false;OUT=(level==='cyber'&&flipTo!==1)?CB.out:'#3b2418';var office=level==='ai'&&flipTo!==1;
   ctx.setTransform(1,0,0,1,0,0);
   var d=view.dpr,data=flipTo===1;
   function scr(x,y){return [x*view.s+view.ox,y*view.s+view.oy];}
@@ -2791,17 +4108,39 @@ function draw(){
   });
   if(state==='play'||state==='dialog'){
     ACTS.forEach(function(a){
-      var near=nearAct===a,name=a.id==='portal'?LEVELS[level==='ai'?'privacy':'ai'].name:npcName(a.id);
+      var near=nearAct===a,name=a.id==='portal'?(level==='cyber'?'The tube':'The portal'):npcName(a.id);
       if(!name&&!near)return;
       if(a===LLAMA_ACT&&llama.pet>0)return; /* the hearts rise where this label sits: it comes back when the petting is over */
-      var q=scr(a.x,a.y-(name?(a.py||34):(a.id==='mug'?52:(a.py||36)))),lab=near?(name?(a.id==='portal'?'E: go to the ':'E: ask the ')+lowerFirst(name):(a.pill||'E: '+a.label.toLowerCase()+(a.id==='ramp'?' the planes':''))):name;
+      if(a.id==='knitter'&&!near){var kp=scr(a.x,a.y);if(kp[0]<0||kp[0]>view.cw||kp[1]<TB.b||kp[1]>view.ch)return;} /* her name only where she can be seen */
+      var q=scr(a.x,a.y-(name?(a.py||34):(a.id==='mug'?52:(a.py||36)))),lab=near?(name?(a.id==='portal'?'E: take ':'E: ask the ')+lowerFirst(name):actPillText(a)):name;
       if(!name&&q[1]-22*d<TB.b&&q[0]<TB.r){q=scr(a.x+36,a.y);pill(lab,q[0],q[1],1);} /* no room above (the bell, at the top of the desk): beside it */
       else pill(lab,q[0],q[1]);
     });
   }
-  if(visitor&&(state==='play'||state==='dialog')){var vq=scr(visitor.x,visitor.y-34);pill(data?'Unverified sender':SITS[visitor.id].claim,vq[0],vq[1]);}
+  if(visitor&&(state==='play'||state==='dialog')){var vq=scr(visitor.x,visitor.y-34);pill(data?SITS[visitor.id].dshort:SITS[visitor.id].claim,vq[0],vq[1]);}
   if(state==='play'&&playT<6&&player){var pp=scr(player.x,player.y-22);pill('You',pp[0],pp[1]);}
   if(state==='play'&&playT<10&&nearAct!==LLAMA_ACT&&llama.pet<=0){var lq=scr(llama.x,llama.y-42);pill(petOf().name,lq[0],lq[1]);}
+  /* what a colleague, the knitter or Patch is saying: a few words in a balloon over the head. Not in the data world. */
+  function balloon(text,x,y){ /* x, y: where the tail points */
+    var fs=12.500*d,lh=15.500*d,words=text.split(' '),lines=[],cur='',i,w=0,r=8*d;
+    ctx.font=(office?'600 ':'700 ')+fs+'px '+ff();
+    for(i=0;i<words.length;i++){var t2=cur?cur+' '+words[i]:words[i];if(cur&&ctx.measureText(t2).width>152*d){lines.push(cur);cur=words[i];}else cur=t2;}
+    lines.push(cur);
+    for(i=0;i<lines.length;i++)w=Math.max(w,ctx.measureText(lines[i]).width);
+    var bw=w+18*d,bh=lines.length*lh+9*d,bx=Math.max(4*d,Math.min(view.cw-bw-4*d,x-bw/2)),by=Math.max(4*d,y-bh-9*d);
+    if(by<TB.b&&bx<TB.r)by=TB.b;
+    var tx=Math.max(bx+12*d,Math.min(bx+bw-12*d,x)),bb=by+bh;
+    ctx.beginPath();ctx.moveTo(bx+r,by);ctx.lineTo(bx+bw-r,by);ctx.quadraticCurveTo(bx+bw,by,bx+bw,by+r);ctx.lineTo(bx+bw,bb-r);ctx.quadraticCurveTo(bx+bw,bb,bx+bw-r,bb);
+    ctx.lineTo(tx+6*d,bb);ctx.lineTo(tx,bb+8*d);ctx.lineTo(tx-5*d,bb);ctx.lineTo(bx+r,bb);ctx.quadraticCurveTo(bx,bb,bx,bb-r);ctx.lineTo(bx,by+r);ctx.quadraticCurveTo(bx,by,bx+r,by);ctx.closePath();
+    ctx.fillStyle=office?'rgba(16,23,40,.95)':'#fffaf0';ctx.fill();ctx.lineJoin='round';ctx.lineWidth=(office?1.300:2)*d;ctx.strokeStyle=office?'rgba(90,209,197,.8)':OUT;ctx.stroke();
+    ctx.fillStyle=office?AC.text:OUT;ctx.textAlign='center';ctx.textBaseline='middle';
+    for(i=0;i<lines.length;i++)ctx.fillText(lines[i],bx+bw/2,by+5*d+lh*(i+.5));
+  }
+  if(!data&&(state==='play'||state==='dialog')){
+    walkers.forEach(function(w){if(w.lineT>0){var bq=scr(w.x,w.y-24);balloon(w.line,bq[0],bq[1]);}});
+    if(llama.askT>0){var aq=scr(llama.x+llama.dir*8*LS,llama.y-50*LS);balloon(llama.ask,aq[0],aq[1]);}
+    if(level==='privacy'&&knit.lineT>0){var kq=scr(knit.x,knit.y-26);balloon(knit.line,kq[0],kq[1]);}
+  }
 }
 
 /* ---------- Loop ---------- */
@@ -2816,7 +4155,7 @@ function frame(ts){
   if(reduceMotion)flip=flipTo;else{flip+=(flipTo-flip)*Math.min(1,dt*9);if(Math.abs(flipTo-flip)<.004)flip=flipTo;}
   if((state==='play')!==nextShown){nextShown=state==='play';$('next').hidden=!nextShown;}
   var jl=player.fly?'Land':(player.z>0.500?'Fly':'Jump');if(jl!==jumpLabel){jumpLabel=jl;$('jump').textContent=jl;}
-  var al=(state==='play'&&nearAct)?nearAct.label:'';if(al!==actLabel){actLabel=al;$('act').hidden=!al;if(al)$('act').textContent=al;}
+  var al=(state==='play'&&nearAct)?actWord(nearAct):'';if(al!==actLabel){actLabel=al;$('act').hidden=!al;if(al)$('act').textContent=al;}
   if(bellT>0)bellT=Math.max(0,bellT-dt*1.600);
   if(mouseT>0)mouseT=Math.max(0,mouseT-dt);
   if(clockT>0)clockT=Math.max(0,clockT-dt);
@@ -2831,7 +4170,7 @@ function start(lv,quiet){
   buildDay(lv,drawPicks(lv,seen));
   SIX.forEach(function(id){var k=level+'.'+SITS[id].key;seen[k]=(seen[k]|0)+1;});sset(KEY_SEEN,seen);
   reset();overlay.hidden=true;$('ask').hidden=true;state='play';lastChip='';$('clock').textContent='09:00';canvas.focus();
-  if(!quiet)say('That tiny thing in the teal overalls is you. Mind the stapler.');
+  if(!quiet)say(LEVELS[level].hello||'That tiny thing in the teal overalls is you. Mind the stapler.');
   saveGame();
 }
 function bindStart(){
@@ -2914,9 +4253,28 @@ window.officeDay={
   fact:inkaFact,ring:function(w){if(w==='clock')ringClock();else if(w==='deskphone')ringPhone();else ringMobile();return {bikes:bikes,phone:phoneRings,mobile:mobRings};},
   sharp:function(hold){if(hold==null)return {pencil:+pencil.toFixed(3),on:sharp.on,x:Math.round(sharp.x),idle:+idleSharp.toFixed(1),rolling:!!roll,drop:+dropT.toFixed(2),solid:[15,16,17,18].map(function(c){return solid[8*COLS+c];})};actHeld=!!hold;return actHeld;},
   trail:function(){return trail.length;},
-  portal:function(){usePortal();return {level:level,log:log.length,waiting:Object.keys(stash),pet:petOf().name,x:Math.round(player.x),y:Math.round(player.y)};},
+  portal:function(to){usePortal(to);return {level:level,log:log.length,waiting:Object.keys(stash).sort(),pet:petOf().name,x:Math.round(player.x),y:Math.round(player.y)};},
+  travel:function(){openTravel();return [].map.call(card.querySelectorAll('.opt'),function(b){return b.lastChild.textContent;});},
+  pick:function(g){if(!dialog||dialog.done||!dialog.id)return -1;var i=SITS[dialog.id].options.map(function(o){return o.grade;}).indexOf(g);choose(i);return i;},
+  finish:function(){ /* the rest of the day in play, decided well */
+    function run(id){if(log.some(function(l){return l.id===id;}))return;if(!active.some(function(a){return a.id===id;}))spawn(id);openDialog(id);choose(SITS[id].options.map(function(o){return o.grade;}).indexOf('good'));closeDialog();}
+    ORDER.forEach(function(id){run(id);if(active.some(function(a){return a.id==='breach';}))run('breach');});
+    return {state:state,level:level,log:log.length};},
+  life:function(cmd,arg){ /* the colleagues, the knitter and the lambs */
+    if(cmd==='walker'){var nw=spawnWalker();if(nw&&arg){nw.x=arg[0];nw.y=arg[1];nw.tx=arg[0];nw.ty=arg[1];nw.pts=null;nw.pause=arg[2]||40;nw.greet=arg[3]||0;}}
+    else if(cmd==='clear'){walkers=[];walkCool=999;}
+    else if(cmd==='wool'){knit.woolT=0;}
+    else if(cmd==='chat'){chatWalker();}
+    return {walkers:walkers.map(function(w){return {x:Math.round(w.x),y:Math.round(w.y),state:w.state,line:w.lineT>0?w.line:'',asked:w.asked,pet:w.pet};}),
+      knit:{state:knit.state,wool:knit.wool,tufts:knit.tufts.length,made:knit.made.slice(),worn:knit.worn.slice(),x:Math.round(knit.x),y:Math.round(knit.y),line:knit.lineT>0?knit.line:''},
+      lambs:lambs.length,ask:llama.askT>0?llama.ask:'',done:doneCount(),near:nearAct&&nearAct.id};},
+  some:function(n){ /* decides the next n open situations well, and says how many are done */
+    var c=0;ORDER.forEach(function(id){if(c>=n||id==='inspect'||log.some(function(l){return l.id===id;}))return;if(!active.some(function(a){return a.id===id;}))spawn(id);openDialog(id);choose(SITS[id].options.map(function(o){return o.grade;}).indexOf('good'));closeDialog();c++;});
+    return doneCount();},
+  rain:function(){return {kick:+RAIN.kick.toFixed(2),fx:+RAIN.fx.toFixed(2),ready:!!RAIN.cv,cells:RAIN.cols*RAIN.rows,figure:RAIN.kick>0?RAIN_FIG[0].join('').split('X').length-1:0};},
+  fire:function(cmd){if(cmd==='go'&&fireReady()){var bi=nearestBurn(1e9);if(bi>=0)startFire(bi);}return fire?{i:fire.i,u:+(fire.t-fire.fly).toFixed(2),flame:+flameLevel().toFixed(2),up:+sprinklerUp().toFixed(2)}:null;},
   next:function(){goNext();return auto&&auto.id;},auto:function(){return auto&&auto.id;},
-  where:function(){return {level:level,log:log.length,waiting:Object.keys(stash),pet:petOf().name,face:footFace};},
+  where:function(){return {level:level,log:log.length,waiting:Object.keys(stash).sort(),pet:petOf().name,face:footFace};},
   chips:function(){return [tasksEl.offsetTop+tasksEl.offsetHeight,tasksEl.offsetLeft+tasksEl.offsetWidth];},
   llama:function(cmd){if(cmd==='pet')petLlama();else if(cmd==='fact')llamaSay(nextLlamaFact());return {x:Math.round(llama.x),y:Math.round(llama.y),d:Math.round(Math.hypot(player.x-llama.x,player.y-llama.y)),pets:llama.pets,talk:+llama.talk.toFixed(1),free:freeTile(Math.floor(llama.x/T),Math.floor(llama.y/T)),face:footFace,all:LLAMA.facts};},
   facts:function(){var o={};Object.keys(SITS).forEach(function(k){o[k]=SITS[k].fact||'';});return o;}

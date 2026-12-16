@@ -8,7 +8,7 @@
      The page people visit, and the only one search engines should list, is office-day.html. -->
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.simeonatanasov.com/office-day.html">
-<link rel="stylesheet" href="office-day.css?v=7">
+<link rel="stylesheet" href="office-day.css?v=9">
 </head>
 <body>
 
@@ -39,23 +39,24 @@
   <div class="overlay" id="overlay">
     <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="card-title" tabindex="-1">
       <button class="mini" type="button" data-read aria-pressed="false">Read aloud</button>
-      <div class="eyebrow">A tiny privacy adventure</div>
+      <div class="eyebrow">A tiny privacy and security adventure</div>
       <h1 id="card-title">Office Day</h1>
       <div class="say"><span class="inka" data-inka></span><p>Bad news: the new data minimisation machine works. Worse news: it minimised you. I am Inka, the date stamp. I have seen every deadline on this desk since 1998.</p></div>
-      <p>You are the office privacy lead, now the size of a thumb, and the working day has not stopped. There are two places to work: the privacy desk and the AI office. In each, six situations are waiting. Take them in any order, and when all six are done a letter from the regulator closes the day. On the privacy desk the situations change from one day to the next.</p>
-      <div class="row" id="start-row" style="margin-bottom:12px"><button class="primary" id="start" type="button" data-level="privacy">Privacy desk</button><button class="primary" id="start-ai" type="button" data-level="ai" style="background:#5b6fb5">AI office</button></div>
+      <p>You are the office privacy lead, now the size of a thumb, and the working day has not stopped. There are three places to work: the privacy desk, the AI office and the Cyber bureau. In each, six situations are waiting. Take them in any order, and when all six are done a letter closes the day. On the privacy desk and in the Cyber bureau the situations change from one day to the next.</p>
+      <div class="row" id="start-row" style="margin-bottom:12px"><button class="primary" id="start" type="button" data-level="privacy">Privacy desk</button><button class="primary" id="start-ai" type="button" data-level="ai" style="background:#5b6fb5">AI office</button><button class="primary" id="start-cyber" type="button" data-level="cyber" style="background:#33495c">Cyber bureau</button></div>
       <p class="note" id="save-note">Your progress is saved in this browser only, on this device.</p>
       <ul>
         <li><strong>Run</strong> to each situation when you are ready: arrow keys or WASD, or tap where you want to go. There is no timer and the six situations wait for you, so play around on the desk first if you like. Only the visitor gives up after a while. <strong>Space</strong> jumps; press it again in the air to fly for a few seconds. Fly off one edge of the desk and you come back in on the opposite side.</li>
         <li><strong>Flip worlds</strong> with F: the desk you can see, and the data you cannot. Look at the data before you decide and you get a clue.</li>
         <li><strong>Decide.</strong> Each choice moves trust, risk and the regulator's attention. What you leave unfixed comes back in the afternoon.</li>
         <li><strong>Stuck?</strong> Ask Inka for a hint in any decision: it comes with a fact. Tap her in the bottom corner, or press E next to her on the desk, for a fact about something that is waiting. Or walk up to the privacy expert or the manager and press E to hear their advice.</li>
-        <li><strong>Play.</strong> E also drinks the coffee, rings the bell, the alarm clock and the phones, clicks the mouse, launches the paper planes and eats the cookie. Push the sharpener onto the pencil and hold E to sharpen it away. Paper clips can be kicked. The camera blurs whoever it films.</li>
-        <li><strong>Anon.</strong> The small llama follows you. Stop, walk up to it and press E to pet it. Every second time it has a hint for something that is waiting, and now and then it says a fact of its own. In the AI office it is Bit, an electric sheep.</li>
-        <li><strong>The portal</strong> on the left edge takes you to the other place and back: press E on it. The day you leave waits for you as it is.</li>
+        <li><strong>Play.</strong> E also drinks the coffee, rings the bell, the alarm clock and the phones, clicks the mouse, launches the paper planes and eats the cookie. Push the sharpener onto the pencil and hold E to sharpen it away. Paper clips can be kicked. The camera blurs whoever it films. In the Cyber bureau the red phone rings, the red switch flips, the tape deck runs a test restore, and the green numbers on the watch screen answer when you walk on its keys.</li>
+        <li><strong>Anon.</strong> The small llama follows you. Stop, walk up to it and press E to pet it. Every second time it has a hint for something that is waiting, and now and then it says a fact of its own. In the AI office it is Bit, an electric sheep. In the Cyber bureau it is Patch, a small dragon: now and then, and every third time you pet him, he sets a loose sheet of paper alight, and a sprinkler puts it out.</li>
+        <li><strong>Company.</strong> Colleagues walk by. Pass one and they say a word; press E next to one to say hello, and some will ask to pet your animal. On the privacy desk a knitter collects the wool Anon sheds and knits as your day goes on: walk onto what she leaves by the plant to put it on. In the AI office Bit gets lambs as you get things done. In the Cyber bureau Patch asks every passer-by for a badge.</li>
+        <li><strong>The portal</strong> on the left edge takes you to the other two places and back: press E on it and choose. In the Cyber bureau it is a pneumatic tube. The day you leave waits for you as it is.</li>
         <li><strong>In a hurry?</strong> The Next button in the bottom left corner, or N, flies you straight to the next situation that is waiting.</li>
       </ul>
-      <p class="note">The rules and figures are real: the figures and most of the privacy rules come from a study of the 3,461 fines on the GDPR Enforcement Tracker's list of 3 December 2026, the other rules from Practical Privacy, Practical AI Act Advice and the digests on this site. The desk, the people and Inka are invented.</p>
+      <p class="note">The rules and figures are real: the figures and most of the privacy rules come from a study of the 3,461 fines on the GDPR Enforcement Tracker's list of 3 December 2026, the other rules from Practical Privacy, Practical AI Act Advice and the digests on this site. The desk, the people and Inka are invented. The Cyber bureau's cards are built on real cases: the scene is invented, and the case is named after your decision, with its official source.</p>
     </div>
   </div>
   <div class="overlay" id="ask" hidden>
@@ -69,6 +70,6 @@
 
 <footer class="hint" id="hint" aria-live="polite"><button class="inkabtn" id="inka-btn" type="button" aria-label="Ask Inka for a fact" title="Ask Inka for a fact"><span class="inka" data-inka></span></button><span id="foot"><span class="long">Arrow keys or WASD to run, or tap where you want to go. Space jumps, and again in the air to fly. F flips worlds. E asks a colleague, drinks the coffee or rings the bell. In a decision: 1, 2, 3, or H for a hint.</span><span class="short">Tap where you want to go. Jump twice to fly. The green button talks, drinks and rings.</span></span></footer>
 
-<script src="office-day.js?v=7"></script>
+<script src="office-day.js?v=9"></script>
 </body>
 </html>

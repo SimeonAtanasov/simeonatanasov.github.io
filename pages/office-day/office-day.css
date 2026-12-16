@@ -203,3 +203,19 @@ body.ai .card .hero-line{color:#9fc4ff;font-weight:700}
   .meters{order:3;flex-basis:100%;gap:6px;flex-wrap:nowrap}.meter{min-width:0;padding:2px 8px 2px 5px}
   .btns{order:2;flex-basis:100%;gap:5px;flex-wrap:nowrap}.tbtn{font-size:12px;padding:1px 7px;white-space:nowrap;border-width:2.5px}
 }
+
+/* The Cyber bureau: a duty console. Slate, cream paper, brass and one amber; monospace for names and labels. */
+body.cyber{--bg:#141d26;--out:#1e2a35;--cream:#f3ead2;--mustard:#e3ad45;--coral:#cf4a30;--teal:#3f7f93;--leaf:#3f8f5c;--muted:#5d6f7d;--foot:#9fb2c0;--side:#e7dfc8;
+  --display:ui-monospace,"Cascadia Mono","Segoe UI Mono","SF Mono",Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono","Courier New",monospace;
+  --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,sans-serif}
+body.cyber .brand{color:#e3ad45;text-shadow:none;letter-spacing:.08em;text-transform:uppercase;font-size:17px;font-weight:700}
+body.cyber .pill,body.cyber .meter,body.cyber .tbtn,body.cyber .chip{border-radius:7px;font-family:var(--display);font-weight:700}
+body.cyber .chip{font-size:13.5px}
+body.cyber .card{border-radius:10px}
+body.cyber .card h1{text-shadow:none;letter-spacing:-.01em}
+body.cyber .opt,body.cyber .result,body.cyber .log li,body.cyber .say p,body.cyber .ghost,body.cyber .mini,body.cyber .primary,body.cyber .fact,body.cyber .hero,body.cyber .badge,body.cyber .split{border-radius:8px}
+body.cyber .jumpbtn,body.cyber .nextbtn,body.cyber .actbtn{font-family:var(--display)}
+/* The real case behind a scene of the bureau, shown after the decision */
+.block.real{margin:10px 0 6px;padding:8px 12px 9px;background:var(--side);border:3px solid var(--out);border-radius:12px}
+.block.real span{display:block;margin-top:3px;line-height:1.36}
+.note a{color:var(--teal);font-weight:700}
