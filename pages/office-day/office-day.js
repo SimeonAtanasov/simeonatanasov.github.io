@@ -996,6 +996,18 @@ var HERO={
   locked:"Badge not earned today. Close the day without measures and the cape is yours.",
   spotless:"spotless day"
 };
+/* The badges in the bottom right corner (engine.js, "The badges of closed days"): what a medal says when it is pressed.
+   And the one line Inka has for each of the two screens that answer to steps on their keys (engine.js, "The screens
+   above the keys"). No rule and no figure here; the two lines are jokes. */
+var SHELF={
+  where:{privacy:"on the privacy desk",ai:"in the AI office",cyber:"in the Cyber bureau"},
+  line:"{name}: earned {where} on {date}.",star:" The star is for a spotless day.",
+  count:" {k} of 3 badges.",all:" That is all 3 badges."
+};
+var KEYS_SAID={
+  privacy:"That is you on the laptop, in squares. Pixelated by default. I approve.",
+  ai:"The workspace has drawn you in points and lines. It is very sure about your knees."
+};
 var RING_QUIPS={
   clock:["Ring ring. Mind your ankles, tiny cyclist coming through.","It is an alarm clock. It believes it is a bicycle. Let it dream."],
   deskphone:["Nobody picks up. At your size the receiver weighs more than you do.","Still ringing. Somebody tall will have to answer that."],
@@ -1257,7 +1269,7 @@ function reset(){
   queue=ORDER.map(function(id,i){return {id:id,time:10+i*60};});
   player={x:10.5*T,y:6.5*T,face:Math.PI/2,step:0,moving:false,z:0,vz:0,fly:false,fuel:1,drift:false,flew:false};
   flip=0;flipTo=0;$('flip').setAttribute('aria-pressed','false');shake=0;view.init=false;hints=0;paused=false;saveT=0;introT=0;quietT=0;advice={expert:{},manager:{}};visitor=null;phishDone=0;phishCool=5;phishPlan=[1+Math.floor(Math.random()*2)];if(Math.random()<.6)phishPlan.push(3+Math.floor(Math.random()*2));
-  playT=0;coffee=5;caf=0;refillT=0;sips=0;bellT=0;rings=0;nearAct=null;planesT=0;pushes=0;bites=0;cookieT=0;mouseT=0;clicks=0;masked=false;maskSaid=false;
+  playT=0;coffee=5;caf=0;refillT=0;sips=0;bellT=0;rings=0;nearAct=null;planesT=0;pushes=0;bites=0;cookieT=0;mouseT=0;clicks=0;masked=false;maskSaid=false;keysSaid=false;RAIN.kick=0;
   bikes=0;clockT=0;phoneRings=0;phoneT=0;mobRings=0;factN=0;pencil=1;idleSharp=0;roll=null;dropT=0;bounceT=0;sharp={on:false,x:SHARP_HOME};actHeld=false;grindT=0;sharpSaid=0;sharpHold=false;bounceI=-1;pencilSolid();trail=[];auto=null;autoLast='';
   llama={x:player.x-42,y:player.y+10,dir:1,step:0,moving:false,pts:[],rt:0,pet:0,pets:0,z:0,vz:0,hopT:0,talk:0,factT:40,factN:Math.floor(Math.random()*20),hintN:0,hi:false};
   clips=[[12.300,5.800,.5],[17.300,11.200,-.8],[4.300,8.300,1.200],[9.600,10.300,.2],[19.500,2.600,2.100],[15.500,6.900,-.3]].map(function(c){return {x:c[0]*T,y:c[1]*T,rot:c[2],vx:0,vy:0,vr:0};});
@@ -1331,7 +1343,7 @@ function paintStart(){
   if(last&&ends[last.level])t+=' Your last finished day'+(last.desk?' ('+last.desk+')':'')+' ended with '+ends[last.level]+'.';
   note.textContent=t;
   if(s||last||sget(KEY_SEEN)||sget(KEY_SET)){var d=el('button','ghost dyn','Delete saved data');d.type='button';
-    d.addEventListener('click',function(){sdel(KEY_SAVE);sdel(KEY_LAST);sdel(KEY_SET);sdel(KEY_SEEN);paintStart();$('start').focus();});row.appendChild(d);}
+    d.addEventListener('click',function(){sdel(KEY_SAVE);sdel(KEY_LAST);sdel(KEY_SET);sdel(KEY_SEEN);memBadges=null;paintShelf();paintStart();$('start').focus();});row.appendChild(d);}
 }
 
 /* ---------- Read aloud: the browser's own speech, and only with a voice that runs on this device.
@@ -1544,7 +1556,7 @@ function say(text,long,who){
   footLift();
   if(readOn&&state==='play')speakLines([{text:text,who:who||'inka'}]);
 }
-function hush(){if(!hintEl.classList.contains('talk'))return;hintEl.classList.remove('talk');footEl.innerHTML=HINT_HTML;toastT=0;footIs(false);llama.talk=0;footLift();}
+function hush(){if(!hintEl.classList.contains('talk'))return;hintEl.classList.remove('talk');footEl.innerHTML=HINT_HTML;toastT=0;footIs(false);llama.talk=0;shelfFit();footLift();}
 
 /* ---------- Situations ---------- */
 function spawn(id,silent){
@@ -1982,13 +1994,68 @@ function badgeBlock(kind,won,clean){
   }else{tx.appendChild(el('strong',null,H.name));tx.appendChild(el('span',null,HERO.locked));}
   d.appendChild(tx);return d;
 }
+/* ---------- The badges of closed days ----------
+   A day that the authority closes without measures earns the badge of the place where it was played. Earned badges are
+   kept with the last result (KEY_LAST), so that Reset and Delete saved data remove them with it, and they are shown as
+   medals at the right end of the footer: the bottom right corner of the game, at every size. A star on a medal is for a
+   spotless day. A day that was closed before badges were kept counts if it is still the last result. Second tries do
+   not earn a badge: they do not change the day's result (see "A second try"). */
+var KINDS=['privacy','ai','cyber'],shelfEl=$('shelf'),shelfKey=null,memBadges=null;
+var STAR_SVG='<svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5L12.23 6.93L18.08 7.37L13.61 11.17L15 16.88L10 13.8L5 16.88L6.39 11.17L1.92 7.37L7.77 6.93Z" fill="#ffd95a" stroke="#3b2418" stroke-width="1.800" stroke-linejoin="round"/></svg>';
+function badgesOf(last){
+  var b={},s=last&&last.badges&&typeof last.badges==='object'?last.badges:null;
+  KINDS.forEach(function(k){var e=s&&s[k];if(e&&num(e.at,0)>0){b[k]={at:num(e.at,0)};if(num(e.star,0)>0)b[k].star=num(e.star,0);}});
+  if(last&&!s&&last.level==='closed')KINDS.forEach(function(k){if(LEVELS[k].name===last.desk)b[k]={at:num(last.at,0)||Date.now()};});
+  return b;
+}
+function badgesNow(){var l=sget(KEY_LAST);return l?badgesOf(l):(memBadges||{});} /* memBadges: only where the browser stores nothing */
+function badgeText(k,e,n){
+  var when=new Date(e.at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  return SHELF.line.replace('{name}',HERO[k].name).replace('{where}',SHELF.where[k]).replace('{date}',when)+(e.star?SHELF.star:'')+(n>=KINDS.length?SHELF.all:SHELF.count.replace('{k}',n));
+}
+/* How large the medals are, and how far apart (width and gap in pixels): as large as the window allows, and then smaller
+   and closer together until the standing help beside them is whole again. Inka's line is a bubble that may be as wide as
+   the footer: it is told how much of the footer the medals take (--shelf). */
+var SHELF_SIZES=[[52,6],[40,6],[30,-7],[30,-18],[26,-20]];
+function shelfFit(){
+  if(!shelfEl)return;
+  if(!shelfEl.hidden&&!hintEl.classList.contains('talk')){
+    var lv=(window.innerWidth<=560||window.innerHeight<=480)?2:(window.innerWidth<=820?1:0);
+    for(;;){
+      shelfEl.style.setProperty('--mw',SHELF_SIZES[lv][0]+'px');shelfEl.style.setProperty('--mg',SHELF_SIZES[lv][1]+'px');
+      if(lv>=SHELF_SIZES.length-1||footEl.scrollHeight<=footEl.clientHeight+6)break;
+      lv++;
+    }
+  }
+  hintEl.style.setProperty('--shelf',shelfEl.hidden?'0px':(shelfEl.offsetWidth+10)+'px');
+}
+function paintShelf(fresh){ /* fresh: the badge that was earned, or got its star, just now */
+  if(!shelfEl)return;
+  var b=badgesNow(),ks=KINDS.filter(function(k){return b[k];}),key=ks.map(function(k){return k+(b[k].star?'*':'');}).join(' ');
+  if(key===shelfKey&&!fresh)return;
+  shelfKey=key;shelfEl.innerHTML='';
+  ks.forEach(function(k){
+    var t=badgeText(k,b[k],ks.length),bt=el('button','medal '+k+(b[k].star?' starred':'')+(fresh===k?' fresh':''));
+    bt.type='button';bt.innerHTML=badgeSvg(k)+(b[k].star?STAR_SVG:'');bt.title=t;bt.setAttribute('aria-label',t);
+    bt.addEventListener('click',function(){say(t,true);if(state==='play')canvas.focus();});
+    bt.addEventListener('animationend',function(){bt.classList.remove('fresh');});
+    shelfEl.appendChild(bt);
+  });
+  shelfEl.hidden=!ks.length;shelfFit();footLift();
+}
 function endDay(){
   state='end';hush();var v=verdict();
   /* this day is over: a day that waits in another place becomes the saved one, and carries the third with it */
   var waitK=Object.keys(stash).filter(function(k){return k!==level&&stash[k];});
   if(waitK.length){var w0=stash[waitK[0]];w0.others=waitK.slice(1).map(function(k){return stash[k];});w0.other=w0.others[0]||null;sset(KEY_SAVE,w0);delete w0.others;delete w0.other;}else sdel(KEY_SAVE);
-  sset(KEY_LAST,{desk:LEVELS[level].name,level:v.level,trust:Math.round(meters.trust),risk:Math.round(meters.risk),att:Math.round(meters.att),hints:hints,at:Date.now()});
-  paintEnd(v,true);
+  /* the badge of this place: earned by a closed day, and its star by a spotless one. Kept with the last result. */
+  var bd=badgesNow(),now=Date.now(),fresh='';
+  if(v.level==='closed'){
+    if(!bd[level]){bd[level]={at:now};fresh=level;}
+    if(!bd[level].star&&log.every(function(l){return l.grade==='good';})){bd[level].star=now;fresh=level;}
+  }
+  memBadges=sset(KEY_LAST,{desk:LEVELS[level].name,level:v.level,trust:Math.round(meters.trust),risk:Math.round(meters.risk),att:Math.round(meters.att),hints:hints,at:now,badges:bd})?null:bd;
+  paintEnd(v,true);paintShelf(fresh);
 }
 /* The card of the day's end. first: shown for the first time. After second tries it is painted again: the verdict is
    the same, because it is made of the first answers, and the list says how the second tries went. */
@@ -2745,10 +2812,10 @@ function keyClicks(){
   var c=Math.floor((player.x-DECK.x)/T),r=Math.floor((player.y-DECK.y)/T);
   var k=(player.z<3&&c>=0&&c<DECK.cols&&r>=0&&r<DECK.rows)?r*DECK.cols+c:-1;
   if(k!==lastKey){lastKey=k;if(k>=0)sfx.key(k);}
-  if(k>=0&&level==='cyber'){RAIN.kick=Math.max(RAIN.kick,player.moving?1:.55);RAIN.fx=(player.x-DECK.x)/(DECK.cols*T);} /* on the keys of the bureau: the numbers on the watch screen answer */
+  if(k>=0){RAIN.kick=Math.max(RAIN.kick,player.moving?1:.55);RAIN.fx=(player.x-DECK.x)/(DECK.cols*T);} /* on the keys: the screen above them answers, in each place in its own way */
 }
 function update(dt){
-  playT+=dt;move(dt);stepTrail();keyClicks();if(level==='cyber'){rainStep(dt);fireStep(dt);}
+  playT+=dt;move(dt);stepTrail();keyClicks();if(level==='cyber'){rainStep(dt);fireStep(dt);}else keysStep(dt);
   if(caf>0){caf-=dt;if(!reduceMotion&&Math.random()<dt*9)parts.push({k:'conf',x:player.x+(Math.random()-.5)*22,y:player.y-player.z*.9-12,vx:(Math.random()-.5)*40,vy:-50,life:.5,max:.5,size:3,col:'#f2b632',rot:0,vr:8});}
   if(coffee<5){refillT+=dt;if(refillT>30){coffee=5;refillT=0;}}
   stepLlama(dt);nearAct=findAct();stepSharp(dt);stepClips(dt);stepVisitor(dt);stepLife(dt);
@@ -3051,10 +3118,16 @@ function drawLaptop(){
   S(R(x+2,y+4,284,90,12),'#4a4f63');
   S(R(x+12,y+12,264,70,6),'#fffaf0',{flat:1,lw:2});
   if(MODE==='desk'){
-    txt('To:',x+20,y+25,12,OUT,'left');
-    for(var i=0;i<26;i++){ctx.fillStyle=on?(i%3?'#f2b632':'#ef6a4c'):'#d9d2c2';ctx.fillRect(x+44+(i%13)*17,y+19+Math.floor(i/13)*11,14,7);}
-    ctx.fillStyle='#c9c1b0';ctx.fillRect(x+20,y+48,200,5);ctx.fillRect(x+20,y+60,150,5);
-    if(on&&SITS.email.key==='toline')txt('240',x+252,y+62,16,'#ef6a4c');
+    var lively=Math.min(1,RAIN.kick*1.9),quiet=1-lively; /* while somebody walks on the keys the e-mail gives way to the mosaic */
+    if(quiet>.02){
+      ctx.globalAlpha=quiet;
+      txt('To:',x+20,y+25,12,OUT,'left');
+      for(var i=0;i<26;i++){ctx.fillStyle=on?(i%3?'#f2b632':'#ef6a4c'):'#d9d2c2';ctx.fillRect(x+44+(i%13)*17,y+19+Math.floor(i/13)*11,14,7);}
+      ctx.fillStyle='#c9c1b0';ctx.fillRect(x+20,y+48,200,5);ctx.fillRect(x+20,y+60,150,5);
+      if(on&&SITS.email.key==='toline')txt('240',x+252,y+62,16,'#ef6a4c');
+      ctx.globalAlpha=1;
+    }
+    if(lively>.02)mosaic(x+12,y+12,lively);
   }
 }
 function drawMouse(){
@@ -3337,10 +3410,14 @@ function aiWorkspace(){ /* the workspace: a wide window over a field of touch pa
   G(R(x+2,y+4,284,90,8),ac);
   ctx.fillStyle='rgba(126,166,255,.07)';R(x+3,y+5,282,16,7)();ctx.fill();
   bar(x+12,y+11,46,4,AC.text,.5);lamp(x+274,y+13,2.500,on?AC.amber:AC.teal,true);
-  ctx.font='700 13px ui-monospace,Consolas,monospace';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=AC.teal;ctx.fillText('>',x+14,y+36);
-  for(i=0;i<22;i++){ctx.globalAlpha=on?.85:.3;ctx.fillStyle=on?(i%3?AC.amber:AC.coral):AC.dim;ctx.fillRect(x+30+(i%11)*17,y+31+Math.floor(i/11)*11,13,6);}ctx.globalAlpha=1;
-  bar(x+14,y+62,190,3.500,AC.dim,.55);bar(x+14,y+73,140,3.500,AC.dim,.55);
-  if(!reduceMotion&&Math.sin(tAnim*4)>0){ctx.fillStyle=AC.teal;ctx.fillRect(x+160,y+70,6,9);}
+  var lively=Math.min(1,RAIN.kick*1.9),quiet=1-lively; /* while somebody walks on the pads the prompt gives way to the figure */
+  if(quiet>.02){
+    ctx.font='700 13px ui-monospace,Consolas,monospace';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=AC.teal;ctx.globalAlpha=quiet;ctx.fillText('>',x+14,y+36);
+    for(i=0;i<22;i++){ctx.globalAlpha=(on?.85:.3)*quiet;ctx.fillStyle=on?(i%3?AC.amber:AC.coral):AC.dim;ctx.fillRect(x+30+(i%11)*17,y+31+Math.floor(i/11)*11,13,6);}ctx.globalAlpha=1;
+    bar(x+14,y+62,190,3.500,AC.dim,.55*quiet);bar(x+14,y+73,140,3.500,AC.dim,.55*quiet);
+    if(!reduceMotion&&Math.sin(tAnim*4)>0){ctx.globalAlpha=quiet;ctx.fillStyle=AC.teal;ctx.fillRect(x+160,y+70,6,9);ctx.globalAlpha=1;}
+  }
+  if(lively>.02)aiFigure(x+4,y+22,280,70,lively);
 }
 function aiPuck(){ /* the pointer */
   var x=20*T,y=4*T,dn=mouseT>0?2:0;
@@ -3786,6 +3863,68 @@ function rainPaint(){
       g.fillText(String(q.dig[c][r]),(c+.5)*cw+jx,(r+.54)*ch);
     }
   }
+}
+/* ---------- The screens above the keys, on the privacy desk and in the AI office ----------
+   In the Cyber bureau the numbers on the watch screen answer to steps on the keys (see RAIN). The other two screens do
+   the same, each in its own material. The laptop on the privacy desk shows a mosaic with you in it, as a figure of
+   coloured squares: pixelated, as the camera on this desk blurs whoever it films. The workspace in the AI office shows
+   what a model makes of you: points and lines in a frame, with the tokens streaming past. Both read RAIN.kick and
+   RAIN.fx, which keyClicks sets in every place: how lively, and where along the keys you stand. The figure is the
+   game's own (RAIN_FIG and NODES). Nothing here is a rule or a figure. */
+var keysPh=0,keysSaid=false;
+function keysStep(dt){ /* the privacy desk and the AI office: what the steps set off calms down again */
+  var k=RAIN.kick;if(k<=0)return;
+  RAIN.kick=Math.max(0,k-dt*.75);if(!reduceMotion)keysPh+=dt*(1+k*1.7);
+  if(!keysSaid&&toastT<=0&&KEYS_SAID[level]){keysSaid=true;say(KEYS_SAID[level]);}
+}
+function figFrame(){return (player&&Math.floor(player.step/3)%2)?1:0;}
+var MOSAIC={cols:33,rows:10,cw:8,ch:7,tones:['#f2b632','#ef6a4c','#2fa7a0','#5ab0e6','#7fc9c4','#c79a74'],
+  fig:['#3b2418','#e9b58a','#e9b58a','#ef6a4c','#2fa7a0','#2fa7a0','#2fa7a0','#3f4a6b','#3f4a6b','#3b2418']}; /* by row: hair, face, neck, scarf, shirt, legs, shoes */
+function mosaic(x0,y0,a){ /* x0,y0: the top left corner of the laptop's picture; a: how much of it shows */
+  var q=MOSAIC,fig=RAIN_FIG[figFrame()],fw=fig[0].length,fc=Math.round(Math.max(0,Math.min(1,RAIN.fx))*(q.cols-fw-2))+1,c,r,u,al;
+  ctx.save();R(x0+1,y0+1,q.cols*q.cw-2,q.rows*q.ch-2,5)();ctx.clip();
+  for(c=0;c<q.cols;c++)for(r=0;r<q.rows;r++){
+    if(c>=fc&&c<fc+fw&&fig[r].charAt(c-fc)==='X'){
+      ctx.globalAlpha=a;ctx.fillStyle=((r===4||r===5)&&(c===fc||c===fc+fw-1))?q.fig[1]:q.fig[r]; /* the hands are skin */
+    }else{ /* the rest of the picture: squares that come and go in a slow wave */
+      u=rnd(c*31+r*7);al=a*(.08+.3*(.5+.5*Math.sin(keysPh*2.6+c*.55+r*.8+u*6.283)))*(.45+u*.55);
+      if(al<.03)continue;
+      ctx.globalAlpha=al;ctx.fillStyle=q.tones[Math.floor(u*97)%q.tones.length];
+    }
+    ctx.fillRect(x0+c*q.cw+.6,y0+r*q.ch+.6,q.cw-1.2,q.ch-1.2);
+  }
+  ctx.restore();ctx.globalAlpha=1;
+}
+/* The joints of the figure in the AI office, feet at 0,0, in the two steps of a walk: head, neck, shoulders, elbows,
+   hands, hips, knees, feet. */
+var NODES={
+  pts:[[[0,-54],[0,-45],[-9,-42],[9,-42],[-14,-32],[14,-32],[-11,-22],[11,-22],[-4.5,-25],[4.5,-25],[-5,-12.5],[5,-12.5],[-6,0],[6,0]],
+       [[0,-54],[0,-45],[-9,-42],[9,-42],[-16,-33],[12,-31],[-20,-25],[8,-21],[-4.5,-25],[4.5,-25],[-9,-13],[8,-12],[-14,0],[12,0]]],
+  edges:[[0,1],[2,3],[2,4],[4,6],[3,5],[5,7],[2,8],[3,9],[8,9],[8,10],[10,12],[9,11],[11,13]]
+};
+function aiFigure(x0,y0,w,h,a){ /* x0,y0,w,h: the window under its title bar; a: how much of the figure shows */
+  var f=NODES.pts[figFrame()],cx=x0+28+Math.max(0,Math.min(1,RAIN.fx))*(w-56),by=y0+h-6,i,u,
+    jit=reduceMotion?0:Math.min(1,RAIN.kick)*.8,tk=Math.floor(keysPh*9);
+  ctx.save();R(x0,y0,w,h,5)();ctx.clip();
+  for(i=0;i<14;i++){ /* the tokens stream past, right to left */
+    u=rnd(i*13+5);var tw=9+u*10,span=w+40,tx=x0+w+10-((keysPh*(26+u*30)+u*span*3)%span);
+    ctx.globalAlpha=a*(.16+.3*u);ctx.fillStyle=i%4===0?AC.amber:(i%4===1?AC.vio:AC.blue);ctx.fillRect(tx,y0+7+(i%5)*((h-18)/4),tw,4.5);
+  }
+  var bx=cx-25,bt=by-63,bw=50,bh=66,cl=8; /* the frame the model has put around you: four corners */
+  ctx.globalAlpha=a*.8;ctx.strokeStyle=AC.amber;ctx.lineWidth=1.4;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+  [[bx,bt,1,1],[bx+bw,bt,-1,1],[bx,bt+bh,1,-1],[bx+bw,bt+bh,-1,-1]].forEach(function(k){ctx.moveTo(k[0]+k[2]*cl,k[1]);ctx.lineTo(k[0],k[1]);ctx.lineTo(k[0],k[1]+k[3]*cl);});
+  ctx.stroke();
+  var p=f.map(function(q,n){return [cx+q[0]+(jit?(rnd(n+tk*17)-.5)*2*jit:0),by+q[1]+(jit?(rnd(n*3+tk*29)-.5)*2*jit:0)];});
+  ctx.globalAlpha=a*.9;ctx.strokeStyle=AC.teal;ctx.lineWidth=1.6;ctx.beginPath();
+  NODES.edges.forEach(function(e){ctx.moveTo(p[e[0]][0],p[e[0]][1]);ctx.lineTo(p[e[1]][0],p[e[1]][1]);});
+  ctx.stroke();
+  ctx.beginPath();ctx.arc(p[0][0],p[0][1],6,0,7);ctx.stroke(); /* the head */
+  for(i=0;i<p.length;i++){
+    ctx.fillStyle=i===0?AC.amber:(i%2?AC.vio:AC.text);
+    ctx.globalAlpha=a*.16;ctx.beginPath();ctx.arc(p[i][0],p[i][1],5.5,0,7);ctx.fill();
+    ctx.globalAlpha=a;ctx.beginPath();ctx.arc(p[i][0],p[i][1],i===0?2.6:2.1,0,7);ctx.fill();
+  }
+  ctx.restore();ctx.globalAlpha=1;
 }
 /* Patch breathes fire now and then, and when he has been petted three times. A loose sheet on the console catches fire,
    a small sprinkler head rises beside it and puts it out, the smoke drifts away, and a fresh sheet takes its place.
@@ -4331,7 +4470,7 @@ var askMode='restart';
 function askOpen(mode){
   askMode=mode;var all=mode==='reset';
   $('ask-title').textContent=all?'Reset everything?':'Restart the day?';
-  $('ask-text').textContent=all?'This deletes the saved game, your last result, your sound and read aloud settings and the record of which situations you have played from this browser, and takes you back to the start screen.'
+  $('ask-text').textContent=all?'This deletes the saved game, your last result and your badges, your sound and read aloud settings and the record of which situations you have played from this browser, and takes you back to the start screen.'
     :'Everything you did today is lost, and the saved game is replaced by the new day.';
   $('ask-yes').textContent=all?'Reset':'Restart';
   paused=true;keys={};target=null;path=null;$('ask').hidden=false;$('ask-yes').focus();
@@ -4341,7 +4480,7 @@ function showStart(){
   overlay.hidden=false;card.scrollTop=0;lastChip='';$('clock').textContent='09:00';$('start').focus();
 }
 function resetAll(){
-  stopSpeech();sdel(KEY_SAVE);sdel(KEY_LAST);sdel(KEY_SET);sdel(KEY_SEEN);stash={};
+  stopSpeech();sdel(KEY_SAVE);sdel(KEY_LAST);sdel(KEY_SET);sdel(KEY_SEEN);stash={};memBadges=null;paintShelf();
   muted=false;readOn=false;paintMute();paintRead();
   buildDay('privacy',{});reset();dialog=null;state='start';$('ask').hidden=true;hush();showStart();
 }
@@ -4376,9 +4515,10 @@ var START_HTML=card.innerHTML;
   paintMute();paintRead();paintStart();
 })();
 bindStart();
-window.addEventListener('resize',function(){resize();footLift();});
+window.addEventListener('resize',function(){resize();shelfFit();footLift();});
 if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas.parentNode);
-buildDay('privacy',{});reset();resize();requestAnimationFrame(frame);
+buildDay('privacy',{});reset();resize();paintShelf();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(shelfFit); /* the help is measured again in its own font */
+requestAnimationFrame(frame);
 
 /* Test hook: plays a whole day by rule, without the running. Not used by the page itself. */
 window.officeDay={
@@ -4431,6 +4571,10 @@ window.officeDay={
     var c=0;ORDER.forEach(function(id){if(c>=n||id==='inspect'||log.some(function(l){return l.id===id;}))return;if(!active.some(function(a){return a.id===id;}))spawn(id);openDialog(id);choose(SITS[id].options.map(function(o){return o.grade;}).indexOf('good'));closeDialog();c++;});
     return doneCount();},
   rain:function(){return {kick:+RAIN.kick.toFixed(2),fx:+RAIN.fx.toFixed(2),ready:!!RAIN.cv,cells:RAIN.cols*RAIN.rows,figure:RAIN.kick>0?RAIN_FIG[0].join('').split('X').length-1:0};},
+  keys:function(){return {level:level,kind:level==='cyber'?'digits':(level==='ai'?'nodes':'mosaic'),kick:+RAIN.kick.toFixed(2),fx:+RAIN.fx.toFixed(2),ph:+keysPh.toFixed(2),said:keysSaid,frame:figFrame()};},
+  view:function(){return {s:view.s,ox:view.ox,oy:view.oy,dpr:view.dpr};},
+  badges:function(){var b=badgesNow(),m=shelfEl.querySelectorAll('.medal'),i,cls=[],txt=[];for(i=0;i<m.length;i++){cls.push(m[i].className);txt.push(m[i].title);}
+    return {have:b,shown:cls,text:txt,hidden:shelfEl.hidden,w:shelfEl.offsetWidth,room:hintEl.style.getPropertyValue('--shelf')};},
   fire:function(cmd){if(cmd==='go'&&fireReady()){var bi=nearestBurn(1e9);if(bi>=0)startFire(bi);}return fire?{i:fire.i,u:+(fire.t-fire.fly).toFixed(2),flame:+flameLevel().toFixed(2),up:+sprinklerUp().toFixed(2)}:null;},
   next:function(){goNext();return auto&&auto.id;},auto:function(){return auto&&auto.id;},
   where:function(){return {level:level,log:log.length,waiting:Object.keys(stash).sort(),pet:petOf().name,face:footFace};},
