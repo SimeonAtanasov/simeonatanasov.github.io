@@ -1390,21 +1390,44 @@ $('read').addEventListener('click',function(){
   if(state==='play'&&!paused)canvas.focus();
 });
 
-/* ---------- Inside the site page: one button asks the page to give the game the whole window ---------- */
-var fillBtn=$('fill'),filled=false;
-function paintFill(){fillBtn.textContent=filled?'Small':'Full';fillBtn.setAttribute('aria-pressed',filled?'true':'false');fillBtn.title=filled?'Back to the page':'Fill the window';}
+/* ---------- Inside the site page: one button asks the page to give the game the whole window ----------
+   On a phone the page does more (office-day-page.js): it shows a cover with a Play button in place of the frame, and
+   Play gives the game the whole screen. The page says so with phone:true in its message. The game then shows Exit in
+   place of Full, and while the cover is up (a phone, not filled) it stands still: nobody can see it. */
+var fillBtn=$('fill'),exitBtn=$('exit'),filled=false,onPhone=false,held=false;
+/* Is the frame around the game the site's own page? Another site's frame would not answer, so it gets no Full.
+   Opened from a folder there is no origin to compare, and Full shows as it always did. */
+var inPage=(function(){
+  if(window.parent===window)return false;
+  if(!location.origin||location.origin==='null')return true;
+  try{return window.parent.location.origin===location.origin;}catch(e){return false;}
+})();
+function paintFill(){
+  fillBtn.textContent=filled?'Small':'Full';fillBtn.setAttribute('aria-pressed',filled?'true':'false');fillBtn.title=filled?'Back to the page':'Fill the window';
+  fillBtn.hidden=!inPage||onPhone;exitBtn.hidden=!(onPhone&&filled);document.body.classList.toggle('app',onPhone&&filled);
+}
 function sameOrigin(){return location.origin&&location.origin!=='null'?location.origin:'*';}
-if(window.parent!==window){
-  fillBtn.hidden=false;paintFill();
+function tellPage(what){try{window.parent.postMessage({officeDay:what},sameOrigin());}catch(e){}}
+function hold(on){
+  if(on===held)return;held=on;
+  if(on){keys={};actHeld=false;pointerDown=false;target=null;stopSpeech();saveGame();}
+  else if(state==='play'&&!paused)canvas.focus();
+}
+if(inPage){
+  paintFill();
   fillBtn.addEventListener('click',function(){
-    filled=!filled;paintFill();
-    try{window.parent.postMessage({officeDay:filled?'fill':'small'},sameOrigin());}catch(e){}
+    filled=!filled;paintFill();tellPage(filled?'fill':'small');
     if(state==='play'&&!paused)canvas.focus();
   });
+  exitBtn.addEventListener('click',function(){tellPage('small');});
   window.addEventListener('message',function(e){
     if(e.source!==window.parent||(location.origin!=='null'&&e.origin!==location.origin)||!e.data)return;
-    if(e.data.officeDay==='small'||e.data.officeDay==='fill'){filled=e.data.officeDay==='fill';paintFill();}
+    if(e.data.officeDay==='small'||e.data.officeDay==='fill'){
+      filled=e.data.officeDay==='fill';onPhone=e.data.phone===true;paintFill();hold(onPhone&&!filled);
+      if(onPhone&&filled)tellPage('shown'); /* the page keeps an Exit of its own until it hears this */
+    }
   });
+  tellPage('ready'); /* the page answers with how the game is shown */
 }
 
 /* ---------- Sound ---------- */
@@ -4146,6 +4169,7 @@ function draw(){
 /* ---------- Loop ---------- */
 var last=0,jumpLabel='Jump';
 function frame(ts){
+  if(held){last=ts;requestAnimationFrame(frame);return;} /* under the page's cover on a phone: nothing moves, nothing is drawn */
   var dt=Math.min(0.05,(ts-last)/1000||0);last=ts;tAnim+=dt;
   if(state==='play'&&!paused){update(dt);$('clock').textContent=fmtClock(clock);saveT+=dt;if(saveT>3){saveT=0;saveGame();}}
   stepParts(dt);
@@ -4247,7 +4271,7 @@ window.officeDay={
   },
   visitor:function(n){if(n!=null){phishPlan=[0,0];phishDone=n;phishCool=0;visitor=null;}return visitor&&{id:visitor.id,state:visitor.state,x:Math.round(visitor.x),y:Math.round(visitor.y),done:phishDone};},
   save:saveGame,resume:resume,hint:showHint,act:doAct,misc:function(){return {coffee:coffee,caf:+caf.toFixed(1),rings:rings,near:nearAct&&nearAct.id,advice:adviceCount(),clicks:clicks,planesT:+planesT.toFixed(1),bites:bites,masked:masked,clip0:[Math.round(clips[0].x),Math.round(clips[0].y)]};},jump:doJump,air:function(){return {z:Math.round(player.z),fly:player.fly,fuel:+player.fuel.toFixed(2),x:Math.round(player.x),y:Math.round(player.y),drift:player.drift};},lines:function(){return cardLines().map(function(l){return (l.who||'narr')+': '+l.text;});},
-  peek:function(){return {state:state,clock:clock,flip:flip,paused:paused,hints:hints,busy:TTS.busy,active:active.map(function(a){return a.id+(a.seen?'*':'');}),x:player.x,y:player.y};},
+  peek:function(){return {state:state,clock:clock,flip:flip,paused:paused,held:held,phone:onPhone,filled:filled,t:+playT.toFixed(2),hints:hints,busy:TTS.busy,active:active.map(function(a){return a.id+(a.seen?'*':'');}),x:player.x,y:player.y};},
   jump:function(id){var t=SITS[id].time;queue=queue.filter(function(q){return q.time>=t;});clock=t;},
   place:function(c,r){player.x=(c+.5)*T;player.y=(r+.5)*T;},
   fact:inkaFact,ring:function(w){if(w==='clock')ringClock();else if(w==='deskphone')ringPhone();else ringMobile();return {bikes:bikes,phone:phoneRings,mobile:mobRings};},

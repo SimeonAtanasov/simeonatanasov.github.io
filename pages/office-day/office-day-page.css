@@ -19,9 +19,11 @@
 	padding: 2em;
 	color: #fff4dc;
 }
-/* The game's Full button asks for the whole window. Below the cookie banner (10020), above everything else. */
+/* The game's Full button asks for the whole window. Below the cookie banner (10020), above everything else.
+   The padding keeps the game clear of a notch or a status bar where the window runs under one. */
 html.od-filled, html.od-filled body {
 	overflow: hidden;
+	overscroll-behavior: none;
 }
 .od-frame-wrap.filled {
 	position: fixed;
@@ -33,6 +35,7 @@ html.od-filled, html.od-filled body {
 	margin: 0;
 	border-radius: 0;
 	box-shadow: none;
+	padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 .od-frame-wrap.filled .od-frame {
 	height: 100%;
@@ -42,6 +45,141 @@ html.od-filled, html.od-filled body {
 	visibility: hidden;
 	pointer-events: none;
 }
+
+/* On a phone (html.od-phone, set by office-day-page.js) the game is not played inside the page: the frame is too
+   small there. A cover with a Play button stands in its place, moved up under the title, and Play gives the game
+   the whole screen. The game's Exit button brings this page back. Without the script none of this shows. */
+@font-face {
+	font-family: "Baloo 2";
+	font-style: normal;
+	font-weight: 400 800;
+	font-display: swap;
+	src: url(baloo-2-latin-wght-normal.woff2) format("woff2");
+}
+.od-cover {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-end;
+	padding: 0 16px 13px 16px;
+	text-align: center;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	-webkit-user-select: none;
+	user-select: none;
+	background-image: linear-gradient(to top, rgba(26, 15, 9, 0.7) 0, rgba(26, 15, 9, 0.3) 20%, rgba(26, 15, 9, 0) 38%);
+}
+.od-cover[hidden], .od-exit[hidden] {
+	display: none;
+}
+/* The line under the cover says what Play does. It belongs to the phone's page only. */
+.od-cover-note {
+	display: none;
+}
+.od-cover:focus-visible {
+	outline: 3px solid #ffffff;
+	outline-offset: -6px;
+}
+.od-play {
+	display: inline-block;
+	padding: 3px 34px 4px 34px;
+	border: 3px solid #3b2418;
+	border-radius: 999px;
+	background: #2fa7a0;
+	box-shadow: 0 5px 0 #3b2418;
+	color: #ffffff;
+	font: 800 24px/1.35 "Baloo 2", "Arial Rounded MT Bold", Arial, Helvetica, sans-serif;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
+}
+.od-cover:active .od-play {
+	transform: translateY(3px);
+	box-shadow: 0 2px 0 #3b2418;
+}
+/* The box has the picture's shape, three to two, and is never higher than the screen. The picture is the home
+   tile's. It lies on the box itself, so it is there before the script has put the Play button on it, and it is
+   named under the phone's class, so no other screen loads it. */
+html.od-phone .od-frame-wrap {
+	min-height: 200px;
+	max-height: calc(100vh - 7em);
+	max-height: calc(100dvh - 7em);
+	background: #24160f url(../../images/office-day.jpg) center 28% / cover no-repeat;
+}
+html.od-phone .od-frame-wrap::before {
+	content: "";
+	display: block;
+	padding-top: 66.667%;
+}
+html.od-phone .od-frame {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	visibility: hidden;
+}
+html.od-phone .od-frame-wrap.filled {
+	min-height: 0;
+	max-height: none;
+	background-image: none;
+}
+html.od-phone .od-frame-wrap.filled::before {
+	display: none;
+}
+html.od-phone .od-frame-wrap.filled .od-frame {
+	position: static;
+	visibility: visible;
+}
+/* Title first, then the cover, then the text: Play is on the first screen. The order in the page's source stays
+   title, text, game. */
+html.od-phone #main > .inner {
+	display: flex;
+	flex-direction: column;
+}
+html.od-phone #main > .inner > h1 {
+	order: -2;
+}
+html.od-phone #main > .inner > .od-frame-wrap {
+	order: -1;
+	margin-bottom: 0.9em;
+}
+html.od-phone #main > .inner > .od-frame-wrap.filled {
+	margin: 0;
+}
+html.od-phone #main > .inner > .od-cover-note {
+	display: block;
+	order: -1;
+	margin: 0 0 2.2em 0;
+	font-size: 0.85em;
+	line-height: 1.5;
+}
+/* This page's own Exit. It shows only until the game has said that it shows one, so it stays if the game
+   could not start, and nobody is left on a full screen without a way out. */
+.od-exit {
+	position: absolute;
+	top: 8px;
+	top: calc(8px + env(safe-area-inset-top, 0px));
+	right: 10px;
+	right: calc(10px + env(safe-area-inset-right, 0px));
+	z-index: 2;
+	padding: 2px 14px 3px 14px;
+	border: 3px solid #3b2418;
+	border-radius: 999px;
+	background: #ef6a4c;
+	box-shadow: 0 3px 0 #3b2418;
+	color: #ffffff;
+	font: 700 14px/1.4 Arial, Helvetica, sans-serif;
+	cursor: pointer;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
 .od-keys {
 	width: 100%;
 	margin: 0 0 2em 0;

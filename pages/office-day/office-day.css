@@ -10,7 +10,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;overscroll-behavior:none}
 body{background:var(--bg);color:var(--out);font:500 16.5px/1.4 var(--body);display:flex;flex-direction:column;overflow:hidden}
 button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
@@ -76,6 +76,8 @@ body.ai button:focus-visible,body.ai a:focus-visible{outline-color:#5ad1c5}
 .tbtn[aria-pressed="true"]#flip{background:var(--night);color:var(--neon);border-color:var(--neon);box-shadow:0 3px 0 #05b8c6}
 #mute{background:var(--cream)}
 @media (max-width:1320px){.meter .ml{display:none}.meter{min-width:96px}}
+/* Three meters stay on one line: without this they broke into two where the buttons just fitted beside them. */
+@media (min-width:561px) and (max-width:1320px){.meters{min-width:310px}}
 .stage{position:relative;flex:1;min-height:0;background:var(--bg)}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .tasks{position:absolute;left:12px;top:8px;display:flex;flex-direction:column;gap:7px;pointer-events:none;max-width:72%}
@@ -106,6 +108,15 @@ body.ai .nextbtn:active{transform:translateY(1px);box-shadow:none}
 #read,#restart,#reset,#fill{background:var(--cream)}
 #fill[aria-pressed="true"]{background:var(--teal);color:#fff}
 .tbtn[hidden]{display:none}
+/* Exit: only on a phone, while the page has given the game the whole screen (see office-day-page.js). It hands the screen back. */
+#exit{position:relative;display:inline-flex;align-items:center;gap:6px;margin-left:auto;background:#d2452a;color:#fff;font-size:15px;padding:2px 14px}
+#exit::after{content:"";position:absolute;inset:-7px -8px -6px -8px} /* a finger needs more than the pill */
+#exit[hidden]{display:none}
+#exit svg{flex:none;width:11px;height:11px}
+body.ai #exit{background:rgba(255,138,143,.18);border-color:#ff8a8f;color:#ffc2c5}
+/* While Exit shows (body.app) the buttons always have a line to themselves: title, clock, meters and Exit above them. */
+body.app #exit{order:1}
+body.app .btns{order:2;flex-basis:100%}
 #read[aria-pressed="true"]{background:var(--teal);color:#fff}
 .ghost{background:#fff;border:3px solid var(--out);border-radius:14px;box-shadow:0 4px 0 var(--out);padding:6px 16px;font:700 16px var(--display)}
 .ghost:active{transform:translateY(3px);box-shadow:0 1px 0 var(--out)}
@@ -113,9 +124,9 @@ body.ai .nextbtn:active{transform:translateY(1px);box-shadow:none}
 .mini[aria-pressed="true"]{background:var(--teal);color:#fff}
 .tag{font-size:12px;font-weight:700;background:#f3e4c4;border-radius:8px;padding:0 8px;color:var(--muted)}
 body.no-tts [data-read],body.no-tts #read{display:none}
-.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(30,16,8,.6);overflow:auto}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(30,16,8,.6);overflow:auto;overscroll-behavior:contain}
 .overlay[hidden]{display:none}
-.card{background:var(--cream);color:var(--out);border:4px solid var(--out);border-radius:22px;box-shadow:0 8px 0 var(--out);max-width:680px;width:100%;max-height:100%;overflow:auto;padding:20px 22px 22px}
+.card{background:var(--cream);color:var(--out);border:4px solid var(--out);border-radius:22px;box-shadow:0 8px 0 var(--out);max-width:680px;width:100%;max-height:100%;overflow:auto;overscroll-behavior:contain;padding:20px 22px 22px}
 .card h1,.card h2{margin:0 0 6px;line-height:1.1;font-family:var(--display);font-weight:800;text-wrap:balance}
 .card h1{font-size:44px;color:var(--coral);text-shadow:0 3px 0 var(--out);letter-spacing:.01em}
 .card h2{font-size:25px}
@@ -203,6 +214,10 @@ body.ai .card .hero-line{color:#9fc4ff;font-weight:700}
   .meters{order:3;flex-basis:100%;gap:6px;flex-wrap:nowrap}.meter{min-width:0;padding:2px 8px 2px 5px}
   .btns{order:2;flex-basis:100%;gap:5px;flex-wrap:nowrap}.tbtn{font-size:12px;padding:1px 7px;white-space:nowrap;border-width:2.5px}
 }
+/* A finger has no arrow keys: the short help, at any width. */
+@media (pointer:coarse){.hint .long{display:none}.hint .short{display:inline}}
+/* A phone on its side has little height: the bars above and below the picture give some of theirs back. */
+@media (max-height:480px){.hud{padding:5px 12px 6px;gap:5px 12px}.hint{height:46px}body.app .brand{display:none}}
 
 /* The Cyber bureau: a duty console. Slate, cream paper, brass and one amber; monospace for names and labels. */
 body.cyber{--bg:#141d26;--out:#1e2a35;--cream:#f3ead2;--mustard:#e3ad45;--coral:#cf4a30;--teal:#3f7f93;--leaf:#3f8f5c;--muted:#5d6f7d;--foot:#9fb2c0;--side:#e7dfc8;
