@@ -3,7 +3,7 @@
 
 /* ---------- Content. Every rule and figure comes from the fines study guide (3,461 fines, GDPR Enforcement Tracker list of 3 December 2026),
    Practical Privacy, Practical AI Act Advice or, where a card's src says so, one of the three digests.
-   Inka's quips are jokes, not rules; her hints only ask questions. Each desk object (slot) holds several situations; a day draws one per slot. ---------- */
+   Inka's quips are jokes, not rules; her hints only ask questions; her facts (fact) repeat a rule or a figure of the same card and add nothing to it. Each desk object (slot) holds several situations; a day draws one per slot. ---------- */
 var NPCS={
   expert:{name:"Privacy expert",hello:"Easy. I have had worse days than being three centimetres tall. Show me what you have got.",none:"Nothing open. Good. Let the coffee go cold in peace."},
   manager:{name:"Manager",hello:"I have a board call at two and I am three centimetres tall. What do you need?",none:"Nothing for me? Good. Go and have a coffee."}
@@ -31,6 +31,7 @@ privacy:{
      rule:"Accept a request through any reasonable channel, give it one owner and a deadline, and answer within one month. Ask only for what you need to be sure who the person is.",
      stat:"261 fines on the list have a mishandled rights request as the main failure, and 297 more as a secondary one. Median fine EUR 5,000.",
      src:"Fines study guide, pattern 4.13",complaint:"an access request that got no proper answer",
+     fact:"A rights request needs no form: it counts through any reasonable channel, and the answer is due within one month.",
      hint:"Two questions. Does a request have to arrive on a form to count? And how much proof do you really need of who she is? Then ask who owns the deadline.",
      expert:"A request counts through any reasonable channel: at the desk, by phone, in a letter. Log it today, because the month starts now. Ask only for what you need to be sure who she is, and not for an ID copy as a matter of routine.",
      manager:"Do not send a customer away angry. A copy of her data costs me an afternoon. A complaint costs me a great deal more."},
@@ -49,6 +50,7 @@ privacy:{
      rule:"Answer within one month, or tell the person within that month why you need up to two more. Give a complete copy, including recordings and footage, with other people in them protected where needed, from every system you can reach.",
      stat:"261 fines on the list have a mishandled rights request as the main failure, with a median fine of EUR 5,000. 173 of the 261 concern access.",
      src:"Fines study guide, pattern 4.13",complaint:"an access request answered late and incomplete",
+     fact:"One month to answer a rights request. Up to two more are possible, but only if the person is told why inside that month.",
      hint:"How many weeks has it been? And how many systems did the agent actually search?",
      expert:"The month is long gone and nobody told him inside it that more time was needed. All that is left is to answer in full, now: every system, recordings included, not just the contract.",
      manager:"I do not want tickets closed to make a dashboard green. I want this customer to stop having a reason to complain."},
@@ -67,6 +69,7 @@ privacy:{
      rule:"Treat changes of SIM, address, email and bank account as high-risk: strong verification, a notice to the existing contact details and, where possible, a delay. A photocopy or an ID number alone is not proof of identity for a high-risk change.",
      stat:"88 fines on the list are for identity checks that let impostors in. Median fine EUR 70,000, far above most patterns.",
      src:"Fines study guide, pattern 4.6",complaint:"a customer whose account was changed by an impostor",
+     fact:"88 fines on the list are for identity checks that let impostors in. Median fine EUR 70,000, far above most patterns.",
      hint:"What does he know that a stranger could not? And who would notice first if this were not him?",
      expert:"Bank account and email together are two high-risk changes at once. Verify strongly, tell the contact details you already hold and, where you can, add a delay. A name and a customer number are things an impostor can look up, so they are no proof of identity for a change like this.",
      manager:"Speed is good. Paying a refund to a fraudster and then paying it again to the customer is not speed."}
@@ -87,6 +90,7 @@ privacy:{
      rule:"Before turning on recording, transcription or an AI notetaker, ask if it is needed and who will get the output. HR matters, investigations and legal advice generally should not be recorded, or need sign-off first.",
      stat:"This one is not from the fines list. It is an everyday situation from Practical Privacy: one meeting can leave a recording, a transcript and an AI summary behind, and each of them can hold personal data.",
      src:"Practical Privacy, situation 4",
+     fact:"One meeting can leave a recording, a transcript and an AI summary behind, and each of them can hold personal data.",
      hint:"What kind of meeting is this? And who is on that invite list?",
      expert:"A performance review is an HR conversation. Those generally should not be recorded or transcribed at all, unless that was signed off first and everyone knows. Handwritten notes do the job.",
      manager:"I want a clear record of what was agreed in that review. How it gets written down is up to you."},
@@ -105,6 +109,7 @@ privacy:{
      rule:"Always review AI-generated summaries and action items before treating them as accurate, remove unnecessary personal data, and do not share them outside without approval.",
      stat:"This one is not from the fines list. It is an everyday situation from Practical Privacy: treat transcripts and AI outputs as records, not as throwaway notes.",
      src:"Practical Privacy, situation 4",
+     fact:"An AI summary is a draft until a person has reviewed it. Transcripts and AI outputs are records, not throwaway notes.",
      hint:"How many different things are wrong with that summary? Does fixing one of them fix the other?",
      expert:"An AI summary is a draft until someone has reviewed it. The organiser checks it against what was said, the sick leave comes out because nobody needs it, and nothing goes outside without approval.",
      manager:"If those minutes say we agreed a price, the client will hold me to it. Read them before they leave the building."}
@@ -128,6 +133,7 @@ privacy:{
      rule:"Use a mailing tool or blind copy for messages to many people, and block or warn on large visible recipient lists. A visible list can itself reveal something sensitive.",
      stat:"162 fines on the list are for misdirected letters, email and parcels. Median fine EUR 8,200. In Italy in 2024, an email to hundreds of users of a diabetes app with every address visible cost EUR 300,000 in all (ETid-2245).",
      src:"Fines study guide, pattern 4.3. Practical Privacy, situations 16 and 17",
+     fact:"To and CC show every address to every recipient, and a visible list can itself reveal something sensitive.",
      hint:"Who can see what once it is sent? And what changes if the addresses move to CC?",
      expert:"To and CC show every address to every recipient, and this list says who is behind on their bills. Messages to many people go through the mailing tool or blind copy.",
      manager:"Those customers need that notice today. I do not mind which tool sends it, as long as it goes out today."},
@@ -149,6 +155,7 @@ privacy:{
      rule:"Add a second-person check or a tool check before sensitive data leaves the organisation, and do not let a single click decide where it goes. Treat a misdirected message as a breach: assess it and record it.",
      stat:"162 fines on the list are for misdirected letters, email and parcels. In Austria in 2021 a spreadsheet with data on 5,971 customers was attached by mistake to an email to 234 customers: fined EUR 4m, cut by a court to EUR 50,000 in 2024 (ETid-872).",
      src:"Fines study guide, pattern 4.3. Practical Privacy, situation 17",
+     fact:"A misdirected message is treated as a breach: assess it and record it. 162 fines on the list are for misdirected letters, email and parcels.",
      hint:"Never mind the message. What is the name of the file under it?",
      expert:"One click attached the wrong file, and nothing stands between that click and 180 inboxes. Check the attachment, and give mass mailings a second check as a rule.",
      manager:"The price list has to go out today. It can wait the two minutes it takes someone to open the attachment first."},
@@ -167,6 +174,7 @@ privacy:{
      rule:"Block every non-essential cookie and tag until the visitor consents, and make refusing as easy as accepting, on the first layer. Retest the banner after every release and tag change.",
      stat:"Only 29 fines on the list are mainly for cookies and tracking without consent, but the sums are large: the nine of EUR 1m or more on the list were all imposed in France. The same consent rule bites elsewhere too: in November 2026 Italy fined an app operator EUR 805m for reading photo galleries without consent. Median fine on the list EUR 50,000.",
      src:"Fines study guide, pattern 4.8. Practical Privacy, situation 15. Cookie Digest (the Italian decision of 13 November 2026)",complaint:"tracking tags set on your website before consent",
+     fact:"Nothing non-essential may load before consent, and refusing has to be as easy as accepting, on the first layer.",
      hint:"What loads before anyone clicks? And what does the banner let people click?",
      expert:"Nothing non-essential may load before consent, and refusing has to be as easy as accepting, on the first layer. Then test it: refuse, reload, and look at what still fires.",
      manager:"I want the site live and I want the numbers. I do not want to be the case study in next year's cookie report."}
@@ -187,6 +195,7 @@ privacy:{
      rule:"Access is for a work reason, by role. Log look-ups in systems that hold sensitive data, review the logs, and check the log when someone complains that their record was viewed.",
      stat:"121 fines on the list are for insiders browsing records, and 56 of them went to the employee personally. Median fine EUR 6,700.",
      src:"Fines study guide, pattern 4.5. Practical Privacy, situation 17",complaint:"a customer who says a member of staff read her record without a reason",
+     fact:"Access to a system is not a reason to open a record. 56 of the 121 fines for insiders browsing records went to the employee personally.",
      hint:"He has access. Does he have a reason? And if she asks later who looked, what will you be able to tell her?",
      expert:"Access to the system is not a reason to open a record. Stop it, get the access log checked and put it on file, so there is an answer if she ever asks who looked.",
      manager:"He is one of my best agents. Handle it properly, but I want to hear about it from you before I hear it from a customer."},
@@ -205,6 +214,7 @@ privacy:{
      rule:"Do not give generic or shared accounts to staff. Grant access by role and need, review it at least yearly, and log every look-up in systems holding sensitive data.",
      stat:"121 fines on the list are for insiders browsing records. Organisations are fined when access was open to everyone and nobody reviewed the logs. Median fine EUR 6,700.",
      src:"Fines study guide, pattern 4.5",complaint:"records opened through a shared account that nobody can trace",
+     fact:"On a shared account no log entry can be traced to a person. Access goes by role and need, and is reviewed at least yearly.",
      hint:"Imagine a customer asks who opened her record last Tuesday. What does this system let you answer?",
      expert:"A shared account means no log entry can be traced to a person. Personal accounts, access by role, and someone who actually reads the log.",
      manager:"I need cover when people are off sick. I do not need fourteen people who can each say it was not them."},
@@ -223,6 +233,7 @@ privacy:{
      rule:"Set retention periods per purpose and delete on schedule, in old systems too. For applicants that commonly means months, not years, told to the candidates, with consent to keep a CV for future openings.",
      stat:"181 fines on the list are for the Article 5 principles: too much data, kept too long, wrong or reused, and 199 more include them. Median fine EUR 30,000.",
      src:"Fines study guide, pattern 4.15 and Part 8, scenario 20",complaint:"a rejected applicant whose CV you still hold many years later",
+     fact:"A CV on file needs an end date. For applicants that commonly means months, not years, and they need to be told.",
      hint:"\"In case\" is a reason to keep everything forever. What would a reason with an end date look like?",
      expert:"A CV on file needs an end date. For applicants that is commonly months, not years: they need to be told, and anything kept longer for future jobs needs their consent.",
      manager:"I like a talent pool. I like it better when the people in it know they are in it."}
@@ -243,6 +254,7 @@ privacy:{
      rule:"Keep one suppression list that every channel and partner checks before each campaign, and act on an objection at once. Do not use a bought or borrowed list without proof of consent for your brand and channel.",
      stat:"264 fines on the list are for marketing without consent or after an objection. Median fine EUR 10,000. One complaint from one annoyed person is often enough.",
      src:"Fines study guide, pattern 4.7. Practical Privacy, situation 18",complaint:"marketing sent to people who had unsubscribed or never agreed",
+     fact:"264 fines on the list are for marketing without consent or after an objection. One complaint from one annoyed person is often enough.",
      hint:"Who on that list said stop? And who on it was never asked?",
      expert:"Check the list against the one suppression list before anything goes out. And a partner saying so is not proof of consent: no proof, no send.",
      manager:"This campaign matters for the quarter. An hour of delay I can live with. A letter from the regulator I cannot."},
@@ -261,6 +273,7 @@ privacy:{
      rule:"Screen call lists against the national opt-out register where one exists, and do not buy or rent lists without proof of consent for your brand and channel. Put partners and lead sellers under contract with audit rights.",
      stat:"264 fines on the list are for marketing without consent or after an objection. A vendor or partner is a root cause in 46 of them: the brand pays for its call centres and list providers.",
      src:"Fines study guide, pattern 4.7 and Part 8, scenario 2",complaint:"sales calls made in your name to people on the opt-out register",
+     fact:"Calls in your name are your campaign, whoever dials. A vendor or partner is a root cause in 46 of the 264 marketing fines on the list.",
      hint:"Whose name will the caller say when someone picks up?",
      expert:"Calls in your name are your campaign, whoever dials. Screen against the opt-out register, ask the partner for proof of consent for your brand, and write both into the contract.",
      manager:"I pay that partner to bring me customers, not complaints. If the list is dirty, I want to know before the first call."},
@@ -279,6 +292,7 @@ privacy:{
      rule:"Keep one suppression list that every marketing channel and every partner reads. An objection to direct marketing must be honoured at once and in every channel (Article 21(3)).",
      stat:"264 fines on the list are for marketing without consent or after an objection, and in 79 of them the authority cited Article 21, the right to object. Median fine EUR 10,000.",
      src:"Fines study guide, pattern 4.7",complaint:"an SMS offer sent to someone who had unsubscribed",
+     fact:"An objection to direct marketing must be honoured at once and in every channel (Article 21(3)).",
      hint:"What exactly did those 410 people say no to: a channel, or you?",
      expert:"An objection to direct marketing covers the marketing, not one tool. Until the SMS system reads the same suppression list, it should not send.",
      manager:"I did not know we had two lists. I would like to stop having two lists."}
@@ -299,6 +313,7 @@ privacy:{
      rule:"Film only your own space, put up a sign with who is filming, why and how to contact them, and keep footage for days, not months. Monitoring staff needs its own basis, a proportionality check and notice.",
      stat:"438 fines on the list are for video surveillance, the largest pattern by number of cases. Most are small: the median is EUR 1,250.",
      src:"Fines study guide, patterns 4.17 and 4.18. Practical Privacy, situation 1",complaint:"a camera that films the street and the staff break corner",
+     fact:"Three questions for any camera: what does it film, who is told, how long is it kept? Footage is kept for days, not months.",
      hint:"What does it film, who is told, and how long is it kept? Does fixing one of those fix the others?",
      expert:"Three questions for any camera: what does it film, who is told, how long is it kept? Your own entrance and bike rack only, a sign with a contact, days and not months. The break corner comes out of the picture: rest areas are not filmed, and any other monitoring of staff needs its own basis, a proportionality check and notice.",
      manager:"Two bikes were stolen and I need that entrance covered. I have no interest in watching people drink their coffee."},
@@ -317,6 +332,7 @@ privacy:{
      rule:"Do not post footage online or show it to third parties who ask, however good the reason seems. The police get what an investigation needs, and a filmed person who asks for their own images is making an access request. Keep footage for days unless an incident needs it, and limit who can watch it.",
      stat:"438 fines on the list are for video surveillance. Footage kept for months, shown on a screen others can see, or posted online are all in the pattern. Median fine EUR 1,250.",
      src:"Fines study guide, patterns 4.17 and 4.10. EDPB Digest (right of access)",complaint:"camera footage of identifiable people posted online",
+     fact:"A filmed person who asks for their own images is making an access request. Footage is not posted online, however good the reason seems.",
      hint:"How many people are in the clip? And whose job is it to find a thief?",
      expert:"The clip is evidence, so it is kept for the police and locked down. Publishing it, or screening it for the office, is a new use with no basis, and it exposes two people who did nothing.",
      manager:"I want the bike back and the thief caught. I do not want my company named in a story about accusing the wrong man."},
@@ -335,6 +351,7 @@ privacy:{
      rule:"Do not use biometrics for time and attendance where a badge or PIN does the job. Employee consent is rarely valid for sensitive data, because saying no to an employer is hard. Find the Article 9(2) condition and run a DPIA before you start.",
      stat:"137 fines on the list are for sensitive data: health, biometrics, other special categories and children, and the pattern's share of all cases is growing. 29 of the 137 are about biometrics. Median fine EUR 25,000.",
      src:"Fines study guide, pattern 4.16. EDPB Digest (consent)",complaint:"fingerprint readers for staff with no alternative",
+     fact:"A fingerprint used to identify someone is special category data. Employee consent is rarely valid for it: saying no to an employer is hard.",
      hint:"What happens to the employee who says no? And could a badge do the same job?",
      expert:"A fingerprint used to identify someone is special category data. An employer can rarely rely on consent, and a badge does the job, so the answer is almost always no.",
      manager:"I want fewer lost cards. If a code solves that for the price of nothing, I am not attached to the fingerprints."}
@@ -348,6 +365,7 @@ privacy:{
     rule:"Unless a risk to people is unlikely, notify the authority within 72 hours of becoming aware, with what you know, and send the rest in phases. Tell the people affected when the risk to them is high. Record every breach, including the ones you do not notify.",
     stat:"56 fines on the list are mainly for late or missing breach notification, and 83 more include it. Median fine EUR 7,500.",
     src:"Fines study guide, pattern 4.20 and Part 8, scenario 4. Practical Privacy, situation 16",complaint:"a breach it heard about from a customer and not from you",
+    fact:"The 72 hours to notify the authority run from the moment you became aware. Every breach is recorded, including the ones you do not notify.",
     hint:"Two questions: when did the clock start, and what was really in that message?",
     expert:"The 72 hours run from the moment you knew. Notify with what you have and send the rest later, write it in the register, and tell the people themselves if the risk to them is high.",
     manager:"Tell me straight who has to know and by when. I would rather sign a notification this week than explain a silence next month."},
@@ -368,6 +386,7 @@ privacy:{
     rule:"Name one owner for contact with the authority, log every letter with its deadline, and answer on time, completely and truthfully.",
     stat:"205 fines on the list are for not cooperating with the authority, and the share has doubled: 3.9% of cases in 2019 to 2021, 8.3% in 2024 to 2026. Median fine EUR 2,850.",
     src:"Fines study guide, pattern 4.23. Practical Privacy, situation 14",
+    fact:"205 fines on the list are for not cooperating with the authority, and the share has doubled: 3.9% of cases in 2019 to 2021, 8.3% in 2024 to 2026.",
     hint:"What do you have on file that you can actually check? And what date is on that letter?",
     expert:"Answer on time, in full, and only with what you have checked. If you need more time, ask before the deadline, not after it.",
     manager:"Whatever we send goes out under my name. Make sure every line of it is true."}
@@ -394,6 +413,7 @@ ai:{
      rule:"Ask every AI vendor about its governance, training data, use of your data, sub-dependencies, documentation and instructions for use, and ask for evidence of compliance. Vendor selection is a compliance decision, not only a procurement one.",
      stat:"This desk has no fines list behind it: the fines in this game are GDPR fines. The point from Practical AI Act Advice: where a system is high-risk, a deployer cannot meet its own duties (oversight, monitoring, logs, transparency) on a system the provider has not documented. So ask before you sign, whatever the risk tier.",
      src:"Practical AI Act Advice, sections 5 and 11",complaint:"the documents you hold for an AI system you bought this year",
+     fact:"Where an AI system is high-risk, the company using it cannot meet its own duties on a system the provider has not documented.",
      hint:"Whose obligations does the vendor's compliance cover? And what would you need from them to meet yours?",
      expert:"You will be the deployer. If the system turns out to be high-risk, your duties need the provider's instructions for use, and in every case you need real answers about training data, your data and what sits underneath. Evidence, not a sentence in an email.",
      manager:"I like the discount. I like it less than I dislike buying something nobody here can explain to me."}
@@ -414,6 +434,7 @@ ai:{
      rule:"Systems that interact directly with people must be designed so that those people know they are dealing with AI, unless that is obvious. That design duty sits with the provider. For the company using the system, keeping the notice on is good practice.",
      stat:"The Article 50 transparency obligations have applied since 2 August 2026. For chatbots the duty is the provider's design duty; for the company using the chat, keeping the notice on is good practice and not a duty the advice page states. This desk has no fines list behind it: the fines in this game are GDPR fines.",
      src:"Practical AI Act Advice, sections 7 and 8",complaint:"a support chat that tells customers it is a person",
+     fact:"A system that talks to people must be designed so that they know it is AI, unless that is obvious. Article 50 has applied since 2 August 2026.",
      hint:"Nine people asked the same question today. What did they deserve to hear?",
      expert:"The provider has to build a chat like this so that people know they are dealing with AI, unless it is obvious, and a name, a photo and typing pauses make it the opposite of obvious. So the chat says it at the start, and nobody takes that line out because people are nicer to Emma.",
      manager:"I want customers who trust us next year as well. If honesty costs me a few friendly chats, I will pay that."}
@@ -434,6 +455,7 @@ ai:{
      rule:"Only approved AI tools should touch company information: never paste customer or meeting content into an unapproved one. Providers and deployers of AI must also take measures to support the AI literacy of their staff.",
      stat:"The AI literacy duty in Article 4 has applied since 2 February 2025. The wording was softened in 2026: measures to support AI literacy, with no fixed level to guarantee for each person.",
      src:"Practical AI Act Advice, section 12. Practical Privacy, situations 4 and 13",complaint:"customer data pasted into an unapproved public AI tool",
+     fact:"Only approved AI tools should touch company information. The AI literacy duty in Article 4 has applied since 2 February 2025.",
      hint:"Follow the data: where is it now, and who agreed to that?",
      expert:"Customer data went to a provider with no contract and no approval. Stop, assess what left, and give people an approved tool and the training to know the difference.",
      manager:"If the approved tool is worse, tell me and I will fix that. Do not fix it by sending my customers' details to a stranger."}
@@ -454,6 +476,7 @@ ai:{
      rule:"Recruitment and hiring tools are on the high-risk list. From 2 December 2027 a deployer of such a system follows the provider's instructions for use, assigns oversight to people with the competence, training and authority to exercise it, informs the people affected and keeps the logs. A tool already on the market or in use before that date is caught once its design changes significantly.",
      stat:"The duties for these high-risk systems apply from 2 December 2027, and a system already on the market or in use before that date is caught only if its design changes significantly afterwards. Data protection law applies today: a decision made by a system alone, with a legal or similarly significant effect on a person, is prohibited outside three narrow exceptions, and even then the person can ask for a human to step in and can contest it.",
      src:"Practical AI Act Advice, sections 3, 5 and 8. Fines study guide, pattern 4.22. EDPB Digest (automated decisions)",complaint:"job applicants rejected by an AI ranking that no person reviewed",
+     fact:"Recruitment and hiring tools are on the AI Act's high-risk list. The duties for these systems apply from 2 December 2027.",
      hint:"Who, by name, can overrule the ranking? And do the candidates know it exists?",
      expert:"Hiring is a high-risk use and you are the deployer. The AI Act duties start on 2 December 2027, and for a tool already in use only once its design changes significantly: oversight by a competent person with real authority, information for candidates and the provider's instructions are then yours to arrange. Data protection law wants a human in that decision already. The vendor cannot do any of it for you.",
      manager:"I bought it to save the recruiters time, not to stop them thinking. I want a person able to say why someone was rejected."}
@@ -474,6 +497,7 @@ ai:{
      rule:"Deployers must disclose deep fakes, such as a generated video of a real person that looks authentic. Artistic and satirical works get a lighter disclosure, not none.",
      stat:"The Article 50 transparency obligations have applied since 2 August 2026. This desk has no fines list behind it: the fines in this game are GDPR fines.",
      src:"Practical AI Act Advice, sections 1, 7 and 8",complaint:"an AI-generated video of a real person published without disclosure",
+     fact:"A generated video of a real person that looks authentic is a deep fake, and whoever uses it has to disclose that.",
      hint:"Who has not been told something here? Is it only the viewer?",
      expert:"A generated video of a real person that looks authentic is a deep fake, and whoever uses it has to disclose that. A line on a legal page does not reach the person watching the video. Asking the person whose face it is comes on top: that is not from the AI Act, but you will want it.",
      manager:"I am fine with clever. I am not fine with the CEO finding out from the press what the CEO said."}
@@ -494,6 +518,7 @@ ai:{
      rule:"Emotion inference in the workplace is a prohibited practice, with a narrow carve-out for medical or safety purposes. No mitigation brings a prohibited practice back, so screen every new AI use against the prohibited list first.",
      stat:"This prohibition has applied since 2 February 2025 and carries the Act's harshest exposure: up to 7% of global annual turnover.",
      src:"Practical AI Act Advice, sections 2 and 8",complaint:"emotion recognition used on employees in meetings",
+     fact:"Inferring emotions of people at work is a prohibited practice, unless the purpose is medical or safety. The ban has applied since 2 February 2025.",
      hint:"Before asking how to do this safely, ask a simpler question first: may anyone do this at all?",
      expert:"Inferring emotions of people at work is on the prohibited list unless the purpose is medical or safety. A productivity score is neither. There is no version of this to approve.",
      manager:"If it is banned, it is off, and I want to know which other features in that tool nobody has read about."}
@@ -516,6 +541,7 @@ ai:{
     rule:"National market surveillance authorities have had their powers since 2 August 2026, and those powers reach companies that use AI as well as those that build it. The duties specific to deployers of high-risk systems start on 2 December 2027. Keep an inventory of the AI systems you build or use, with who is responsible for each, and keep it current.",
     stat:"Enforcement is mostly national: every member state had to designate at least one market surveillance authority by 2 August 2025, and the Commission publishes the list, with some designations still waiting for national law. Their enforcement powers have applied since 2 August 2026. The AI Office supervises general-purpose AI models and, since the 2026 amendment, AI systems built on a provider's own general-purpose model and AI inside very large online platforms and search engines.",
     src:"Practical AI Act Advice, sections 5, 8 and 9. AI Act Digest, Articles 70, 74, 75 and 75a",
+    fact:"Market surveillance authorities have had their powers since 2 August 2026, and those powers reach companies that use AI as well as those that build it.",
     hint:"Could you list, right now, every AI system this company uses?",
     expert:"Answer on time and in full. The inventory is the backbone: which systems, what for, who oversees them, which documents you hold from the provider.",
     manager:"Whatever we send goes out under my name. Make sure every line of it is true."}
@@ -527,6 +553,7 @@ var PHISH={
   rule:"Report phishing, suspicious links and suspicious logins at once through your organisation's incident-reporting channel. You do not need to be certain: when in doubt, report, and do not investigate alone.",
   stat:"The fines list does not count phishing as such. It counts what the attacker finds behind the click: 190 fines are for outside attacks that got in through a missing basic, such as an account with no second factor. Median fine EUR 49,000, and the share is growing: 2.8% of cases in 2019 to 2021, 9.7% in 2024 to 2026.",
   src:"Fines study guide, pattern 4.1. Practical Privacy, situations 5 and 16",
+  fact:"You do not need to be certain to report a suspicious message: when in doubt, report, and do not investigate alone.",
   partOut:"It is gone from your inbox. Nobody else was warned, and the same message is sitting in fifty-nine other inboxes.",
   quip:{good:"Did not click. Did report. The attacker hates that.",part:"Deleted. And the next person who gets it?",bad:"And that, children, is how a friendly message gets expensive."},
   pool:[
@@ -575,6 +602,68 @@ var PHISH={
     hint:"Where does that link really go, whatever its text says?"}
   ]
 };
+/* The end of a day that the authority closes without measures: a hero and a badge. Invented, like the desk. */
+var HERO={
+  privacy:{name:"Super Privacy Hero",line:"You are the Super Privacy Hero",
+    sub:"Cape on, file closed. The people behind the data never had to notice you.",
+    clean:"Every call right, and nothing for the regulator to find. The cape suits you.",
+    alt:"A caped hero with a square jaw and a padlock on the chest, drawn like a comic book cover, facing you."},
+  ai:{name:"AI Hero",line:"You are the AI Hero",
+    sub:"The night watch of the AI office. No rogue system gets past you.",
+    clean:"Every call right. The night watch of the AI office, and no rogue system got past you.",
+    alt:"A caped hero with red-tinted glasses and a node emblem on the chest, drawn like a comic book cover, facing you."},
+  locked:"Badge not earned today. Close the day without measures and the cape is yours.",
+  spotless:"spotless day"
+};
+var RING_QUIPS={
+  clock:["Ring ring. Mind your ankles, tiny cyclist coming through.","It is an alarm clock. It believes it is a bicycle. Let it dream."],
+  deskphone:["Nobody picks up. At your size the receiver weighs more than you do.","Still ringing. Somebody tall will have to answer that."],
+  mobile:["It rang. Somewhere a very large pocket is being patted.","Do not answer it. You would fall in."]
+};
+var SHARP_QUIPS={push:"On it goes. Now hold E and keep turning. Well, keep holding.",half:"Half a pencil. Sharp enough to sign anything. Keep going?",
+  gone:"A whole pencil, gone. Data minimisation, applied to stationery.",back:"Out rolls the old one, in drops the new. The stationery budget has noticed."};
+/* Anon, the llama that follows the player. Its lines are jokes; its facts repeat a figure or a date from the stat or rule
+   of a card above and add nothing to it (the card is named after each one). Its hints are the cards' own hints. */
+var LLAMA={
+  name:"Anon",
+  /* In the AI office the llama is an electric sheep. Same animal, same facts and hints; its own name and lines. */
+  sheep:{name:"Bit",
+    hello:"Bzzt. I am Bit, the electric sheep. On the desk I am a llama. Stop, walk up to me and press E to pet me, and I will tell you what I know.",
+    pet:["Bzzt. Petting registered. Petting appreciated.","Wool: synthetic. Affection: real.","That purring is a fan. It is a happy fan.","Yes, I dream. No, not of androids."]},
+  portal:{ai:"Through the portal and into the laptop. Your day on the desk is waiting where you left it.",
+    privacy:"Back on the desk. Gravity, coffee, paper. The AI office is waiting where you left it."},
+  hello:"Hmm. I am Anon, the office llama. I follow you. Stop, walk up to me and press E to pet me, and I will tell you what I know.",
+  about:"About \"{what}\":",
+  pet:["Hmmm. Llamas hum when they are content. I am humming.","Yes. There. Pet me again and I will think of something useful.","Prrr. That is the spot.","Soft, warm, and in nobody's database. That is me."],
+  facts:{
+   privacy:[
+    "The list behind this desk holds 3,461 GDPR fines. Hmm. That is a lot of letters.",                                              /* the start card */
+    "Video surveillance is the largest pattern on the list: 438 fines. Most are small. The median is EUR 1,250.",                     /* scope */
+    "56 of the 121 fines for insiders browsing records went to the employee personally.",                                             /* neighbour */
+    "Only 29 fines on the list are mainly for cookies and tracking, but all nine of EUR 1m or more were imposed in France.",          /* banner */
+    "In November 2026 Italy fined an app operator EUR 805m for reading photo galleries without consent.",                             /* banner */
+    "Identity checks that let impostors in: 88 fines on the list. Median EUR 70,000, far above most patterns.",                       /* impostor */
+    "Fines for not cooperating with the authority doubled their share: 3.9% of cases in 2019 to 2021, 8.3% in 2024 to 2026.",        /* inspect */
+    "Italy, 2024: an email to hundreds of users of a diabetes app, every address visible. EUR 300,000 in all.",                      /* toline */
+    "Austria, 2021: a spreadsheet with 5,971 customers attached by mistake. Fined EUR 4m, cut by a court to EUR 50,000 in 2024.",    /* attachment */
+    "Marketing without consent: 264 fines on the list. A vendor or partner is a root cause in 46 of them.",                          /* calls */
+    "190 fines on the list are for outside attacks that got in through a missing basic, such as an account with no second factor.",  /* phishing */
+    "Outside attacks were 2.8% of the cases in 2019 to 2021 and 9.7% in 2024 to 2026.",                                              /* phishing */
+    "Sensitive data: 137 fines on the list, 29 of them about biometrics. Median EUR 25,000.",                                        /* fingers */
+    "Rights requests: 261 fines with a mishandled request as the main failure. 173 of them concern access.",                         /* latecopy */
+    "56 fines on the list are mainly for late or missing breach notification, and 83 more include it. Median EUR 7,500."            /* breach */
+   ],
+   ai:[
+    "Inferring emotions at work is prohibited, and has been since 2 February 2025. Exposure: up to 7% of global annual turnover.",   /* emotion */
+    "The AI literacy duty has applied since 2 February 2025: measures to support it, with no fixed level for each person.",          /* paste */
+    "The Article 50 transparency obligations have applied since 2 August 2026.",                                                     /* chatbot, ceo */
+    "Recruitment and hiring tools are on the high-risk list. The duties for those systems apply from 2 December 2027.",              /* ranking */
+    "Every member state had to designate at least one market surveillance authority by 2 August 2025.",                              /* the letter */
+    "Market surveillance authorities have had their enforcement powers since 2 August 2026. Hmm. They can ask you things."           /* the letter */
+   ]}
+};
+var NEXT_NONE=["Nothing is waiting yet. Give it a second.","Nothing left to fly to. Enjoy the desk."];
+var FACT_NONE=["Nothing is waiting right now. Ask me again when something blinks.","No open situation, no fact. I only stamp what is on the desk."];
 var GRADE_LABEL={good:"Handled",part:"Half fixed",bad:"Went wrong",missed:"Missed"};
 /* Pacing. TIMED=false: a situation waits until the player walks up to it, nothing is ever missed, and the day clock
    moves with progress. With TIMED=true each situation gets a countdown again. */
@@ -600,7 +689,7 @@ function buildDay(lv,pk){
   picks._p.forEach(function(pi,n){
     var q=PHISH.pool[pi]||PHISH.pool[0];
     SITS["phish"+(n+1)]={key:q.key,phish:true,who:"\""+q.claim+"\"",claim:q.claim,short:q.claim,dshort:"Unverified sender",pattern:"Phishing",median:0,title:q.title,
-      call:PHISH.call,text:q.text,data:q.data,hint:q.hint,at:[10,7],limit:LIMIT,quip:PHISH.quip,rule:PHISH.rule,stat:PHISH.stat,src:PHISH.src,
+      call:PHISH.call,text:q.text,data:q.data,hint:q.hint,fact:PHISH.fact,at:[10,7],limit:LIMIT,quip:PHISH.quip,rule:PHISH.rule,stat:PHISH.stat,src:PHISH.src,
       options:[
         {grade:"good",label:q.good,out:q.goodOut,fx:{trust:5,risk:-5}},
         {grade:"part",label:q.part||"Delete it and get on with your day.",out:q.partOut||PHISH.partOut,fx:{risk:5}},
@@ -668,6 +757,10 @@ var state='start',clock=0,meters,flags,active,queue,log,parts,player,keys={},tar
 var view={s:1,ox:0,oy:0,cw:0,ch:0,dpr:1,init:false},tAnim=0,lastChip='',shake=0,flip=0,flipTo=0,MODE='desk',NEON='#3df2ff';
 var env=null,inkaHop=0,toastT=0,dustT=0,pending=null,hints=0,paused=false,saveT=0,readOn=false;
 var advice={expert:{},manager:{}},coffee=5,caf=0,refillT=0,sips=0,bellT=0,rings=0,nearAct=null,actLabel='';
+var SHARP_HOME=15*T+230,SHARP_Y=8*T+24,bikes=0,clockT=0,phoneRings=0,phoneT=0,mobRings=0,factN=0,pencil=1,idleSharp=0,roll=null,dropT=0,bounceT=0,sharp={on:false,x:SHARP_HOME},actHeld=false,grindT=0,sharpSaid=0,sharpHold=false,bounceI=-1,footFace=false;
+var auto=null,autoLast='',nextShown=null; /* the flight the Next button started, and where it last went */
+var stash={},PORTAL={x:1.900*T,y:7.500*T}; /* the day that waits on the other side of the portal, by place; where the portal is */
+var llama={x:0,y:0,dir:1,step:0,moving:false,pts:[],rt:0,pet:0,pets:0,z:0,vz:0,hopT:0,talk:0,factT:40,factN:0,hintN:0,hi:false};
 var visitor=null,phishPlan=[],phishDone=0,phishCool=0;
 var playT=0,clips=[],kickT=0,planesT=0,pushes=0,bites=0,cookieT=0,mouseT=0,clicks=0,masked=false,maskSaid=false;
 
@@ -676,6 +769,26 @@ var FACES={
   expert:'<svg viewBox="0 0 54 62" width="100%" height="100%" aria-hidden="true"><path d="M6 60q0-18 21-18t21 18z" fill="#23232b" stroke="#3b2418" stroke-width="3" stroke-linejoin="round"/><path d="M16 45l5-9 6 9zM38 45l-5-9-6 9z" fill="#34343f" stroke="#3b2418" stroke-width="2.200" stroke-linejoin="round"/><path d="M19 40q8 5 16 0l2 5q-10 6-20 0z" fill="#ef6a4c" stroke="#3b2418" stroke-width="2.200" stroke-linejoin="round"/><path d="M35 44l9 10-6 2-6-9z" fill="#ef6a4c" stroke="#3b2418" stroke-width="2.200" stroke-linejoin="round"/><circle cx="27" cy="25" r="14" fill="#e9b98d" stroke="#3b2418" stroke-width="3"/><path d="M12 27q-3-19 15-19 13 0 15 11-6-5-13-4-4 9-12 9-1 5-5 3z" fill="#1d1b26" stroke="#3b2418" stroke-width="2.500" stroke-linejoin="round"/><path d="M20 10q-4 7-3 14" fill="none" stroke="#f4f1ea" stroke-width="2.600" stroke-linecap="round"/><circle cx="22.500" cy="28.500" r="4.300" fill="#2b2540" stroke="#3b2418" stroke-width="1.800"/><circle cx="33.500" cy="28.500" r="4.300" fill="#2b2540" stroke="#3b2418" stroke-width="1.800"/><path d="M26.800 28h2.400" stroke="#3b2418" stroke-width="1.800"/><path d="M20.800 27.200l2-1.400M31.800 27.200l2-1.400" stroke="#7fd6d0" stroke-width="1.300" stroke-linecap="round"/><path d="M24 35.500q4 1.500 8-1.500" fill="none" stroke="#3b2418" stroke-width="2" stroke-linecap="round"/></svg>',
   manager:'<svg viewBox="0 0 54 62" width="100%" height="100%" aria-hidden="true"><path d="M7 60q0-19 20-19t20 19z" fill="#2b3a67" stroke="#3b2418" stroke-width="3" stroke-linejoin="round"/><path d="M27 42l-4 5 4 12 4-12z" fill="#ef6a4c" stroke="#3b2418" stroke-width="2" stroke-linejoin="round"/><circle cx="27" cy="24" r="14" fill="#c9825b" stroke="#3b2418" stroke-width="3"/><path d="M13 23q0-14 14-14t14 14q-3-6-7-7-8 3-15 1-4 1-6 6z" fill="#2a1d14" stroke="#3b2418" stroke-width="2.500" stroke-linejoin="round"/><circle cx="21.500" cy="26" r="1.800" fill="#3b2418"/><circle cx="32.500" cy="26" r="1.800" fill="#3b2418"/><path d="M22 33h10" stroke="#3b2418" stroke-width="2.200" stroke-linecap="round"/></svg>'
 };
+var LLAMA_SVG='<svg viewBox="0 0 54 62" width="100%" height="100%" aria-hidden="true"><ellipse cx="27" cy="58" rx="18" ry="3.500" fill="rgba(59,36,24,.25)"/>'
+  +'<path d="M15 21 L11 4 L23 14 Z M39 21 L43 4 L31 14 Z" fill="#f3dcb4" stroke="#3b2418" stroke-width="2.600" stroke-linejoin="round"/>'
+  +'<rect x="17" y="38" width="20" height="20" rx="8" fill="#fff7e6" stroke="#3b2418" stroke-width="2.800"/>'
+  +'<ellipse cx="27" cy="29" rx="15" ry="15.500" fill="#fff7e6" stroke="#3b2418" stroke-width="2.800"/>'
+  +'<g fill="#fff7e6" stroke="#3b2418" stroke-width="2.400"><circle cx="20" cy="15" r="5.500"/><circle cx="34" cy="15" r="5.500"/><circle cx="27" cy="12.500" r="6.500"/></g><ellipse cx="27" cy="17" rx="10" ry="4" fill="#fff7e6"/>'
+  +'<ellipse cx="27" cy="36" rx="8.500" ry="6.500" fill="#f3dcb4" stroke="#3b2418" stroke-width="2.400"/>'
+  +'<circle cx="20.500" cy="27" r="2.300" fill="#3b2418"/><circle cx="33.500" cy="27" r="2.300" fill="#3b2418"/><circle cx="16" cy="32" r="2.600" fill="#ff9ec2" opacity=".6"/><circle cx="38" cy="32" r="2.600" fill="#ff9ec2" opacity=".6"/>'
+  +'<path d="M24.500 34 L27 36 L29.500 34 M27 36 v3" fill="none" stroke="#3b2418" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var SHEEP_SVG='<svg viewBox="0 0 54 62" width="100%" height="100%" aria-hidden="true"><ellipse cx="27" cy="58" rx="18" ry="3.500" fill="rgba(59,36,24,.25)"/>'
+  +'<path d="M8 33 C7 6 47 6 46 33" fill="none" stroke="#0b1120" stroke-width="6.500" stroke-linecap="round"/><path d="M8 33 C7 6 47 6 46 33" fill="none" stroke="#5b6fb5" stroke-width="3.400" stroke-linecap="round"/>'
+  +'<g fill="#eef2fb" stroke="#0b1120" stroke-width="2.400"><circle cx="14" cy="21" r="7.500"/><circle cx="40" cy="21" r="7.500"/><circle cx="27" cy="15" r="9"/><circle cx="12" cy="42" r="7"/><circle cx="42" cy="42" r="7"/><circle cx="19" cy="49" r="7"/><circle cx="35" cy="49" r="7"/><circle cx="27" cy="51" r="7"/></g>'
+  +'<ellipse cx="27" cy="35" rx="15.500" ry="15.500" fill="#eef2fb"/>'
+  +'<ellipse cx="27" cy="36" rx="12.500" ry="12" fill="#f6dfc0" stroke="#0b1120" stroke-width="2.400"/>'
+  +'<g fill="#eef2fb" stroke="#0b1120" stroke-width="2.200"><circle cx="19.500" cy="25.500" r="5"/><circle cx="34.500" cy="25.500" r="5"/><circle cx="27" cy="24" r="5.600"/></g><ellipse cx="27" cy="23" rx="11" ry="4" fill="#eef2fb"/>'
+  +'<rect x="16" y="14.500" width="22" height="7" rx="3.500" fill="#7ee7dd" stroke="#0b1120" stroke-width="2.200" transform="rotate(-5 27 18)"/><path d="M20.500 17.500 h6" fill="none" stroke="#eafffb" stroke-width="1.600" stroke-linecap="round" transform="rotate(-5 27 18)"/>'
+  +'<ellipse cx="8" cy="35" rx="4.800" ry="7" fill="#5ad1c5" stroke="#0b1120" stroke-width="2.400"/><ellipse cx="46" cy="35" rx="4.800" ry="7" fill="#5ad1c5" stroke="#0b1120" stroke-width="2.400"/><circle cx="46" cy="35" r="1.800" fill="#eafffb"/>'
+  +'<path d="M46 42 C46 49 40 50 35 47.500" fill="none" stroke="#0b1120" stroke-width="2" stroke-linecap="round"/><circle cx="34.500" cy="47.300" r="2.100" fill="#0b1120"/>'
+  +'<circle cx="21.500" cy="35" r="2.900" fill="#0b1120"/><circle cx="32.500" cy="35" r="2.900" fill="#0b1120"/><circle cx="22.500" cy="33.900" r="1" fill="#fff"/><circle cx="33.500" cy="33.900" r="1" fill="#fff"/>'
+  +'<ellipse cx="17" cy="40.500" rx="3" ry="2.200" fill="#ff8caa" opacity=".65"/><ellipse cx="37" cy="40.500" rx="3" ry="2.200" fill="#ff8caa" opacity=".65"/>'
+  +'<path d="M24.500 40.500 q2.500 2.800 5 0" fill="none" stroke="#0b1120" stroke-width="1.900" stroke-linecap="round"/></svg>';
 function fillInka(root){var n=(root||document).querySelectorAll('[data-inka]');for(var i=0;i<n.length;i++)n[i].innerHTML=INKA_SVG;}
 fillInka();
 
@@ -685,6 +798,8 @@ function reset(){
   player={x:10.5*T,y:6.5*T,face:Math.PI/2,step:0,moving:false,z:0,vz:0,fly:false,fuel:1,drift:false,flew:false};
   flip=0;flipTo=0;$('flip').setAttribute('aria-pressed','false');shake=0;view.init=false;hints=0;paused=false;saveT=0;introT=0;quietT=0;advice={expert:{},manager:{}};visitor=null;phishDone=0;phishCool=5;phishPlan=[1+Math.floor(Math.random()*2)];if(Math.random()<.6)phishPlan.push(3+Math.floor(Math.random()*2));
   playT=0;coffee=5;caf=0;refillT=0;sips=0;bellT=0;rings=0;nearAct=null;planesT=0;pushes=0;bites=0;cookieT=0;mouseT=0;clicks=0;masked=false;maskSaid=false;
+  bikes=0;clockT=0;phoneRings=0;phoneT=0;mobRings=0;factN=0;pencil=1;idleSharp=0;roll=null;dropT=0;bounceT=0;sharp={on:false,x:SHARP_HOME};actHeld=false;grindT=0;sharpSaid=0;sharpHold=false;bounceI=-1;pencilSolid();trail=[];auto=null;autoLast='';
+  llama={x:player.x-42,y:player.y+10,dir:1,step:0,moving:false,pts:[],rt:0,pet:0,pets:0,z:0,vz:0,hopT:0,talk:0,factT:40,factN:Math.floor(Math.random()*20),hintN:0,hi:false};
   clips=[[12.300,5.800,.5],[17.300,11.200,-.8],[4.300,8.300,1.200],[9.600,10.300,.2],[19.500,2.600,2.100],[15.500,6.900,-.3]].map(function(c){return {x:c[0]*T,y:c[1]*T,rot:c[2],vx:0,vy:0,vr:0};});
   paintMeters();
 }
@@ -705,12 +820,14 @@ function saveGame(){
     if(dialog.planes)fl.marketingSent=true;
     if(dialog.id==='inspect')ended=true;
   }
-  sset(KEY_SAVE,{v:1,clock:clock,meters:meters,flags:fl,log:log,queue:queue.map(function(q){return q.id;}),active:act,
-    level:level,picks:picks,px:player.x,py:player.y,face:player.face,aware:aw,env:!!env,hints:hints,advice:advice,phish:[phishPlan,phishDone+((dialog&&dialog.done&&visitor&&visitor.id===dialog.id)?1:0)],ended:ended,at:Date.now()});
+  var o={v:1,clock:clock,meters:meters,flags:fl,log:log,queue:queue.map(function(q){return q.id;}),active:act,
+    level:level,picks:picks,px:player.x,py:player.y,face:player.face,aware:aw,env:!!env,hints:hints,advice:advice,phish:[phishPlan,phishDone+((dialog&&dialog.done&&visitor&&visitor.id===dialog.id)?1:0)],ended:ended,at:Date.now()};
+  o.other=stash[level==='ai'?'privacy':'ai']||null; /* the day waiting on the other side is kept with this one */
+  sset(KEY_SAVE,o);return o;
 }
 function saveSettings(){sset(KEY_SET,{muted:muted,read:readOn});}
-function resume(){
-  var s=sget(KEY_SAVE);
+function resume(given,quiet){ /* given: a day handed over by the portal, and not the one in storage */
+  var s=given||sget(KEY_SAVE);
   if(!s||s.v!==1||!s.meters||!Array.isArray(s.log)){sdel(KEY_SAVE);start();return;}
   initAudio();stopSpeech();buildDay(typeof s.level==='string'?s.level:'privacy',(s.picks&&typeof s.picks==='object')?s.picks:{});reset();
   try{
@@ -725,10 +842,12 @@ function resume(){
     awareAt=typeof s.aware==='string'?s.aware:'';hints=Math.max(0,num(s.hints,0));env=s.env?{t:9,landed:true}:null;
     if(!blocked(num(s.px,-1),num(s.py,-1))){player.x=+s.px;player.y=+s.py;}
     player.face=num(s.face,0);
+    llama.x=player.x-30;llama.y=player.y+8;llama.hi=true;
+    if(!given&&s.other&&typeof s.other==='object'&&s.other.v===1&&LEVELS[s.other.level]&&s.other.level!==level){stash={};stash[s.other.level]=s.other;}
   }catch(e){sdel(KEY_SAVE);start();return;}
   paintMeters();overlay.hidden=true;$('ask').hidden=true;lastChip='';$('clock').textContent=fmtClock(clock);state='play';
   if(s.ended){endDay();return;}
-  canvas.focus();say('Welcome back. The clock waited for you. I would not count on that at work.');
+  canvas.focus();if(!quiet)say('Welcome back. The clock waited for you. I would not count on that at work.');
 }
 function paintStart(){
   var row=$('start-row'),note=$('save-note');if(!row||!note)return;
@@ -793,6 +912,8 @@ function cardLines(){
     if(n.classList.contains('answers')){each.call(n.children,function(c){out.push({text:c.textContent,who:c.getAttribute('data-who')||undefined});});return;}
     if(n.classList.contains('result')){var bits=[];each.call(n.children,function(c){if(c.classList.contains('fx')){each.call(c.children,function(f){bits.push(f.textContent);});}else bits.push(c.textContent);});out.push({text:bits.map(function(t){return t.replace(/[.\s]+$/,'');}).join('. ')+'.'});return;}
     if(n.classList.contains('block')){out.push({text:n.children[0].textContent+'. '+n.children[1].textContent});return;}
+    if(n.classList.contains('hero')){out.push({text:n.children[1].textContent+'. '+n.children[2].textContent});return;}
+    if(n.classList.contains('badge')){out.push({text:n.children[1].children[0].textContent+'. '+n.children[1].children[1].textContent});return;}
     if(n.classList.contains('final')){var f=[];each.call(n.children,function(c){f.push(c.textContent);});out.push({text:f.join(', ')+'.'});return;}
     if(n.classList.contains('log')){each.call(n.children,function(li){var h=li.querySelector('.head');out.push({text:h.children[0].textContent+': '+h.children[1].textContent+'.'});});return;}
     if(n.tagName==='UL'){each.call(n.children,function(li){out.push({text:li.textContent});});return;}
@@ -841,6 +962,16 @@ function tone(f,d,type,when,f2){
     o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d+0.02);
   }catch(e){}
 }
+/* A struck bell: a quick soft attack and a long quiet tail. Two voices a few hertz apart give it a slow, warm shimmer. */
+function chime(f,d,when,vol){
+  if(!ac||muted)return;
+  try{
+    var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(when||0);
+    o.type='sine';o.frequency.setValueAtTime(f,t0);
+    g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.014);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);
+    o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d+0.03);
+  }catch(e){}
+}
 var sfx={
   spawn:function(){tone(660,.1,'triangle');tone(880,.1,'triangle',.1);tone(1175,.16,'triangle',.2);},
   good:function(){tone(523,.12,'triangle');tone(659,.12,'triangle',.1);tone(784,.12,'triangle',.2);tone(1047,.25,'triangle',.3);},
@@ -856,7 +987,16 @@ var sfx={
   bell:function(){tone(1568,.9,'sine');tone(2349,.7,'sine');tone(3136,.35,'sine');},
   wrap:function(){tone(520,.14,'sine',0,980);},
   key:function(k){tone(1500+(k%6)*90,.022,'square');tone(k===11?150:230+(k%6)*18+Math.floor(k/6)*30,.07,'triangle',.004);},
-  thud:function(){tone(110,.3,'sine',0,45);}
+  thud:function(){tone(110,.3,'sine',0,45);},
+  bike:function(){[0,.32].forEach(function(w,i){var v=i?.8:1;chime(1175,1.050,w,.034*v);chime(1181,1.050,w,.017*v);chime(2350,.55,w,.011*v);chime(3525,.26,w,.004*v);});}, /* ding, ding */
+  phone:function(){for(var r=0;r<2;r++)for(var i=0;i<10;i++)tone(i%2?1400:1150,.05,'triangle',r*.55+i*.04);},
+  mobile:function(){[0,.16,.32,.62,.78,.94].forEach(function(w,i){tone([1319,1568,1976][i%3],.13,'sine',w);});},
+  boop:function(){chime(880,.1,0,.03);chime(1320,.12,.09,.026);chime(1760,.2,.18,.02);},
+  hum:function(){chime(196,.5,0,.05);chime(247,.6,.13,.04);chime(294,.75,.27,.034);},
+  mlem:function(){chime(660,.12,0,.018);chime(880,.15,.1,.016);},
+  clink:function(i){var v=[.05,.034,.021,.012,.007][i]||.006;chime(2900-i*130,.05,0,v);chime(1750+i*40,.085,0,v*.6);},
+  grind:function(){tone(95+Math.random()*40,.05,'sawtooth');tone(1700+Math.random()*900,.018,'square',.012);},
+  hero:function(){[523,659,784,1047,1319,1568].forEach(function(f,i){tone(f,.22,'triangle',i*.09);});tone(2093,.5,'triangle',.6);}
 };
 $('mute').addEventListener('click',function(){
   muted=!muted;paintMute();saveSettings();
@@ -895,8 +1035,17 @@ function fmtClock(min){
   var m=Math.floor(min),h=9+Math.floor(m/60),mm=m%60;
   return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm;
 }
-function say(text){footEl.textContent=text;hintEl.classList.add('talk');toastT=6;inkaHop=0.800;if(readOn&&state==='play')speakLines([{text:text,who:'inka'}]);}
-function hush(){if(!hintEl.classList.contains('talk'))return;hintEl.classList.remove('talk');footEl.innerHTML=HINT_HTML;toastT=0;}
+/* The footer keeps its height. A line too long for it grows upwards over the picture, and the two round buttons move up
+   by as much, so that it never covers them. */
+function footLift(){var over=hintEl.classList.contains('talk')?Math.max(0,footEl.offsetHeight+10-hintEl.offsetHeight):0;canvas.parentNode.style.setProperty('--lift',over+'px');}
+function footIs(l){var f=l?(level==='ai'?2:1):0;if(footFace===f)return;footFace=f;var s=$('inka-btn').firstChild;if(s)s.innerHTML=f===2?SHEEP_SVG:f===1?LLAMA_SVG:INKA_SVG;} /* whose face is beside the line in the footer */
+function say(text,long,who){
+  footEl.textContent=text;hintEl.classList.add('talk');toastT=long?Math.max(7,text.length/12):6;
+  if(who==='llama'){footIs(true);llama.talk=toastT;}else{footIs(false);llama.talk=0;inkaHop=0.800;}
+  footLift();
+  if(readOn&&state==='play')speakLines([{text:text,who:who||'inka'}]);
+}
+function hush(){if(!hintEl.classList.contains('talk'))return;hintEl.classList.remove('talk');footEl.innerHTML=HINT_HTML;toastT=0;footIs(false);llama.talk=0;footLift();}
 
 /* ---------- Situations ---------- */
 function spawn(id,silent){
@@ -965,7 +1114,9 @@ function showHint(){
   dialog.hint=true;hints++;
   var row=card.querySelector('.hintrow'),blk=sayBlock(SITS[dialog.id].hint);blk.style.margin='12px 0 0';
   if(row){card.insertBefore(blk,row);var hb=row.querySelector('[data-hint]');if(hb)row.removeChild(hb);}else card.appendChild(blk);
-  if(readOn)speakLines([{text:SITS[dialog.id].hint,who:'inka'}]);
+  var fact=SITS[dialog.id].fact;
+  if(fact){var fp=el('p','fact');fp.appendChild(el('strong',null,'Fact: '));fp.appendChild(document.createTextNode(fact));if(row)card.insertBefore(fp,row);else card.appendChild(fp);}
+  if(readOn)speakLines([{text:SITS[dialog.id].hint+(fact?' Fact: '+fact:''),who:'inka'}]);
 }
 /* Leave a card without deciding: a task stays open, and opens again only after the player has walked away from it. */
 function leaveCard(){
@@ -1075,9 +1226,109 @@ function verdict(){
   log.forEach(function(l){if((l.grade==='bad'||l.grade==='missed')&&SITS[l.id].median)sum+=SITS[l.id].median;});
   return {level:level,score:Math.round(score),complaints:n,sum:sum,silent:silent};
 }
+/* The hero of a closed day and the badge under it. Both are drawn here as comic-book busts, facing the viewer, and both are
+   people of the game's own: on the privacy desk a square-jawed hero in teal with an amber cape and a padlock on the chest; in the
+   AI office a woman with red-tinted glasses, a teal cape and a node in a hexagon. No figure, emblem or colours of an existing hero. */
+function heroSvg(kind){
+  function dots(col,op){var s='';for(var y=8;y<190;y+=12)for(var x=(y/12%2?8:14);x<360;x+=12)s+='<circle cx="'+x+'" cy="'+y+'" r="'+(1.2+1.6*(y/190)).toFixed(2)+'"/>';return '<g fill="'+col+'" opacity="'+op+'">'+s+'</g>';}
+  function rays(cx,cy,col,op){var s='',n=14;for(var i=0;i<n;i++){var a=i/n*Math.PI*2,b=a+Math.PI/n*.9;s+='<path d="M'+cx+' '+cy+' L'+(cx+Math.cos(a)*330).toFixed(1)+' '+(cy+Math.sin(a)*330).toFixed(1)+' L'+(cx+Math.cos(b)*330).toFixed(1)+' '+(cy+Math.sin(b)*330).toFixed(1)+' Z"/>';}return '<g class="hrays" fill="'+col+'" opacity="'+op+'">'+s+'</g>';}
+  var k,L;
+  if(kind==='ai'){
+    k='#070b16';L='stroke="'+k+'" stroke-linejoin="round" stroke-linecap="round"';
+    return '<svg viewBox="0 0 360 190" role="img" aria-label="'+HERO.ai.alt+'">'
+      +'<rect width="360" height="190" fill="#0d1428"/>'+rays(180,70,'#1b2743',.9)+dots('#34436f',.55)
+      +'<g class="hdrift" fill="#151e34" stroke="#34436f" stroke-width="1.5"><rect x="14" y="30" width="58" height="36" rx="6"/><rect x="292" y="22" width="54" height="34" rx="6"/></g>'
+      +'<g class="hdrift" fill="#6f7da6"><rect x="22" y="40" width="30" height="3" rx="1.5"/><rect x="22" y="48" width="42" height="3" rx="1.5"/><rect x="300" y="32" width="36" height="3" rx="1.5"/><rect x="300" y="40" width="24" height="3" rx="1.5"/></g>'
+      +'<g class="hin"><g class="hbob">'
+      /* cape */
+      +'<path class="hcape" d="M124 112 C84 126 58 162 40 196 L320 196 C302 162 276 126 236 112 Z" fill="#3aa79c" '+L+' stroke-width="3.5"/>'
+      +'<path d="M124 112 C100 136 86 166 80 196 L40 196 C58 162 84 126 124 112 Z M236 112 C260 136 274 166 280 196 L320 196 C302 162 276 126 236 112 Z" fill="#23756d"/>'
+      /* shoulders and chest */
+      +'<path d="M102 196 L106 156 C106 134 122 120 146 114 L166 106 Q180 114 194 106 L214 114 C238 120 254 134 254 156 L258 196 Z" fill="#55689f" '+L+' stroke-width="3.5"/>'
+      +'<path d="M106 156 C106 172 105 186 102 196 L128 196 C126 180 128 166 133 154 C124 146 110 146 106 156 Z M254 156 C254 172 255 186 258 196 L232 196 C234 180 232 166 227 154 C236 146 250 146 254 156 Z" fill="#3c4a7c"/>'
+      +'<path d="M112 140 C118 128 132 120 146 117 M248 140 C242 128 228 120 214 117" fill="none" stroke="#7ea6ff" stroke-width="3" stroke-linecap="round"/>'
+      +'<path d="M128 196 C126 180 128 166 133 154 M232 196 C234 180 232 166 227 154 M150 158 Q166 170 180 163 Q194 170 210 158" fill="none" '+L+' stroke-width="2.6"/>'
+      /* emblem: a node in a hexagon */
+      +'<path d="M180 136 l15 8.500 v17 l-15 8.500 l-15 -8.500 v-17 z" fill="#151e34" stroke="#a593ff" stroke-width="3" stroke-linejoin="round"/><circle cx="180" cy="153" r="5" fill="#5ad1c5" class="hvis"/>'
+      /* collar and neck */
+      +'<path d="M165 88 L164 108 Q180 118 196 108 L195 88 Z" fill="#b8744f" '+L+' stroke-width="3"/>'
+      +'<path d="M160 102 L158 116 Q180 130 202 116 L200 102 Q180 114 160 102 Z" fill="#2a3358" '+L+' stroke-width="3"/>'
+      /* hair behind, face, hair in front */
+      +'<path d="M146 60 C140 24 160 6 182 6 C206 6 222 26 214 60 C214 76 212 88 206 96 L196 90 L164 90 L154 96 C148 88 146 76 146 60 Z" fill="#3a2a5c" '+L+' stroke-width="3.2"/>'
+      +'<path d="M155 50 C155 30 166 20 180 20 C194 20 205 30 205 50 L205 62 C205 78 194 91 180 94 C166 91 155 78 155 62 Z" fill="#c9825b" '+L+' stroke-width="3"/>'
+      +'<path d="M205 46 C204 62 201 74 194 82 C202 76 205 66 205 54 Z" fill="#9c5f3f"/>'
+      +'<path d="M153 54 C150 34 160 18 180 16 C200 16 210 32 207 52 C202 40 196 32 186 28 C176 36 164 42 153 54 Z" fill="#3a2a5c" '+L+' stroke-width="2.6"/>'
+      +'<path d="M162 30 C168 24 176 21 184 21" fill="none" stroke="#a593ff" stroke-width="2.4" stroke-linecap="round"/>'
+      /* her eyes, and over them the glasses: one red-tinted pane in a thin frame, with a glint */
+      +'<path d="M160.500 46.500 L174 49 M199.500 46.500 L186 49" fill="none" '+L+' stroke-width="3.400"/>'
+      +'<path d="M161 56 Q167.500 51.500 174.500 56 Q167.500 60 161 56 Z M199 56 Q192.500 51.500 185.500 56 Q192.500 60 199 56 Z" fill="#fff" '+L+' stroke-width="1.800"/>'
+      +'<circle cx="168" cy="55.800" r="2.900" fill="#3a2a5c"/><circle cx="192" cy="55.800" r="2.900" fill="#3a2a5c"/><circle cx="168.900" cy="54.900" r=".9" fill="#fff"/><circle cx="192.900" cy="54.900" r=".9" fill="#fff"/>'
+      +'<path d="M153 51.500 L147.500 49.500 M207 51.500 L212.500 49.500" fill="none" stroke="#ff8a8f" stroke-width="2.200" stroke-linecap="round"/>'
+      +'<path d="M152.500 50 Q180 46.500 207.500 50 L206 60 Q197.500 66 188.500 62.800 L180 60 L171.500 62.800 Q162.500 66 154 60 Z" fill="#ff3348" fill-opacity=".34" stroke="#ff8a8f" stroke-width="2.200" stroke-linejoin="round"/>'
+      +'<path class="hvis" d="M158.500 53 L171 51.800 M161 56.300 L165.500 55.800" fill="none" stroke="#ffe1e3" stroke-width="1.600" stroke-linecap="round"/>'
+      +'<path d="M180 66 L178.500 73 Q180 75 183 74" fill="none" '+L+' stroke-width="2"/>'
+      +'<path d="M172 81 Q180 85.500 188 81" fill="none" '+L+' stroke-width="2.6"/><path d="M175 85.500 Q180 87.500 185 85.500" fill="none" stroke="#9c5f3f" stroke-width="2" stroke-linecap="round"/>'
+      +'</g></g></svg>';
+  }
+  k='#24160f';L='stroke="'+k+'" stroke-linejoin="round" stroke-linecap="round"';
+  return '<svg viewBox="0 0 360 190" role="img" aria-label="'+HERO.privacy.alt+'"><defs><linearGradient id="hsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6cf"/><stop offset="1" stop-color="#fff4dc"/></linearGradient></defs>'
+    +'<rect width="360" height="190" fill="url(#hsk)"/>'+rays(180,70,'#fff',.28)+dots('#2fa7a0',.2)
+    +'<g class="hin"><g class="hbob">'
+    /* cape */
+    +'<path class="hcape" d="M116 108 C76 124 52 162 36 196 L324 196 C308 162 284 124 244 108 Z" fill="#f2b632" '+L+' stroke-width="3.5"/>'
+    +'<path d="M116 108 C92 134 80 166 74 196 L36 196 C52 162 76 124 116 108 Z M244 108 C268 134 280 166 286 196 L324 196 C308 162 284 124 244 108 Z" fill="#c98a06"/>'
+    /* shoulders and chest */
+    +'<path d="M92 196 L96 152 C96 128 114 114 142 108 L164 100 Q180 110 196 100 L218 108 C246 114 264 128 264 152 L268 196 Z" fill="#2fa7a0" '+L+' stroke-width="3.5"/>'
+    +'<path d="M96 152 C96 170 95 186 92 196 L122 196 C120 178 122 164 128 150 C118 142 100 142 96 152 Z M264 152 C264 170 265 186 268 196 L238 196 C240 178 238 164 232 150 C242 142 260 142 264 152 Z" fill="#23807a"/>'
+    +'<path d="M104 136 C110 124 126 116 142 112 M256 136 C250 124 234 116 218 112" fill="none" stroke="#7fd6cf" stroke-width="3.2" stroke-linecap="round"/>'
+    +'<path d="M122 196 C120 178 122 164 128 150 M238 196 C240 178 238 164 232 150 M144 152 Q164 168 180 159 Q196 168 216 152" fill="none" '+L+' stroke-width="2.8"/>'
+    /* emblem: a padlock on a round plate */
+    +'<circle cx="180" cy="150" r="19" fill="#fff4dc" '+L+' stroke-width="3"/><rect x="170" y="148" width="20" height="15" rx="3.500" fill="#f2b632" '+L+' stroke-width="2.600"/><path d="M174 148 v-5 a6 6 0 0 1 12 0 v5" fill="none" '+L+' stroke-width="2.600"/><circle cx="180" cy="155.500" r="2.300" fill="'+k+'"/>'
+    /* neck */
+    +'<path d="M160 84 L159 106 Q180 119 201 106 L200 84 Z" fill="#e0ae82" '+L+' stroke-width="3"/>'
+    +'<path d="M160.500 101 Q180 112 199.500 101 L199.500 88 L160.500 88 Z" fill="#b98157"/>'
+    /* ears, head */
+    +'<path d="M153 52 c-7 -3 -10 5 -6 13 c2 4 5 4 6 2 z M207 52 c7 -3 10 5 6 13 c-2 4 -5 4 -6 2 z" fill="#f3c79e" '+L+' stroke-width="2.800"/>'
+    +'<path d="M152 46 C152 26 164 16 180 16 C196 16 208 26 208 46 L208 74 Q207 86 198 92 Q190 98 184 98 L176 98 Q170 98 162 92 Q153 86 152 74 Z" fill="#f3c79e" '+L+' stroke-width="3.200"/>'
+    +'<path d="M208 46 L208 74 Q207 86 198 92 Q193 96 188 97.500 C197 90 202 76 203 60 Z" fill="#d79f73"/>'
+    /* mouth, chin and hair */
+    +'<path d="M170 79 Q180 84.500 190 79" fill="none" '+L+' stroke-width="2.800"/><path d="M176 85 h8" fill="none" stroke="#d79f73" stroke-width="2.200" stroke-linecap="round"/>'
+    +'<path d="M174.500 91 Q180 94 185.500 91" fill="none" stroke="#b98157" stroke-width="2" stroke-linecap="round"/>'
+    +'<path d="M150 50 C144 24 160 6 182 6 C204 6 216 24 210 50 C208 40 204 33 197 29 C186 33 172 33 162 28 C156 33 152 41 150 50 Z" fill="#6b3f22" '+L+' stroke-width="3"/>'
+    +'<path d="M164 20 C170 14 178 12 187 13" fill="none" stroke="#a9744a" stroke-width="2.600" stroke-linecap="round"/>'
+    /* brows, eyes, nose */
+    +'<path d="M158.500 44 L174 47.500 M201.500 44 L186 47.500" fill="none" '+L+' stroke-width="4.200"/>'
+    +'<path d="M160 54 Q167 49.500 175 54 Q167 58 160 54 Z M200 54 Q193 49.500 185 54 Q193 58 200 54 Z" fill="#fff" '+L+' stroke-width="2"/>'
+    +'<circle cx="168" cy="53.800" r="2.800" fill="#1f6d68"/><circle cx="192" cy="53.800" r="2.800" fill="#1f6d68"/><circle cx="168" cy="53.800" r="1.200" fill="'+k+'"/><circle cx="192" cy="53.800" r="1.200" fill="'+k+'"/>'
+    +'<path d="M180 55 L178 66 Q180 69 184 67.500" fill="none" '+L+' stroke-width="2.200"/>'
+    +'</g></g></svg>';
+}
+function badgeSvg(kind){
+  if(kind==='ai')return '<svg viewBox="0 0 64 74" aria-hidden="true"><path d="M20 40 l-8 30 l11 -7 l6 9 l5 -26 z M44 40 l8 30 l-11 -7 l-6 9 l-5 -26 z" fill="#7ea6ff" stroke="#0b1120" stroke-width="2.500" stroke-linejoin="round"/>'
+    +'<circle cx="32" cy="27" r="24" fill="#151e34" stroke="#5ad1c5" stroke-width="3"/><circle cx="32" cy="27" r="18" fill="none" stroke="#34436f" stroke-width="1.500"/>'
+    +'<path d="M32 13 l11 6.500 v13 l-11 6.500 l-11 -6.500 v-13 z" fill="#1b2743" stroke="#a593ff" stroke-width="2.200" stroke-linejoin="round"/><circle cx="32" cy="26" r="4" fill="#5ad1c5"/></svg>';
+  return '<svg viewBox="0 0 64 74" aria-hidden="true"><path d="M20 40 l-8 30 l11 -7 l6 9 l5 -26 z M44 40 l8 30 l-11 -7 l-6 9 l-5 -26 z" fill="#ef6a4c" stroke="#3b2418" stroke-width="2.500" stroke-linejoin="round"/>'
+    +'<circle cx="32" cy="27" r="24" fill="#f2b632" stroke="#3b2418" stroke-width="3"/><circle cx="32" cy="27" r="17" fill="#fff4dc" stroke="#3b2418" stroke-width="2"/>'
+    +'<rect x="23" y="25" width="18" height="14" rx="3.500" fill="#2fa7a0" stroke="#3b2418" stroke-width="2.500"/><path d="M27 25 v-4.500 a5 5 0 0 1 10 0 v4.500" fill="none" stroke="#3b2418" stroke-width="2.500"/><circle cx="32" cy="32" r="2" fill="#3b2418"/></svg>';
+}
+function heroBlock(kind,clean){
+  var H=HERO[kind],d=el('div','hero '+kind),pic=el('div','hero-pic');pic.innerHTML=heroSvg(kind);d.appendChild(pic);
+  d.appendChild(el('p','hero-line',H.line));d.appendChild(el('p','hero-sub',clean?H.clean:H.sub));
+  return d;
+}
+function badgeBlock(kind,won,clean){
+  var H=HERO[kind],d=el('div','badge '+kind+(won?'':' locked')),pic=el('span','badge-pic'),tx=el('span','badge-text');pic.innerHTML=badgeSvg(kind);
+  d.appendChild(pic);
+  if(won){
+    var when=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    tx.appendChild(el('strong',null,'Badge: '+H.name));tx.appendChild(el('span',null,LEVELS[level].name+', '+when+(clean?', '+HERO.spotless:'')));
+  }else{tx.appendChild(el('strong',null,H.name));tx.appendChild(el('span',null,HERO.locked));}
+  d.appendChild(tx);return d;
+}
 function endDay(){
   state='end';hush();var v=verdict();
-  sdel(KEY_SAVE);sset(KEY_LAST,{desk:LEVELS[level].name,level:v.level,trust:Math.round(meters.trust),risk:Math.round(meters.risk),att:Math.round(meters.att),hints:hints,at:Date.now()});
+  var waiting=stash[level==='ai'?'privacy':'ai'];if(waiting)sset(KEY_SAVE,waiting);else sdel(KEY_SAVE); /* this day is over; the one on the other side, if any, is the one to come back to */
+  sset(KEY_LAST,{desk:LEVELS[level].name,level:v.level,trust:Math.round(meters.trust),risk:Math.round(meters.risk),att:Math.round(meters.att),hints:hints,at:Date.now()});
   card.innerHTML='';
   card.appendChild(el('div','eyebrow','17:00, end of the day'));
   /* What the day's end says depends on the place (the AI Act knows no reprimand), on whether anything went wrong at all,
@@ -1102,7 +1353,10 @@ function endDay(){
       :'Well. On the bright side, you are very small, so the fine looks enormous from every angle.'};
   var h=el('h2','verdict '+v.level,titles[v.level]);h.id='card-title';card.appendChild(h);
   card.appendChild(el('p',null,texts[v.level]));
+  var kind=office?'ai':'privacy',won=v.level==='closed';
+  if(won){card.appendChild(heroBlock(kind,clean));sfx.hero();}
   card.appendChild(sayBlock(quips[v.level]));
+  card.appendChild(badgeBlock(kind,won,clean));
   var fin=el('div','final');
   fin.appendChild(el('span',null,'Trust '+Math.round(meters.trust)));
   fin.appendChild(el('span',null,'Risk '+Math.round(meters.risk)));
@@ -1124,7 +1378,7 @@ function endDay(){
   card.appendChild(ul);
   var row=el('div','row');
   var again=el('button','primary','Play the day again');again.type='button';again.addEventListener('click',function(){start(level);});row.appendChild(again);
-  var other=level==='ai'?'privacy':'ai',ob=el('button','ghost','Switch to the '+LEVELS[other].name);ob.type='button';ob.addEventListener('click',function(){start(other);});row.appendChild(ob);
+  var other=level==='ai'?'privacy':'ai',ob=el('button','ghost','Switch to the '+LEVELS[other].name);ob.type='button';ob.addEventListener('click',function(){var s=stash[other];if(s){delete stash[other];resume(s);}else start(other);});row.appendChild(ob);
   var a=el('a',null,LEVELS[level].link[0]);a.href=LEVELS[level].link[1];row.appendChild(a);
   card.appendChild(row);
   addReadBtn();overlay.hidden=false;again.focus({preventScroll:true});card.scrollTop=0;
@@ -1141,18 +1395,19 @@ window.addEventListener('keydown',function(e){
   if(state==='dialog'&&dialog&&!dialog.done&&(e.key==='h'||e.key==='H')){showHint();e.preventDefault();return;}
   if(state!=='play')return;
   if(e.key==='f'||e.key==='F'){if(!e.repeat)toggleFlip();e.preventDefault();return;}
-  if(e.key==='e'||e.key==='E'){if(!e.repeat)doAct();e.preventDefault();return;}
+  if(e.key==='n'||e.key==='N'){if(!e.repeat)goNext();e.preventDefault();return;}
+  if(e.key==='e'||e.key==='E'){actHeld=true;if(!e.repeat)doAct();e.preventDefault();return;}
   if(e.key===' '){if(document.activeElement.tagName!=='BUTTON'){if(!e.repeat)doJump();e.preventDefault();}return;}
   var k=KEYMAP[e.key];if(k){keys[k]=true;target=null;e.preventDefault();}
 });
-window.addEventListener('keyup',function(e){var k=KEYMAP[e.key];if(k)keys[k]=false;});
-window.addEventListener('blur',function(){keys={};});
+window.addEventListener('keyup',function(e){var k=KEYMAP[e.key];if(k)keys[k]=false;if(e.key==='e'||e.key==='E')actHeld=false;});
+window.addEventListener('blur',function(){keys={};actHeld=false;});
 var pointerDown=false;
 function toWorld(e){
   var r=canvas.getBoundingClientRect();
   return {x:((e.clientX-r.left)*view.dpr-view.ox)/view.s,y:((e.clientY-r.top)*view.dpr-view.oy)/view.s};
 }
-canvas.addEventListener('pointerdown',function(e){if(state!=='play'||paused)return;pointerDown=true;target=toWorld(e);try{canvas.setPointerCapture(e.pointerId);}catch(x){}e.preventDefault();});
+canvas.addEventListener('pointerdown',function(e){if(state!=='play'||paused)return;auto=null;pointerDown=true;target=toWorld(e);try{canvas.setPointerCapture(e.pointerId);}catch(x){}e.preventDefault();});
 canvas.addEventListener('pointermove',function(e){if(pointerDown&&state==='play')target=toWorld(e);});
 canvas.addEventListener('pointerup',function(){pointerDown=false;});
 canvas.addEventListener('pointercancel',function(){pointerDown=false;});
@@ -1216,8 +1471,9 @@ function passable(x,y){
 }
 function doJump(){
   if(state!=='play'||paused)return;
+  auto=null; /* Space takes the flight back from the Next button */
   if(player.fly){player.fly=false;player.vz=0;sfx.flop();return;}
-  if(player.z<=0.500&&!player.drift){player.vz=280;player.z=1;sfx.jump();return;}
+  if(player.z<=0.500&&!player.drift){player.vz=280;player.z=1;sfx.jump();llama.hopT=.16;return;}
   if(player.fuel>0.200){
     player.fly=true;sfx.flip();
     if(!player.flew){player.flew=true;say('A paper plane. Of course. Hold on to something.');}
@@ -1226,13 +1482,17 @@ function doJump(){
 function air(dt){
   var wasDrift=player.drift;player.drift=false;
   if(player.fly){
-    player.fuel-=dt/6;player.z+=(46-player.z)*Math.min(1,dt*9);player.vz=0;
+    player.fuel-=dt/3;player.z+=(46-player.z)*Math.min(1,dt*9);player.vz=0;
     if(player.fuel<=0){player.fuel=0;player.fly=false;}
   }else if(player.z>0){
     if(player.z<=8&&blocked(player.x,player.y)){ /* coming down on top of something: slide off to the nearest free spot */
       player.z=8;player.vz=0;
       if(!wasDrift&&Math.floor(player.x/T)===6&&Math.floor(player.y/T)===1)ringBell();
       if(!wasDrift&&Math.floor(player.x/T)===20&&(Math.floor(player.y/T)===4||Math.floor(player.y/T)===5))clickMouse();
+      if(!wasDrift){var lc=Math.floor(player.x/T),lr=Math.floor(player.y/T);
+        if((lc===11||lc===12)&&(lr===8||lr===9)&&!isActive('breach'))ringClock();
+        else if(level!=='ai'&&lc>=2&&lc<=4&&(lr===2||lr===3))ringPhone();
+        else if(level!=='ai'&&(lc===8||lc===9)&&lr>=1&&lr<=3)ringMobile();}
       player.drift=true;
       var nf=nearestFree(Math.floor(player.x/T),Math.floor(player.y/T));
       if(nf){var dx=(nf[0]+.5)*T-player.x,dy=(nf[1]+.5)*T-player.y,d=Math.hypot(dx,dy)||1,st=Math.min(d,300*dt);player.x+=dx/d*st;player.y+=dy/d*st;}
@@ -1255,7 +1515,7 @@ function wrapTo(x,y){
   player.x=x;player.y=y;target=null;path=null;view.init=false;sfx.wrap();
 }
 function move(dt){
-  air(dt);
+  stepAuto();air(dt);
   var up=player.z>0,vx=(keys.r?1:0)-(keys.l?1:0),vy=(keys.d?1:0)-(keys.u?1:0);
   if(vx||vy){path=null;}
   else if(target&&up){ /* in the air: straight to the point */
@@ -1274,10 +1534,12 @@ function move(dt){
   var len=Math.hypot(vx,vy);player.moving=false;
   if(!len)return;
   vx/=len;vy/=len;
-  var sp=(player.fly?320:200)*(caf>0?1.400:1)*dt,moved=false,nx=player.x+vx*sp,ny=player.y+vy*sp,wx=null,wy=null;
-  /* off one edge of the desk, back in on the opposite side */
-  if(nx<EDGE.x0&&vx<0)wx=EDGE.x1;else if(nx>EDGE.x1&&vx>0)wx=EDGE.x0;
-  if(ny<EDGE.y0&&vy<0)wy=EDGE.y1;else if(ny>EDGE.y1&&vy>0)wy=EDGE.y0;
+  var sp=(player.fly?320:200)*(caf>0?1.400:1)*(auto?1.500:1)*dt,moved=false,nx=player.x+vx*sp,ny=player.y+vy*sp,wx=null,wy=null;
+  /* off one edge of the desk, back in on the opposite side: only in flight. On foot, and in a jump, the edge is the edge. */
+  if(player.fly){
+    if(nx<EDGE.x0&&vx<0)wx=EDGE.x1;else if(nx>EDGE.x1&&vx>0)wx=EDGE.x0;
+    if(ny<EDGE.y0&&vy<0)wy=EDGE.y1;else if(ny>EDGE.y1&&vy>0)wy=EDGE.y0;
+  }
   if(wx!==null||wy!==null){wrapTo(wx===null?player.x:wx,wy===null?player.y:wy);moved=true;}
   else{
     if(passable(nx,player.y)){player.x=nx;moved=true;}
@@ -1355,13 +1617,24 @@ var ACTS=[
   {id:'bell',x:6.500*T,y:1.500*T,r:62,label:'Ring'},
   {id:'mouse',x:20.500*T,y:5*T,r:62,label:'Click'},
   {id:'ramp',x:21.500*T,y:11*T,r:94,label:'Push'},
-  {id:'cookie',x:21.200*T,y:7.200*T,r:38,label:'Eat'}
+  {id:'cookie',x:21.200*T,y:7.200*T,r:38,label:'Eat'},
+  {id:'inka',x:8.500*T,y:7.500*T,r:58,label:'Fact',pill:'E: ask Inka for a fact'},
+  {id:'clock',x:12*T,y:9*T,r:86,label:'Ring',py:62},
+  {id:'deskphone',x:3.500*T,y:3*T,r:96,label:'Ring',py:62},
+  {id:'mobile',x:9*T,y:2.500*T,r:96,label:'Ring',py:84},
+  {id:'sharpener',x:SHARP_HOME,y:SHARP_Y,r:64,label:'Push',pill:'E: push'},
+  {id:'portal',x:PORTAL.x,y:PORTAL.y,r:50,label:'Go',py:46},
+  {id:'llama',x:0,y:0,r:36,label:'Pet',pill:'E: pet '+LLAMA.name,py:42}
 ];
+var SHARP_ACT=ACTS[ACTS.length-3],LLAMA_ACT=ACTS[ACTS.length-1];
 function findAct(){
   if(player.z>3||player.fly)return null;
   var best=null,bd=1e9;
   ACTS.forEach(function(a){
     if(a.id==='cookie'&&bites>=3)return;
+    if(a.id==='clock'&&isActive('breach'))return;
+    if((a.id==='deskphone'||a.id==='mobile')&&level==='ai')return;
+    if(a.id==='sharpener'&&(pencil<=0||dropT>0||roll))return;
     var d=Math.hypot(player.x-a.x,player.y-a.y);if(d<a.r&&d/a.r<bd){bd=d/a.r;best=a;}
   });
   return best;
@@ -1377,6 +1650,294 @@ function ringBell(){
   if(rings===1)say('Ding. Nobody is coming. They are all far too large to hear it.');
   else if(rings===4)say('Service! No? Worth a try.');
   else if(rings===8)say('The bell has asked me to ask you to stop.');
+}
+function ringSpot(x,y){if(!reduceMotion)for(var i=0;i<3;i++)parts.push({k:'ring',x:x,y:y,vx:0,vy:0,life:.9,max:.9,size:0,delay:i*.12});}
+function ringClock(){
+  bikes++;clockT=.8;sfx.bike();ringSpot(12*T,9*T);
+  if(bikes===1)say(RING_QUIPS.clock[0]);else if(bikes===4)say(RING_QUIPS.clock[1]);
+}
+function ringPhone(){
+  phoneRings++;phoneT=1.200;sfx.phone();ringSpot(3.500*T,3*T);
+  if(phoneRings===1)say(RING_QUIPS.deskphone[0]);else if(phoneRings===4)say(RING_QUIPS.deskphone[1]);
+}
+function ringMobile(){
+  mobRings++;sfx.mobile();ringSpot(9*T,2.500*T);
+  if(mobRings===1)say(RING_QUIPS.mobile[0]);else if(mobRings===4)say(RING_QUIPS.mobile[1]);
+}
+/* Inka's facts: one line from the rule or the figures of a situation that is waiting. Asked for on the desk (E next to her),
+   by tapping her in the footer, and once per situation in place of a reminder. */
+function inkaFact(){
+  if(state!=='play'||paused)return '';
+  var ids=active.map(function(a){return a.id;});if(visitor)ids.push(visitor.id);
+  ids=ids.filter(function(id){return SITS[id]&&SITS[id].fact;});
+  if(!ids.length){var t=FACT_NONE[log.length?1:0];say(t);return t;}
+  var id=ids[factN++%ids.length],f='Fact: '+SITS[id].fact;
+  active.forEach(function(a){if(a.id===id)a.fact=true;});
+  say(f,true);return f;
+}
+/* The pencil and its sharpener. Pushed, the sharpener slides onto the point; held, it eats the pencil, down to the eraser. */
+function pencilEnd(){return 15*T+62+124*pencil;}
+function pencilSolid(){var end=pencilEnd();for(var c=15;c<19;c++)solid[8*COLS+c]=(c*T+14<end)?1:0;}
+function pushSharp(){
+  if(sharp.on||pencil<=0||dropT>0||roll)return;
+  sharp.on=true;sfx.wrap();SHARP_ACT.label='Sharpen';SHARP_ACT.pill='Hold E: sharpen';
+  if(!sharpSaid){sharpSaid=1;say(SHARP_QUIPS.push);}
+}
+/* A pencil left below half its length is replaced: the stub rolls off the bottom of the desk and a new pencil drops
+   into its place. SWAP_AFTER seconds without sharpening, less once nothing but the eraser is left. */
+var SWAP_AFTER=12,DROP=.5;
+function onPencilSpot(){return player.x>15*T-13&&player.x<19*T+13&&player.y>8*T-13&&player.y<9*T+13;}
+function startSwap(){
+  roll={len:pencil,y:0,vy:50};sharp.on=false;sharpHold=false;SHARP_ACT.label='Push';SHARP_ACT.pill='E: push';
+  pencil=1;dropT=DROP+.35;idleSharp=0;sfx.wrap();
+  for(var c=15;c<19;c++)solid[8*COLS+c]=0; /* nothing lies there until the new one lands */
+}
+function stepSharp(dt){
+  var busy=dropT>0||!!roll,tx=sharp.on?pencilEnd()+8:SHARP_HOME,dx=tx-sharp.x;
+  if(dx){var st=Math.min(Math.abs(dx),420*dt);sharp.x+=dx<0?-st:st;}
+  SHARP_ACT.x=sharp.x;
+  /* once the grinding has started it goes on for as long as E is held, without having to follow the sharpener along the pencil */
+  if(busy||!actHeld||!sharp.on||pencil<=0||Math.hypot(player.x-sharp.x,player.y-SHARP_Y)>230)sharpHold=false;
+  if(sharpHold)nearAct=SHARP_ACT;
+  if(!busy&&!sharp.on&&pencil>0&&player.z<6&&!player.fly&&player.moving&&Math.abs(player.x-sharp.x)<27&&Math.abs(player.y-SHARP_Y)<23)pushSharp();
+  if(grindT>0)grindT-=dt;
+  if(bounceT>0){
+    bounceT=Math.max(0,bounceT-dt);var bi=bounceNow()[2];
+    if(bi!==bounceI){bounceI=bi;sfx.clink(bi<0?BOUNCE.length:bi);} /* every touch of the desk is a clink, each one quieter */
+  }
+  if(!busy&&actHeld&&sharp.on&&pencil>0&&nearAct===SHARP_ACT&&Math.abs(dx)<3){
+    sharpHold=true;idleSharp=0;pencil=Math.max(0,pencil-dt/6);pencilSolid();
+    /* the player pushes: a place right behind the sharpener, which is never on a tile the pencil still covers */
+    var gx=sharp.x+44,mx=gx-player.x,my=SHARP_Y-player.y,md=Math.hypot(mx,my),ms=Math.min(md,330*dt);
+    if(md>.5){player.x+=mx/md*ms;player.y+=my/md*ms;}
+    player.face=Math.PI;player.moving=true;player.step+=dt*9;target=null;path=null;
+    if(grindT<=0){
+      grindT=.085;sfx.grind();
+      if(!reduceMotion)parts.push({k:'conf',x:sharp.x+8,y:SHARP_Y,vx:30+Math.random()*90,vy:-90+Math.random()*150,life:.7,max:.7,size:5,col:Math.random()<.5?'#f2b632':'#f3d9b0',rot:Math.random()*6,vr:10});
+    }
+    if(pencil<.5&&sharpSaid<2){sharpSaid=2;say(SHARP_QUIPS.half);}
+    if(pencil<=0){sharp.on=false;SHARP_ACT.label='Push';SHARP_ACT.pill='E: push';sfx.good();say(SHARP_QUIPS.gone);idleSharp=SWAP_AFTER-4;}
+  }else if(!busy&&pencil<.5){
+    idleSharp+=dt;
+    if(idleSharp>=SWAP_AFTER&&(!onPencilSpot()||idleSharp>=SWAP_AFTER+6))startSwap(); /* somebody standing where the new pencil goes is given six more seconds, then hopped off */
+  }
+  if(roll){roll.vy+=520*dt;roll.y+=roll.vy*dt;if(8*T+roll.y>H+70)roll=null;}
+  if(dropT>0){
+    dropT-=dt;
+    if(dropT<=0){
+      dropT=0;bounceT=reduceMotion?0:BOUNCE_ALL;bounceI=0;sharpSaid=1;pencilSolid();sfx.thud();sfx.clink(0);shake=Math.max(shake,3);say(SHARP_QUIPS.back);
+      if(!reduceMotion)for(var i=0;i<9;i++)parts.push({k:'dust',x:15*T+10+i*21,y:8*T+38,vx:(Math.random()-.5)*50,vy:8+Math.random()*14,life:.45,max:.45,size:5});
+      if(onPencilSpot()&&player.z<8){player.z=10;player.vz=170;} /* somebody walked under it: a hop, and the landing slides them off */
+      llamaOffSolid();
+    }
+  }
+}
+/* ---------- Anon, the llama. It follows the player along the free tiles, hops when the player jumps, looks at the
+   player when both stand still, and can be petted (E next to it). Every second pet it has a hint for something that
+   is waiting, or a fact; now and then it says a fact by itself. Its lines appear in the footer beside its own face. ---------- */
+var trail=[],TRAIL_LIFE=.55; /* where the player has just been, for the ribbon behind them */
+var LS=.8; /* the llama's size: 1 is as drawn, about as tall as the player's label */
+function llamaSay(text){sfx.mlem();say(text,true,'llama');}
+function nextLlamaFact(){var f=LLAMA.facts[level]||LLAMA.facts.privacy;return f[llama.factN++%f.length];}
+function llamaOffSolid(){
+  var c=Math.floor(llama.x/T),r=Math.floor(llama.y/T);
+  if(freeTile(c,r))return;
+  var nf=nearestFree(c,r);if(nf){llama.x=(nf[0]+.5)*T;llama.y=(nf[1]+.5)*T;llama.pts=[];llama.vz=170;llama.z=1;}
+}
+function petLlama(){
+  var L=llama,PT=petOf();L.pets++;L.pet=1.300;L.pts=[];if(level==='ai')sfx.boop();else sfx.hum();
+  if(!reduceMotion)for(var i=0;i<4;i++)parts.push({k:'heart',x:L.x+(Math.random()-.5)*22,y:L.y-34*LS,vx:(Math.random()-.5)*28,vy:-32-Math.random()*22,life:1.200,max:1.200,size:7+Math.random()*3,delay:i*.1,col:level==='ai'?'#5ad1c5':'#ef6a4c'});
+  if(L.pets%2){say(PT.pet[Math.floor(L.pets/2)%PT.pet.length],false,'llama');return;}
+  var ids=active.map(function(a){return a.id;}).filter(function(id){return SITS[id]&&SITS[id].hint;});
+  if(ids.length){var id=ids[L.hintN++%ids.length];say(LLAMA.about.replace('{what}',SITS[id].title)+' '+SITS[id].hint,true,'llama');}
+  else say(nextLlamaFact(),true,'llama');
+}
+function stepLlama(dt){
+  var L=llama,dx=player.x-L.x,dy=player.y-L.y,d=Math.hypot(dx,dy),FOLLOW=48;
+  if(L.pet>0)L.pet=Math.max(0,L.pet-dt);
+  if(L.talk>0)L.talk=Math.max(0,L.talk-dt);
+  if(L.hopT>0){L.hopT-=dt;if(L.hopT<=0&&L.z<=0){L.vz=200;L.z=1;}}
+  if(L.z>0){L.vz-=900*dt;L.z+=L.vz*dt;if(L.z<=0){L.z=0;L.vz=0;}}
+  llamaOffSolid();
+  L.moving=false;
+  if(L.pet<=0&&d>FOLLOW){
+    L.rt-=dt;
+    if(L.rt<=0||!L.pts.length){L.rt=.4;var r=routeFrom(L.x,L.y,player.x,player.y);L.pts=r?r.pts:[];}
+    var sp=(d>300?340:d>130?250:185)*dt;
+    while(sp>0&&L.pts.length){
+      var p=L.pts[0],px=p.x-L.x,py=p.y-L.y,pd=Math.hypot(px,py);
+      if(pd<=sp){L.x=p.x;L.y=p.y;sp-=pd;L.pts.shift();}
+      else{L.x+=px/pd*sp;L.y+=py/pd*sp;sp=0;}
+      if(Math.abs(px)>.5)L.dir=px>0?1:-1;
+      L.moving=true;
+      if(Math.hypot(player.x-L.x,player.y-L.y)<=FOLLOW-4){L.pts=[];break;}
+    }
+    if(L.moving)L.step+=dt*13;
+  }else if(Math.abs(dx)>6)L.dir=dx>0?1:-1; /* standing: it looks at you */
+  LLAMA_ACT.x=L.x;LLAMA_ACT.y=L.y;LLAMA_ACT.pill='E: pet '+petOf().name;
+  if(state!=='play'||toastT>0)return;
+  if(!L.hi&&playT>9){L.hi=true;llamaSay(petOf().hello);return;}
+  L.factT-=dt;if(L.factT<=0){L.factT=55+Math.random()*30;llamaSay(nextLlamaFact());}
+}
+/* The ribbon behind the player: three thin stripes in the colours of the place (teal, mustard and coral on the desk; teal,
+   blue and violet in the AI office; one green line in the data world). It is as long as the last half second of the way
+   and fades from the far end. Nothing is drawn with reduced motion. */
+function stepTrail(){
+  var y=player.y-player.z*.9,n=trail.length,l=n?trail[n-1]:null;
+  if(l&&Math.hypot(player.x-l.x,y-l.y)>90){trail.length=0;l=null;} /* came back in on the other side of the desk */
+  if(!l||Math.hypot(player.x-l.x,y-l.y)>4)trail.push({x:player.x,y:y,t:tAnim});
+  while(trail.length&&tAnim-trail[0].t>TRAIL_LIFE)trail.shift();
+}
+function drawTrail(){
+  if(reduceMotion||trail.length<2)return;
+  var cols=MODE==='data'?['#b6ff5a']:AI?[AC.teal,AC.blue,AC.vio]:['#2fa7a0','#f2b632','#ef6a4c'],w=MODE==='data'?2:3.200,i,k;
+  ctx.lineCap='round';
+  for(i=1;i<trail.length;i++){
+    var a=trail[i-1],b=trail[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d,f=1-(tAnim-b.t)/TRAIL_LIFE;
+    if(f<=0)continue;
+    ctx.globalAlpha=(AI?.6:.85)*f*f;ctx.lineWidth=w*(.45+.55*f);
+    for(k=0;k<cols.length;k++){
+      var o=(k-(cols.length-1)/2)*w*.95*(.5+.5*f);
+      ctx.strokeStyle=cols[k];ctx.beginPath();ctx.moveTo(a.x+nx*o,a.y+ny*o);ctx.lineTo(b.x+nx*o,b.y+ny*o);ctx.stroke();
+    }
+  }
+  ctx.globalAlpha=1;
+}
+function drawPair(){if(llama.y<=player.y){drawLlama();drawPlayer();}else{drawPlayer();drawLlama();}} /* whoever stands further back is drawn first */
+function llamaParts(L,walk,happy,o){
+  var i;
+  function legs(xs,ph){xs.forEach(function(lx,k){var up=walk?Math.max(0,Math.sin(L.step+ph+k*Math.PI))*3:0;ctx.fillStyle='#ecd9b4';ctx.strokeStyle=o;ctx.lineWidth=1.800;R(lx-1.900,-9,3.800,9-up,1.600)();ctx.fill();ctx.stroke();ctx.fillStyle='#8a6a4a';R(lx-1.900,-2.600-up,3.800,2.600,1.200)();ctx.fill();});}
+  legs([-6.500,6.500],Math.PI/2);
+  var wool=[[-7.500,-15,7.200],[-.5,-17,7.800],[6,-15,6.800],[-3,-12,7.200],[4,-12,6.300]];
+  ctx.fillStyle=o;ctx.beginPath();ctx.arc(-14,-17,5.200,0,7);ctx.fill();
+  for(i=0;i<wool.length;i++){ctx.beginPath();ctx.arc(wool[i][0],wool[i][1],wool[i][2]+2,0,7);ctx.fill();}
+  ctx.strokeStyle=o;ctx.lineWidth=10.500;ctx.beginPath();ctx.moveTo(7,-17);ctx.lineTo(10,-31);ctx.stroke();
+  ctx.fillStyle='#fff7e6';ctx.beginPath();ctx.arc(-14,-17,3.200,0,7);ctx.fill();
+  for(i=0;i<wool.length;i++){ctx.beginPath();ctx.arc(wool[i][0],wool[i][1],wool[i][2],0,7);ctx.fill();}
+  ctx.strokeStyle='#fff7e6';ctx.lineWidth=6.500;ctx.beginPath();ctx.moveTo(7,-17);ctx.lineTo(10,-31);ctx.stroke();
+  /* the blanket */
+  ctx.fillStyle='#ef6a4c';ctx.strokeStyle=o;ctx.lineWidth=1.600;R(-7.500,-23.500,11,9.500,2.500)();ctx.fill();
+  ctx.fillStyle='#f2b632';ctx.fillRect(-4.500,-23.500,1.800,9.500);ctx.fillStyle='#2fa7a0';ctx.fillRect(-.9,-23.500,1.800,9.500);R(-7.500,-23.500,11,9.500,2.500)();ctx.stroke();
+  legs([-3,3.500],0);
+  /* ears, head, muzzle */
+  var ear=reduceMotion?0:Math.sin(tAnim*2.300)*.5+(happy?-1:0);
+  ctx.fillStyle='#f3dcb4';ctx.strokeStyle=o;ctx.lineWidth=1.800;
+  P([7.500,-36,6.500+ear,-43,10.500,-38.500])();ctx.fill();ctx.stroke();P([11,-37.500,12.500+ear,-44,14,-37])();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#fff7e6';ctx.lineWidth=2;ctx.beginPath();ctx.arc(10.500,-33.500,5.400,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#f3dcb4';ctx.lineWidth=1.700;ctx.beginPath();ctx.ellipse(15.200,-31.800,4.300,3.300,0,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#fff7e6';ctx.beginPath();ctx.arc(8.800,-37.300,2.900,0,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(10.200,-35.300,3,0,7);ctx.fill();
+  if(happy){ctx.strokeStyle=o;ctx.lineWidth=1.500;ctx.beginPath();ctx.arc(11.800,-33.300,1.700,Math.PI*1.100,Math.PI*1.900);ctx.stroke();}
+  else{ctx.fillStyle=o;ctx.beginPath();ctx.arc(11.800,-33.800,1.350,0,7);ctx.fill();}
+  ctx.fillStyle='rgba(255,158,194,.6)';ctx.beginPath();ctx.arc(12.800,-30.600,1.700,0,7);ctx.fill();
+  ctx.strokeStyle=o;ctx.lineWidth=1.200;ctx.beginPath();ctx.moveTo(17.600,-32.200);ctx.lineTo(18.300,-31);ctx.moveTo(16.400,-29.800);ctx.quadraticCurveTo(17.600,-29.200,18.400,-30);ctx.stroke();
+}
+/* The electric sheep of the AI office, drawn to be liked: a round body of soft wool, a big head, an eye with a light in it
+   and a blush, short legs. What makes it electric is what it wears and what it ends in: a headset with a lit ear cup and a
+   microphone, a visor pushed up on the forehead, a plug for a tail. A figure of the game's own. */
+function sheepParts(L,walk,happy){
+  var o='#0b1120',wc='#eef2fb',i,t=reduceMotion?0:tAnim;
+  function legs(xs,ph){xs.forEach(function(lx,k){var up=walk?Math.max(0,Math.sin(L.step+ph+k*Math.PI))*2.600:0;
+    ctx.fillStyle='#3d4a78';ctx.strokeStyle=o;ctx.lineWidth=1.700;R(lx-2.400,-7.500,4.800,7.500-up,2)();ctx.fill();ctx.stroke();});}
+  function fluff(list,col,grow){ctx.fillStyle=col;for(var k=0;k<list.length;k++){ctx.beginPath();ctx.arc(list[k][0],list[k][1],list[k][2]+grow,0,7);ctx.fill();}}
+  legs([-7,4],Math.PI/2);
+  ctx.strokeStyle=o;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-13,-13);ctx.lineTo(-17,-14.500);ctx.stroke();
+  ctx.fillStyle='#f1bf6b';ctx.lineWidth=1.400;R(-21,-17,4.500,5,1.200)();ctx.fill();ctx.stroke();
+  var wool=[[-9,-12.500,6.300],[-4.500,-16.500,6.800],[2,-16.500,6.600],[6.500,-12.500,5.800],[-5,-9.300,6],[1.500,-9,6.300]];
+  fluff(wool,o,1.900);fluff(wool,wc,0);
+  legs([-3.500,1.500],0);
+  /* the head: as big as the body, a little forward */
+  var hx=11.500,hy=-21;
+  ctx.fillStyle='#f6dfc0';ctx.strokeStyle=o;ctx.lineWidth=1.600;P([hx-6.500,hy-1,hx-11.500,hy+2.500,hx-6,hy+3.500])();ctx.fill();ctx.stroke(); /* the ear */
+  ctx.lineWidth=2;ctx.beginPath();ctx.arc(hx,hy,8.300,0,7);ctx.fill();ctx.stroke();
+  var cap=[[hx-5.500,hy-6,4.600],[hx-.5,hy-8,5],[hx+4.500,hy-6.300,4.200]];
+  fluff(cap,o,1.700);fluff(cap,wc,0);
+  /* the headset: a band over the wool, an ear cup with a light in it, a microphone */
+  ctx.strokeStyle=o;ctx.lineWidth=4.400;ctx.lineCap='round';ctx.beginPath();ctx.arc(hx-1,hy,11.200,Math.PI*1.070,Math.PI*1.640);ctx.stroke();
+  ctx.strokeStyle='#5b6fb5';ctx.lineWidth=2.200;ctx.beginPath();ctx.arc(hx-1,hy,11.200,Math.PI*1.070,Math.PI*1.640);ctx.stroke();
+  ctx.strokeStyle=o;ctx.lineWidth=1.500;ctx.beginPath();ctx.moveTo(hx-3.500,hy+4.500);ctx.quadraticCurveTo(hx+1,hy+8.500,hx+6,hy+6.300);ctx.stroke();
+  ctx.fillStyle=o;ctx.beginPath();ctx.arc(hx+6.300,hy+6.200,1.500,0,7);ctx.fill();
+  ctx.fillStyle='#5ad1c5';ctx.strokeStyle=o;ctx.lineWidth=1.700;ctx.beginPath();ctx.ellipse(hx-4.300,hy+.5,3.600,4.600,0,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle=(reduceMotion||Math.sin(t*3.500)>-.3)?'#eafffb':'#2f8f86';ctx.beginPath();ctx.arc(hx-4.300,hy+.5,1.300,0,7);ctx.fill();
+  /* the visor, pushed up */
+  ctx.save();ctx.translate(hx+3.500,hy-5.200);ctx.rotate(-.16);ctx.fillStyle='#7ee7dd';ctx.strokeStyle=o;ctx.lineWidth=1.500;R(-5,-2.100,10,4.200,2.100)();ctx.fill();ctx.stroke();
+  ctx.strokeStyle='#eafffb';ctx.lineWidth=1.100;ctx.beginPath();ctx.moveTo(-2.800,-.6);ctx.lineTo(.6,-.6);ctx.stroke();ctx.restore();
+  /* the face */
+  ctx.fillStyle='rgba(255,140,170,.65)';ctx.beginPath();ctx.ellipse(hx+1.800,hy+3.600,2.100,1.500,0,0,7);ctx.fill();
+  if(happy){ctx.strokeStyle=o;ctx.lineWidth=1.600;ctx.beginPath();ctx.arc(hx+3.700,hy+.6,1.900,Math.PI*1.100,Math.PI*1.900);ctx.stroke();}
+  else{ctx.fillStyle=o;ctx.beginPath();ctx.arc(hx+3.700,hy+.2,1.900,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(hx+4.300,hy-.5,.7,0,7);ctx.fill();}
+  ctx.strokeStyle=o;ctx.lineWidth=1.200;ctx.beginPath();ctx.arc(hx+6,hy+2.600,1.700,Math.PI*.15,Math.PI*.85);ctx.stroke();
+}
+function drawLlama(){
+  var L=llama,x=L.x,y=L.y-L.z*.9,happy=L.pet>0,o=OUT,i;
+  if(MODE==='data'){ctx.strokeStyle='#ffe66b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-8,9,0,7);ctx.stroke();ctx.globalAlpha=.25;ctx.lineWidth=7;ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle='#ffe66b';ctx.beginPath();ctx.arc(x,y-8,3.500,0,7);ctx.fill();return;}
+  var sh=Math.max(.5,1-L.z/90),walk=L.moving&&!reduceMotion,bob=walk?Math.abs(Math.sin(L.step))*1.600:0,wig=happy&&!reduceMotion?Math.sin(tAnim*24)*.09:0;
+  ctx.fillStyle='rgba(70,35,10,'+(.26*sh).toFixed(3)+')';ctx.beginPath();ctx.ellipse(x+1,L.y+1,14*sh*LS,5*sh*LS,0,0,7);ctx.fill();
+  ctx.save();ctx.translate(x,y-bob);ctx.scale(L.dir*LS,LS);ctx.rotate(wig);
+  ctx.lineJoin='round';ctx.lineCap='round';
+  if(level==='ai')sheepParts(L,walk,happy);else llamaParts(L,walk,happy,o);
+  ctx.restore();
+  if(L.talk>0){ /* it is saying something: a small bubble over its head */
+    var bx=x+L.dir*6*LS,by=y-(level==='ai'?49:52)*LS-bob,t3=reduceMotion?1:tAnim*5;
+    ctx.fillStyle=AI?'#1b2743':'#fff';ctx.strokeStyle=o===OUT&&AI?'#5ad1c5':o;ctx.lineWidth=2;R(bx-11,by-7,22,13,6.500)();ctx.fill();ctx.stroke();
+    ctx.fillStyle=AI?'#5ad1c5':o;for(i=0;i<3;i++){ctx.globalAlpha=reduceMotion?1:.35+.65*Math.max(0,Math.sin(t3-i*.9));ctx.beginPath();ctx.arc(bx-5+i*5,by-.5,1.500,0,7);ctx.fill();}ctx.globalAlpha=1;
+  }
+}
+/* The Next button (and N): for whoever would sooner decide than walk. The player takes off and flies straight to the next
+   situation that is waiting, lands on it, and its card opens. A press while one was put off goes on to the one after it.
+   An arrow key, a tap on the desk or Space takes the flight back. The flight costs no flying time. */
+function nextStop(){
+  var ids=active.filter(function(a){return !(a.id==='inspect'&&env&&!env.landed);}).map(function(a){return a.id;});
+  if(visitor&&visitor.state!=='leaving')ids.push(visitor.id);
+  if(!ids.length)return null;
+  return ids[(ids.indexOf(autoLast)+1)%ids.length];
+}
+function goNext(){
+  if(state!=='play'||paused)return;
+  var id=nextStop();
+  if(!id){say(NEXT_NONE[queue.length?0:1]);return;}
+  auto={id:id};autoLast=id;sfx.flip();
+  if(player.z<=.5)player.z=1;
+  player.vz=0;player.drift=false;player.fly=true;
+}
+function stepAuto(){
+  if(!auto)return;
+  if(state!=='play'||keys.l||keys.r||keys.u||keys.d){auto=null;return;}
+  var p=null,a=null;
+  if(visitor&&visitor.id===auto.id&&visitor.state!=='leaving')p={x:visitor.x,y:visitor.y+28,r:16};
+  else if((a=isActive(auto.id))){var s=SITS[auto.id];p={x:(s.at[0]+.5)*T,y:(s.at[1]+.5)*T,r:9};}
+  if(!p){auto=null;player.fly=false;player.vz=0;return;} /* somebody else got there first, or it is gone */
+  if(Math.hypot(p.x-player.x,p.y-player.y)<=p.r){ /* there: come down, and the card opens as it does for anyone who walks up */
+    if(a)a.away=true;else visitor.away=true;
+    auto=null;target=null;player.fly=false;player.vz=0;sfx.flop();return;
+  }
+  target={x:p.x,y:p.y};player.fly=true;if(player.fuel<.6)player.fuel=.6;
+}
+/* The portal: a round door on the left edge, on the desk and in the AI office. E on it takes the player to the
+   other place. The day that is left waits there as it is and is picked up again on the way back. */
+function petOf(){return level==='ai'?LLAMA.sheep:LLAMA;} /* the llama of the desk is an electric sheep in the AI office */
+function usePortal(){
+  if(state!=='play'||paused)return;
+  var from=level,to=from==='ai'?'privacy':'ai',cur=saveGame();
+  if(cur){delete cur.other;stash[from]=cur;}
+  hush();sfx.flip();
+  var s=stash[to];
+  if(s){delete stash[to];resume(s,true);}else start(to,true);
+  if(state!=='play')return; /* the day on the other side had ended: its last card is up */
+  player.x=PORTAL.x+6;player.y=PORTAL.y+52;player.face=Math.PI/2;player.z=0;player.vz=0;player.fly=false;target=null;path=null;
+  llama.x=player.x+40;llama.y=player.y+8;llama.pts=[];llama.dir=-1;trail=[];view.init=false;
+  ringSpot(PORTAL.x,PORTAL.y);say(LLAMA.portal[to],true);saveGame();
+}
+function drawPortal(){
+  var x=PORTAL.x,y=PORTAL.y,t=reduceMotion?.6:tAnim,toAI=level!=='ai',i;
+  if(MODE==='data'){NEON='#b6ff5a';S(C(x,y,29),'#fff',{flat:1});S(C(x,y,17),'#fff',{flat:1});return;}
+  if(AI)G(C(x,y,32),AC.amber);else S(C(x,y,32),'#5b6fb5',{sh:2});
+  var g=ctx.createRadialGradient(x,y,2,x,y,26);
+  if(toAI){g.addColorStop(0,'#2a3a6b');g.addColorStop(1,'#0b1120');}else{g.addColorStop(0,'#fff4dc');g.addColorStop(1,'#d9a066');}
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,26,0,7);ctx.fill();
+  var cols=toAI?['#5ad1c5','#7ea6ff','#a593ff']:['#ef6a4c','#f2b632','#2fa7a0'];
+  ctx.lineCap='round';ctx.lineWidth=3.200;
+  for(i=0;i<3;i++){var a0=t*(1.700-i*.4)+i*2.100;ctx.strokeStyle=cols[i];ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(x,y,8+i*6.500,a0,a0+Math.PI*1.150);ctx.stroke();}
+  ctx.globalAlpha=1;ctx.strokeStyle=AI?AC.amber:OUT;ctx.lineWidth=AI?1.600:2.500;ctx.beginPath();ctx.arc(x,y,26,0,7);ctx.stroke();
 }
 function clickMouse(){
   clicks++;mouseT=.22;sfx.click();
@@ -1398,7 +1959,9 @@ function doAct(){
   if(state!=='play'||paused)return;
   var a=findAct();if(!a)return;
   if(a.id==='mug')drink();else if(a.id==='bell')ringBell();else if(a.id==='mouse')clickMouse();
-  else if(a.id==='ramp')pushPlanes();else if(a.id==='cookie')eatCookie();else openNpc(a.id);
+  else if(a.id==='ramp')pushPlanes();else if(a.id==='cookie')eatCookie();else if(a.id==='inka')inkaFact();
+  else if(a.id==='clock')ringClock();else if(a.id==='deskphone')ringPhone();else if(a.id==='mobile')ringMobile();
+  else if(a.id==='sharpener')pushSharp();else if(a.id==='llama')petLlama();else if(a.id==='portal')usePortal();else openNpc(a.id);
 }
 /* Paper clips can be kicked around: they slide, spin and bounce off the big objects. */
 function stepClips(dt){
@@ -1458,10 +2021,10 @@ function keyClicks(){
   if(k!==lastKey){lastKey=k;if(k>=0)sfx.key(k);}
 }
 function update(dt){
-  playT+=dt;move(dt);keyClicks();
+  playT+=dt;move(dt);stepTrail();keyClicks();
   if(caf>0){caf-=dt;if(!reduceMotion&&Math.random()<dt*9)parts.push({k:'conf',x:player.x+(Math.random()-.5)*22,y:player.y-player.z*.9-12,vx:(Math.random()-.5)*40,vy:-50,life:.5,max:.5,size:3,col:'#f2b632',rot:0,vr:8});}
   if(coffee<5){refillT+=dt;if(refillT>30){coffee=5;refillT=0;}}
-  nearAct=findAct();stepClips(dt);stepVisitor(dt);
+  stepLlama(dt);nearAct=findAct();stepSharp(dt);stepClips(dt);stepVisitor(dt);
   if(state!=='play')return;
   if(planesT>0)planesT-=dt;
   if(cookieT>0){cookieT-=dt;if(cookieT<=0)bites=0;}
@@ -1495,7 +2058,9 @@ function update(dt){
     }
   }else if(active.length){ /* no timer: Inka only reminds, gently and rarely */
     var w=active[0];w.wait=(w.wait||0)+dt;
-    if(w.wait>=(w.nudge||35)){w.nudge=(w.nudge||35)+50;say(active.some(function(q){return q.id==='breach';})?'The alarm clock is the one thing on this desk that will not wait.':NUDGES[Math.floor(w.wait/50)%NUDGES.length]);}
+    if(w.wait>=(w.nudge||35)){w.nudge=(w.nudge||35)+50;if(active.some(function(q){return q.id==='breach';}))say('The alarm clock is the one thing on this desk that will not wait.');
+      else if(SITS[w.id].fact&&!w.fact){w.fact=true;say('Fact: '+SITS[w.id].fact,true);}
+      else say(NUDGES[Math.floor(w.wait/50)%NUDGES.length]);}
   }
 }
 function paintChips(){
@@ -1724,7 +2289,7 @@ function drawIntercom(){
   S(R(x+4,y+4,136,88,16),'#4f5d8a');
   S(R(x+12,y+12,36,72,16),'#7384bd',{sh:3});
   for(var i=0;i<9;i++)S(C(x+70+(i%3)*20,y+28+Math.floor(i/3)*20,6),'#fff4dc',{flat:1,lw:2,deskOnly:i>5});
-  var blink=on&&(reduceMotion||Math.sin(tAnim*10)>0);
+  var blink=(on&&(reduceMotion||Math.sin(tAnim*10)>0))||(phoneT>0&&(reduceMotion||Math.sin(tAnim*30)>0));
   S(C(x+126,y+18,7),blink?'#ef6a4c':'#6d3b33',{flat:1,lw:2});
   if(blink&&MODE==='desk'){ctx.fillStyle='rgba(239,106,76,.3)';ctx.beginPath();ctx.arc(x+126,y+18,15,0,7);ctx.fill();}
 }
@@ -1843,7 +2408,7 @@ function drawInka(){
 }
 function drawClock(){
   neonFor('breach');var cx=12*T,cy=9*T,a=isActive('breach');
-  ctx.save();ctx.translate(cx,cy);if(a&&!reduceMotion)ctx.rotate(Math.sin(tAnim*34)*.07);
+  ctx.save();ctx.translate(cx,cy);if((a||clockT>0)&&!reduceMotion)ctx.rotate(Math.sin(tAnim*34)*.07);
   S(C(-27,-30,14),'#f2b632');S(C(27,-30,14),'#f2b632');
   S(C(0,0,42),a?'#e02b2b':'#ef6a4c');S(C(0,0,32),'#fffaf0',{flat:1,lw:2.500});
   var f=a?(TIMED?Math.max(0,a.left/a.limit):1-((tAnim*.12)%1)):.82,ang=-Math.PI/2+(1-f)*Math.PI*2;
@@ -1855,10 +2420,41 @@ function drawClock(){
   }else if(a){txt(TIMED?Math.ceil(f*72)+'h':'72h',0,1,18,'#fff');}
   ctx.restore();
 }
+function pencilShape(x,y,len,turn){ /* turn: how far it has rolled, for the line that travels over the wood */
+  var bx=x+30+124*len; /* bx: where the wood ends and the point begins */
+  if(len>.02)S(R(x+22,y+13,bx-x-22,22,3),'#f2b632');
+  if(turn&&len>.05&&MODE==='desk'&&!HOLO){ctx.fillStyle='rgba(59,36,24,.2)';ctx.fillRect(x+31,y+14+((turn*.45)%19),bx-x-33,3);}
+  S(R(x+4,y+13,18,22,6),'#ff9ec2');S(R(x+20,y+13,10,22,1),'#8f9aa3',{flat:1,lw:2,deskOnly:1});
+  S(P([bx,y+13,bx+32,y+24,bx,y+35]),'#f3d9b0');S(P([bx+22,y+20.500,bx+32,y+24,bx+22,y+27.500]),'#2b2540',{flat:1,noline:1,deskOnly:1});
+}
+var BOUNCE=[[.2,13,.05],[.16,7,-.034],[.12,3.500,.02],[.08,1.500,-.01]],BOUNCE_ALL=.56; /* seconds, height, tilt of each bounce */
+function bounceNow(){ /* height, tilt and number of the bounce the landed pencil is in */
+  if(bounceT<=0)return [0,0,-1];
+  var t=BOUNCE_ALL-bounceT;
+  for(var i=0;i<BOUNCE.length;i++){var b=BOUNCE[i];if(t<b[0]){var u=t/b[0];return [b[1]*4*u*(1-u),b[2]*Math.sin(Math.PI*u),i];}t-=b[0];}
+  return [0,0,-1];
+}
+function dropHeight(){ /* how high the new pencil still is: a fall from rest, then the bounces */
+  if(dropT>0){var u=Math.min(1,dropT/DROP);return 170*(1-(1-u)*(1-u));}
+  return bounceNow()[0];
+}
 function drawPencil(){
-  NEON='#3df2ff';var x=15*T,y=8*T;
-  S(R(x+22,y+13,132,22,3),'#f2b632');S(R(x+4,y+13,18,22,6),'#ff9ec2');S(R(x+20,y+13,10,22,1),'#8f9aa3',{flat:1,lw:2,deskOnly:1});
-  S(P([x+154,y+13,x+186,y+24,x+154,y+35]),'#f3d9b0');S(P([x+176,y+20.500,x+186,y+24,x+176,y+27.500]),'#2b2540',{flat:1,noline:1,deskOnly:1});
+  NEON='#3df2ff';var x=15*T,y=8*T,h=dropHeight();
+  if(roll)pencilShape(x,y+roll.y,roll.len,roll.y+1);
+  if(dropT<=DROP){ /* before that the new pencil is still above the picture */
+    if(h>0&&MODE==='desk'){ctx.fillStyle='rgba(70,35,10,'+(.24*(1-h/175)).toFixed(3)+')';R(x+8,y+24,182,16,8)();ctx.fill();}
+    ctx.save();
+    if(h>0){ctx.translate(x+95,y+24-h);ctx.scale(1+h/420,1+h/420);if(dropT<=0)ctx.rotate(bounceNow()[1]);ctx.translate(-(x+95),-(y+24));}
+    pencilShape(x,y,pencil,0);ctx.restore();
+  }
+  var j=(actHeld&&sharp.on&&grindT>0&&!reduceMotion)?Math.sin(tAnim*70)*1.300:0;
+  ctx.save();ctx.translate(sharp.x,SHARP_Y+j);NEON='#ff4fd8';
+  S(R(-20,-16,40,32,7),'#5b6fb5',{sh:3});
+  S(R(-13,-10,27,20,4),'#8ea0dd',{flat:1,lw:2,deskOnly:1});
+  S(C(-11,0,6.500),'#2b2540',{flat:1,lw:2});
+  S(R(-1,-7,12,4,2),'#eef2fb',{flat:1,lw:1.500,deskOnly:1});
+  S(C(8,5,2.300),'#2b2540',{flat:1,noline:1,deskOnly:1});
+  ctx.restore();
 }
 function drawTablet(){
   neonFor('snoop');var x=3*T,y=10*T,on=isActive('snoop');
@@ -1955,6 +2551,8 @@ function drawParts(){
     if(p.delay>0)return;var f=Math.max(0,p.life/p.max);
     if(p.k==='dust'){if(MODE!=='desk')return;ctx.fillStyle='rgba(255,244,220,'+(f*.6)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.size*(1.600-f),0,7);ctx.fill();}
     else if(p.k==='conf'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=Math.min(1,f*2);ctx.fillStyle=MODE==='desk'?p.col:'#b6ff5a';ctx.fillRect(-p.size/2,-p.size/3,p.size,p.size*.66);ctx.restore();ctx.globalAlpha=1;}
+    else if(p.k==='heart'){if(MODE!=='desk')return;ctx.save();ctx.translate(p.x,p.y);ctx.scale(p.size/8,p.size/8);ctx.globalAlpha=Math.min(1,f*2.200);ctx.fillStyle=p.col||'#ef6a4c';ctx.strokeStyle=OUT;ctx.lineWidth=1.600;
+      ctx.beginPath();ctx.moveTo(0,6);ctx.bezierCurveTo(-11,-2,-6,-10,0,-4);ctx.bezierCurveTo(6,-10,11,-2,0,6);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();ctx.globalAlpha=1;}
     else if(p.k==='ring'){ctx.strokeStyle=MODE==='desk'?'rgba(242,182,50,'+f+')':'rgba(61,242,255,'+f+')';ctx.lineWidth=4*f+1;ctx.beginPath();ctx.arc(p.x,p.y,26+(1-f)*60,0,7);ctx.stroke();}
     else if(p.k==='plane'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.atan2(p.vy,p.vx));NEON='#ff4fd8';S(P([-14,-9,16,0,-14,9,-8,0]),'#fff',{sh:8,lw:2,d:0});ctx.restore();}
   });
@@ -2039,12 +2637,26 @@ function aiCup(){ /* the one warm thing in the room */
   else lamp(cx,cy+4,5,AC.dim,false);
   HOLO=true;drawCookie();
 }
+function stylusShape(x,y,len){
+  var bx=x+30+124*len;
+  G(R(x+4,y+15,bx-x-2,18,9),AC.blue);
+  if(len>.55)bar(x+16,y+22,60,3.500,AC.dim,.6);
+  if(len>.9){bar(x+118,y+18,3,12,AC.teal,.8);bar(x+126,y+18,3,12,AC.teal,.8);}
+  G(P([bx,y+15,bx+32,y+24,bx,y+33]),AC.teal,{flat:1});
+  lamp(bx+30,y+24,2.800,AC.teal,true);
+}
 function aiStylus(){
-  var x=15*T,y=8*T;
-  G(R(x+4,y+15,152,18,9),AC.blue);
-  bar(x+16,y+22,60,3.500,AC.dim,.6);bar(x+118,y+18,3,12,AC.teal,.8);bar(x+126,y+18,3,12,AC.teal,.8);
-  G(P([x+154,y+15,x+186,y+24,x+154,y+33]),AC.teal,{flat:1});
-  lamp(x+184,y+24,2.800,AC.teal,true);
+  var x=15*T,y=8*T,h=dropHeight();
+  if(roll)stylusShape(x,y+roll.y,roll.len);
+  if(dropT<=DROP){
+    ctx.save();
+    if(h>0){ctx.translate(x+95,y+24-h);ctx.scale(1+h/420,1+h/420);if(dropT<=0)ctx.rotate(bounceNow()[1]);ctx.translate(-(x+95),-(y+24));}
+    stylusShape(x,y,pencil);ctx.restore();
+  }
+  var sx=sharp.x,busy=actHeld&&sharp.on&&grindT>0; /* the trimmer: the sharpener of this room */
+  G(R(sx-20,SHARP_Y-16,40,32,7),AC.vio);
+  ctx.fillStyle=AC.pit;ctx.beginPath();ctx.arc(sx-11,SHARP_Y,6,0,7);ctx.fill();
+  bar(sx-1,SHARP_Y-6,12,3,AC.vio,.8);lamp(sx+9,SHARP_Y+6,2.500,AC.vio,!busy||slow(24)>.5);
 }
 function aiRanking(){ /* the HR app: a list that sorts people */
   var x=3*T,y=10*T,on=isActive('snoop'),ac=on?AC.amber:AC.vio,i;
@@ -2112,20 +2724,23 @@ function aiFern(){ /* the plant, grown from light */
 function drawScene(){
   AI=MODE==='desk'&&level==='ai';HOLO=false;OUT=AI?'#141b30':'#3b2418';
   if(AI){
-    drawGround();drawCone();aiFlat();HOLO=true;drawAftermath();HOLO=false;
+    drawGround();drawCone();aiFlat();drawPortal();HOLO=true;drawAftermath();HOLO=false;
     aiPlant();aiConsole();aiChat();aiWorkspace();aiPuck();aiLens();aiCup();HOLO=false;aiStylus();aiRanking();aiBlade();aiQueue();aiRing();aiPacket();aiBeacon();
-    drawInka();drawStamps();drawNpcs();drawVisitor();drawMarkers();drawPlayer();
+    drawInka();drawStamps();drawNpcs();drawVisitor();drawMarkers();drawTrail();drawPair();
     HOLO=true;drawParts();HOLO=false;aiFern();
     return;
   }
-  drawGround();drawCone();drawFlat();drawAftermath();
+  drawGround();drawCone();drawFlat();drawPortal();drawAftermath();
   drawPlantPot();drawIntercom();drawPhone();drawLaptop();drawMouse();drawCameraProp();drawMug();drawPencil();drawTablet();drawStapler();drawRamp();drawClock();drawEnvelope();drawBell();drawInka();drawStamps();drawNpcs();drawVisitor();
-  drawMarkers();drawPlayer();drawParts();drawLeaves();
+  drawMarkers();drawTrail();drawPair();drawParts();drawLeaves();
 }
 function resize(){
   var r=canvas.parentNode.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
   view.dpr=dpr;view.cw=Math.max(1,Math.round(r.width*dpr));view.ch=Math.max(1,Math.round(r.height*dpr));
+  if(canvas.width===view.cw&&canvas.height===view.ch)return; /* nothing changed: do not wipe the picture */
   canvas.width=view.cw;canvas.height=view.ch;view.init=false;
+  /* setting the size wipes the picture, and the next frame is one repaint away: draw now, or the wipe shows as a dark flash */
+  if(player&&meters){camera(0);draw();}
 }
 function camera(dt){
   var fit=Math.min(view.cw/W,view.ch/H),s=Math.max(fit*1.220,0.900*view.dpr);
@@ -2151,10 +2766,14 @@ function draw(){
   ctx.setTransform(1,0,0,1,0,0);
   var d=view.dpr,data=flipTo===1;
   function scr(x,y){return [x*view.s+view.ox,y*view.s+view.oy];}
-  function pill(text,x,y){
+  /* The row of task chips lies over the top of the picture: no label may end up under it. */
+  var TB={r:(tasksEl.offsetLeft+tasksEl.offsetWidth)*d,b:tasksEl.offsetHeight?(tasksEl.offsetTop+tasksEl.offsetHeight+4)*d:0};
+  function pill(text,x,y,side){ /* x, y: the middle of the label's lower edge; with side, the middle of its left edge */
     ctx.font=(office?'600 ':'800 ')+(13*d)+'px '+ff();
     var w=ctx.measureText(text).width+16*d,h=22*d;
+    if(side){x+=w/2;y+=h/2;}
     x=Math.max(5*d,Math.min(view.cw-w-5*d,x-w/2));y=Math.max(5*d,y-h);
+    if(y<TB.b&&x<TB.r)y=TB.b;
     if(office){ctx.fillStyle='rgba(16,23,40,.92)';R(x,y,w,h,6*d)();ctx.fill();ctx.lineWidth=1.200*d;ctx.strokeStyle='rgba(90,209,197,.75)';ctx.stroke();ctx.fillStyle=AC.text;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(text,x+8*d,y+h/2+d);return;}
     if(!data){ctx.fillStyle=OUT;R(x,y+3*d,w,h,9*d)();ctx.fill();}
     ctx.fillStyle=data?'#120d33':'#fff4dc';R(x,y,w,h,9*d)();ctx.fill();ctx.lineWidth=(data?1.500:2.500)*d;ctx.strokeStyle=data?'#ff4fd8':OUT;ctx.stroke();
@@ -2172,14 +2791,17 @@ function draw(){
   });
   if(state==='play'||state==='dialog'){
     ACTS.forEach(function(a){
-      var near=nearAct===a,name=npcName(a.id);
+      var near=nearAct===a,name=a.id==='portal'?LEVELS[level==='ai'?'privacy':'ai'].name:npcName(a.id);
       if(!name&&!near)return;
-      var q=scr(a.x,a.y-(name?34:(a.id==='mug'?52:36)));
-      pill(near?(name?'E: ask the '+lowerFirst(name):'E: '+a.label.toLowerCase()+(a.id==='ramp'?' the planes':'')):name,q[0],q[1]);
+      if(a===LLAMA_ACT&&llama.pet>0)return; /* the hearts rise where this label sits: it comes back when the petting is over */
+      var q=scr(a.x,a.y-(name?(a.py||34):(a.id==='mug'?52:(a.py||36)))),lab=near?(name?(a.id==='portal'?'E: go to the ':'E: ask the ')+lowerFirst(name):(a.pill||'E: '+a.label.toLowerCase()+(a.id==='ramp'?' the planes':''))):name;
+      if(!name&&q[1]-22*d<TB.b&&q[0]<TB.r){q=scr(a.x+36,a.y);pill(lab,q[0],q[1],1);} /* no room above (the bell, at the top of the desk): beside it */
+      else pill(lab,q[0],q[1]);
     });
   }
   if(visitor&&(state==='play'||state==='dialog')){var vq=scr(visitor.x,visitor.y-34);pill(data?'Unverified sender':SITS[visitor.id].claim,vq[0],vq[1]);}
   if(state==='play'&&playT<6&&player){var pp=scr(player.x,player.y-22);pill('You',pp[0],pp[1]);}
+  if(state==='play'&&playT<10&&nearAct!==LLAMA_ACT&&llama.pet<=0){var lq=scr(llama.x,llama.y-42);pill(petOf().name,lq[0],lq[1]);}
 }
 
 /* ---------- Loop ---------- */
@@ -2192,21 +2814,24 @@ function frame(ts){
   if(inkaHop>0)inkaHop-=dt;
   if(toastT>0){toastT-=dt;if(toastT<=0)hush();}
   if(reduceMotion)flip=flipTo;else{flip+=(flipTo-flip)*Math.min(1,dt*9);if(Math.abs(flipTo-flip)<.004)flip=flipTo;}
+  if((state==='play')!==nextShown){nextShown=state==='play';$('next').hidden=!nextShown;}
   var jl=player.fly?'Land':(player.z>0.500?'Fly':'Jump');if(jl!==jumpLabel){jumpLabel=jl;$('jump').textContent=jl;}
   var al=(state==='play'&&nearAct)?nearAct.label:'';if(al!==actLabel){actLabel=al;$('act').hidden=!al;if(al)$('act').textContent=al;}
   if(bellT>0)bellT=Math.max(0,bellT-dt*1.600);
   if(mouseT>0)mouseT=Math.max(0,mouseT-dt);
+  if(clockT>0)clockT=Math.max(0,clockT-dt);
+  if(phoneT>0)phoneT=Math.max(0,phoneT-dt);
   paintChips();camera(dt);draw();
   requestAnimationFrame(frame);
 }
-function start(lv){
+function start(lv,quiet){
   if(typeof lv!=='string'||!LEVELS[lv])lv=level;
   initAudio();stopSpeech();sdel(KEY_SAVE);
   var seen=sget(KEY_SEEN);if(!seen||typeof seen!=='object')seen={};
   buildDay(lv,drawPicks(lv,seen));
   SIX.forEach(function(id){var k=level+'.'+SITS[id].key;seen[k]=(seen[k]|0)+1;});sset(KEY_SEEN,seen);
   reset();overlay.hidden=true;$('ask').hidden=true;state='play';lastChip='';$('clock').textContent='09:00';canvas.focus();
-  say('That tiny thing in the teal overalls is you. Mind the stapler.');
+  if(!quiet)say('That tiny thing in the teal overalls is you. Mind the stapler.');
   saveGame();
 }
 function bindStart(){
@@ -2227,7 +2852,7 @@ function showStart(){
   overlay.hidden=false;card.scrollTop=0;lastChip='';$('clock').textContent='09:00';$('start').focus();
 }
 function resetAll(){
-  stopSpeech();sdel(KEY_SAVE);sdel(KEY_LAST);sdel(KEY_SET);sdel(KEY_SEEN);
+  stopSpeech();sdel(KEY_SAVE);sdel(KEY_LAST);sdel(KEY_SET);sdel(KEY_SEEN);stash={};
   muted=false;readOn=false;paintMute();paintRead();
   buildDay('privacy',{});reset();dialog=null;state='start';$('ask').hidden=true;hush();showStart();
 }
@@ -2243,6 +2868,13 @@ $('restart').addEventListener('click',function(){
 $('reset').addEventListener('click',function(){askOpen('reset');});
 $('jump').addEventListener('click',function(){doJump();canvas.focus();});
 $('act').addEventListener('click',function(){doAct();if(state==='play')canvas.focus();});
+/* Holding the button is holding E: that is how the pencil gets sharpened on a phone. */
+$('act').addEventListener('pointerdown',function(){actHeld=true;});
+['pointerup','pointercancel'].forEach(function(ev){window.addEventListener(ev,function(){actHeld=false;});});
+$('act').addEventListener('contextmenu',function(e){e.preventDefault();});
+$('next').addEventListener('click',function(){goNext();if(state==='play')canvas.focus();});
+$('inka-btn').addEventListener('click',function(){inkaFact();if(state==='play')canvas.focus();});
+$('clock').addEventListener('click',function(){sfx.bike();var c=$('clock');c.classList.remove('ring');void c.offsetWidth;c.classList.add('ring');});
 $('ask-yes').addEventListener('click',function(){if(askMode==='reset')resetAll();else start(level);});
 $('ask-no').addEventListener('click',askClose);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')saveGame();});
@@ -2255,7 +2887,7 @@ var START_HTML=card.innerHTML;
   paintMute();paintRead();paintStart();
 })();
 bindStart();
-window.addEventListener('resize',resize);
+window.addEventListener('resize',function(){resize();footLift();});
 if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas.parentNode);
 buildDay('privacy',{});reset();resize();requestAnimationFrame(frame);
 
@@ -2278,6 +2910,15 @@ window.officeDay={
   save:saveGame,resume:resume,hint:showHint,act:doAct,misc:function(){return {coffee:coffee,caf:+caf.toFixed(1),rings:rings,near:nearAct&&nearAct.id,advice:adviceCount(),clicks:clicks,planesT:+planesT.toFixed(1),bites:bites,masked:masked,clip0:[Math.round(clips[0].x),Math.round(clips[0].y)]};},jump:doJump,air:function(){return {z:Math.round(player.z),fly:player.fly,fuel:+player.fuel.toFixed(2),x:Math.round(player.x),y:Math.round(player.y),drift:player.drift};},lines:function(){return cardLines().map(function(l){return (l.who||'narr')+': '+l.text;});},
   peek:function(){return {state:state,clock:clock,flip:flip,paused:paused,hints:hints,busy:TTS.busy,active:active.map(function(a){return a.id+(a.seen?'*':'');}),x:player.x,y:player.y};},
   jump:function(id){var t=SITS[id].time;queue=queue.filter(function(q){return q.time>=t;});clock=t;},
-  place:function(c,r){player.x=(c+.5)*T;player.y=(r+.5)*T;}
+  place:function(c,r){player.x=(c+.5)*T;player.y=(r+.5)*T;},
+  fact:inkaFact,ring:function(w){if(w==='clock')ringClock();else if(w==='deskphone')ringPhone();else ringMobile();return {bikes:bikes,phone:phoneRings,mobile:mobRings};},
+  sharp:function(hold){if(hold==null)return {pencil:+pencil.toFixed(3),on:sharp.on,x:Math.round(sharp.x),idle:+idleSharp.toFixed(1),rolling:!!roll,drop:+dropT.toFixed(2),solid:[15,16,17,18].map(function(c){return solid[8*COLS+c];})};actHeld=!!hold;return actHeld;},
+  trail:function(){return trail.length;},
+  portal:function(){usePortal();return {level:level,log:log.length,waiting:Object.keys(stash),pet:petOf().name,x:Math.round(player.x),y:Math.round(player.y)};},
+  next:function(){goNext();return auto&&auto.id;},auto:function(){return auto&&auto.id;},
+  where:function(){return {level:level,log:log.length,waiting:Object.keys(stash),pet:petOf().name,face:footFace};},
+  chips:function(){return [tasksEl.offsetTop+tasksEl.offsetHeight,tasksEl.offsetLeft+tasksEl.offsetWidth];},
+  llama:function(cmd){if(cmd==='pet')petLlama();else if(cmd==='fact')llamaSay(nextLlamaFact());return {x:Math.round(llama.x),y:Math.round(llama.y),d:Math.round(Math.hypot(player.x-llama.x,player.y-llama.y)),pets:llama.pets,talk:+llama.talk.toFixed(1),free:freeTile(Math.floor(llama.x/T),Math.floor(llama.y/T)),face:footFace,all:LLAMA.facts};},
+  facts:function(){var o={};Object.keys(SITS).forEach(function(k){o[k]=SITS[k].fact||'';});return o;}
 };
 })();
