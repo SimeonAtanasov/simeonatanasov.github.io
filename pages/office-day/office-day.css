@@ -231,6 +231,22 @@ body.cyber .card h1{text-shadow:none;letter-spacing:-.01em}
 body.cyber .opt,body.cyber .result,body.cyber .log li,body.cyber .say p,body.cyber .ghost,body.cyber .mini,body.cyber .primary,body.cyber .fact,body.cyber .hero,body.cyber .badge,body.cyber .split{border-radius:8px}
 body.cyber .jumpbtn,body.cyber .nextbtn,body.cyber .actbtn{font-family:var(--display)}
 /* The real case behind a scene of the bureau, shown after the decision */
+/* A second try (engine.js): the first answer is marked among the choices, the card says that the day keeps it, and the
+   day's end says how the second tries went. */
+.opt.was{background:#fbf1dc}
+.opt .was-tag{font:800 12px var(--display);letter-spacing:.05em;text-transform:uppercase;color:#a0522d}
+.again-note{margin:9px 0 0;padding-top:7px;border-top:2px dashed #e3d2ad;font-size:14px;line-height:1.35;color:var(--muted)}
+.redo-note{margin:0 0 10px;font-weight:700;line-height:1.35}
+.redo-row{margin:0 0 14px}
+.tag.again.good{background:#dff1e3;color:#237a45}
+.tag.again.part{color:#a56f00}
+.tag.again.bad{color:#c0391f}
+body.ai .opt.was{background:#222d4a}
+body.ai .opt .was-tag{color:#f1bf6b}
+body.ai .again-note{border-top-color:#34436f;color:#aab6d6}
+body.ai .tag.again.good{background:#1d3a35;color:#7fdcaa}
+body.ai .tag.again.part{color:#f1bf6b}
+body.ai .tag.again.bad{color:#ff9da1}
 .block.real{margin:10px 0 6px;padding:8px 12px 9px;background:var(--side);border:3px solid var(--out);border-radius:12px}
 .block.real span{display:block;margin-top:3px;line-height:1.36}
 .note a{color:var(--teal);font-weight:700}

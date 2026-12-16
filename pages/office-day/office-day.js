@@ -1068,6 +1068,20 @@ var LLAMA={
 var NEXT_NONE=["Nothing is waiting yet. Give it a second.","Nothing left to fly to. Enjoy the desk."];
 var FACT_NONE=["Nothing is waiting right now. Ask me again when something blinks.","No open situation, no fact. I only stamp what is on the desk."];
 var GRADE_LABEL={good:"Handled",part:"Half fixed",bad:"Went wrong",missed:"Missed"};
+/* A second try at an answer that was not the best one (engine.js, "A second try"). It is a rehearsal, and these lines say so:
+   the day keeps the first answer. No rule and no figure here. The last line is Inka's, and a joke. */
+var REDO={
+  one:"Redo this one",again:"Try again",next:"Next one",back:"Back to the day's end",
+  eyebrow:"second try",was:"Your first answer:",tag:"second try: ",
+  note:"A second try. The day keeps your first answer ({first}): the meters and the day's result do not change.",
+  ask1:"1 answer was not the best one. You can take it again. It is a rehearsal: you see what the better answer does, and the day's result stays as it is.",
+  askN:"{n} answers were not the best ones. You can take them again. It is a rehearsal: you see what the better answers do, and the day's result stays as it is.",
+  btn1:"Redo that answer",btnN:"Redo the {n} answers",
+  some:"Second try: {k} of {n} handled.",left1:"Redo the one that is left",leftN:"Redo the {m} that are left",
+  all1:"Second try: handled. With that answer the authority would have closed the file. The day's result above stays: it was earned with the first answer.",
+  allN:"Second try: all {n} handled. With these answers the authority would have closed the file. The day's result above stays: it was earned with the first answers.",
+  quip:"Second time lucky. I have stamped \"corrected\" beside it. The first stamp stays where it is. I do not unstamp."
+};
 /* Pacing. TIMED=false: a situation waits until the player walks up to it, nothing is ever missed, and the day clock
    moves with progress. With TIMED=true each situation gets a countdown again. */
 var TIMED=false,LIMIT=24;
@@ -1239,7 +1253,7 @@ function fillInka(root){var n=(root||document).querySelectorAll('[data-inka]');f
 fillInka();
 
 function reset(){
-  clock=0;meters={trust:60,risk:25,att:10};flags={};active=[];log=[];parts=[];dialog=null;target=null;path=null;keys={};env=null;pending=null;
+  clock=0;meters={trust:60,risk:25,att:10};flags={};active=[];log=[];parts=[];dialog=null;redo=null;target=null;path=null;keys={};env=null;pending=null;
   queue=ORDER.map(function(id,i){return {id:id,time:10+i*60};});
   player={x:10.5*T,y:6.5*T,face:Math.PI/2,step:0,moving:false,z:0,vz:0,fly:false,fuel:1,drift:false,flew:false};
   flip=0;flipTo=0;$('flip').setAttribute('aria-pressed','false');shake=0;view.init=false;hints=0;paused=false;saveT=0;introT=0;quietT=0;advice={expert:{},manager:{}};visitor=null;phishDone=0;phishCool=5;phishPlan=[1+Math.floor(Math.random()*2)];if(Math.random()<.6)phishPlan.push(3+Math.floor(Math.random()*2));
@@ -1371,7 +1385,7 @@ function cardLines(){
     if(n.classList.contains('hero')){out.push({text:n.children[1].textContent+'. '+n.children[2].textContent});return;}
     if(n.classList.contains('badge')){out.push({text:n.children[1].children[0].textContent+'. '+n.children[1].children[1].textContent});return;}
     if(n.classList.contains('final')){var f=[];each.call(n.children,function(c){f.push(c.textContent);});out.push({text:f.join(', ')+'.'});return;}
-    if(n.classList.contains('log')){each.call(n.children,function(li){var h=li.querySelector('.head');out.push({text:h.children[0].textContent+': '+h.children[1].textContent+'.'});});return;}
+    if(n.classList.contains('log')){each.call(n.children,function(li){var h=li.querySelector('.head'),ag=h.querySelector('.again');out.push({text:h.children[0].textContent+': '+h.children[1].textContent+(ag?', '+ag.textContent:'')+'.'});});return;}
     if(n.tagName==='UL'){each.call(n.children,function(li){out.push({text:li.textContent});});return;}
     out.push({text:n.textContent});
   });
@@ -1663,13 +1677,29 @@ function resolve(id,grade,label,out,o){
   log.push({id:id,grade:grade,label:label,hint:!!dialog.hint});
   if(grade==='good')sfx.good();else if(grade==='part')sfx.part();else sfx.bad();
 
+  paintOutcome(id,grade,out,fxParts,null);
+  var c=el('button','primary',id==='inspect'?'See how the day ended':(LEVELS[level].back||'Back to the desk'));c.type='button';
+  c.addEventListener('click',closeDialog);
+  if(grade==='good')card.appendChild(c);
+  else{ /* not the best answer: it can be taken again here, as a rehearsal (see "A second try") */
+    var rw=el('div','row'),rb=el('button','ghost',REDO.one);rb.type='button';rb.setAttribute('data-redo','');
+    rb.addEventListener('click',function(){startRedo([id],'card');});
+    rw.appendChild(c);rw.appendChild(rb);card.appendChild(rw);
+  }
+  addReadBtn();overlay.hidden=false;c.focus({preventScroll:true});card.scrollTop=0;
+  saveGame();if(readOn)readCard();
+}
+/* The card after a decision, without its buttons. first: the log entry of the first answer, when this is a second try. */
+function paintOutcome(id,grade,out,fxParts,first){
+  var s=SITS[id];
   card.innerHTML='';
-  card.appendChild(el('div','eyebrow',s.who+', '+fmtClock(clock)));
+  card.appendChild(el('div','eyebrow',s.who+', '+(first?REDO.eyebrow:fmtClock(clock))));
   var h=el('h2',null,s.title);h.id='card-title';card.appendChild(h);
   var res=el('div','result');
   res.appendChild(el('span','grade '+grade,GRADE_LABEL[grade]));
   var p=el('p',null,out);p.style.margin='8px 0 0';res.appendChild(p);
   if(fxParts.length){var fx=el('div','fx');fxParts.forEach(function(f){fx.appendChild(el('span',f.cls,f.text));});res.appendChild(fx);}
+  if(first)res.appendChild(el('p','again-note',REDO.note.replace('{first}',GRADE_LABEL[first.grade])));
   card.appendChild(res);
   var quip=grade==='missed'?MISSED_QUIP:(s.quip[grade]||s.quip.bad);
   card.appendChild(sayBlock(quip));
@@ -1681,10 +1711,6 @@ function resolve(id,grade,label,out,o){
     var np=el('p','note');np.appendChild(document.createTextNode('Source: '+s.real.src+'. '));
     var lk=el('a',null,'Open the source');lk.href=s.real.url;lk.target='_blank';lk.rel='noopener noreferrer';np.appendChild(lk);card.appendChild(np);
   }
-  var c=el('button','primary',id==='inspect'?'See how the day ended':(LEVELS[level].back||'Back to the desk'));c.type='button';
-  c.addEventListener('click',closeDialog);card.appendChild(c);
-  addReadBtn();overlay.hidden=false;c.focus({preventScroll:true});card.scrollTop=0;
-  saveGame();if(readOn)readCard();
 }
 function closeDialog(){
   if(!dialog)return;
@@ -1697,7 +1723,7 @@ function closeDialog(){
   var px=(s.at[0]+.5)*T,py=(s.at[1]+.5)*T;
   if(!reduceMotion){
     if(d.grade==='good')confetti(px,py);
-    else if(d.grade!=='part')shake=12;
+    else if(d.grade!=='part'&&!d.fixed)shake=12;
     if(d.planes)flyPlanes();
   }
   if(d.planes){flags.marketingSent=true;planesT=6;}
@@ -1705,6 +1731,81 @@ function closeDialog(){
   if(visitor&&visitor.id===id){phishDone++;visitor.state='leaving';visitor.t=0;visitor.pts=null;visitor.happy=!!d.storm;if(d.storm)mailStorm();
     if(level==='cyber'&&d.grade==='good'&&!fire&&!reduceMotion){startFire(-1,visitor.x,visitor.y+6);say(LLAMA.dragon.toast,false,'llama');}} /* reported: Patch toasts the note he left */
   saveGame();canvas.focus();
+}
+
+/* ---------- A second try ----------
+   An answer that was not the best one can be taken again: from its own card (Redo this one), and from the day's end for all
+   of them. It is a rehearsal. The day keeps its first answers: the meters, the complaints, the letter and the day's result
+   do not change, and nothing that followed from a first answer is taken back. The log entry only notes how the last
+   second try went (again). After the day's end nothing of it is saved: that day is over. */
+var redo=null; /* {list: the situations to take again, at: which of them is up, from: 'card' or 'end', id, done, hint} */
+function entryOf(id){for(var i=log.length-1;i>=0;i--)if(log[i].id===id)return log[i];return null;}
+function redoLeft(){return log.filter(function(l){return l.grade!=='good'&&l.again!=='good';});}
+function startRedo(ids,from){
+  ids=ids.filter(function(id){return SITS[id]&&entryOf(id);});if(!ids.length)return;
+  redo={list:ids,at:0,from:from,id:null,done:false,hint:false};openRedo();
+}
+function openRedo(){
+  if(!redo)return;
+  var id=redo.list[redo.at],s=SITS[id],l=entryOf(id);
+  stopSpeech();redo.id=id;redo.done=false;redo.hint=false;keys={};
+  card.innerHTML='';
+  card.appendChild(el('div','eyebrow',s.who+', '+REDO.eyebrow+(redo.list.length>1?' '+(redo.at+1)+' of '+redo.list.length:'')));
+  var h=el('h2',null,s.title);h.id='card-title';card.appendChild(h);
+  var sp=el('div','split'),sd=el('div','side-desk'),sr=el('div','side-data');
+  sd.appendChild(el('strong',null,LEVELS[level].here));sd.appendChild(el('span',null,sitText(id)));
+  sr.appendChild(el('strong',null,'In the data'));sr.appendChild(el('span',null,sitData(id))); /* on a second try the clue is there, looked for or not */
+  sp.appendChild(sd);sp.appendChild(sr);card.appendChild(sp);
+  ['expert','manager'].forEach(function(w){if(advice[w][id]&&s[w]){var b=sayBlock(s[w],w);b.style.marginBottom='10px';card.appendChild(b);}});
+  var opts=el('div','opts');
+  s.options.forEach(function(o,i){
+    var b=el('button','opt'),t=el('span');b.type='button';
+    if(o.label===l.label){b.className='opt was';t.appendChild(el('b','was-tag',REDO.was));t.appendChild(document.createTextNode(' '));}
+    t.appendChild(document.createTextNode(o.label));
+    b.appendChild(el('kbd',null,String(i+1)));b.appendChild(t);
+    b.addEventListener('click',function(){redoChoose(i);});
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+  var hr=el('div','row hintrow'),hb=el('button','ghost','Ask Inka for a hint (H)');hb.type='button';hb.setAttribute('data-hint','');hb.addEventListener('click',redoHint);
+  var lb=el('button','ghost',redo.from==='end'?REDO.back:(LEVELS[level].back||'Back to the desk'));lb.type='button';lb.addEventListener('click',redoBack);
+  hr.style.marginTop='12px';hr.appendChild(hb);hr.appendChild(lb);card.appendChild(hr);
+  addReadBtn();overlay.hidden=false;card.scrollTop=0;
+  card.focus({preventScroll:true});card.scrollTop=0;
+  if(readOn)readCard();
+}
+function redoHint(){ /* the card's own hint and fact again; it is not counted as a hint used */
+  if(!redo||redo.done||redo.hint)return;
+  redo.hint=true;
+  var s=SITS[redo.id],row=card.querySelector('.hintrow'),blk=sayBlock(s.hint);blk.style.margin='12px 0 0';
+  card.insertBefore(blk,row);var hb=row.querySelector('[data-hint]');if(hb)row.removeChild(hb);
+  if(s.fact){var fp=el('p','fact');fp.appendChild(el('strong',null,'Fact: '));fp.appendChild(document.createTextNode(s.fact));card.insertBefore(fp,row);}
+  if(readOn)speakLines([{text:s.hint+(s.fact?' Fact: '+s.fact:''),who:'inka'}]);
+}
+function redoChoose(i){
+  if(!redo||redo.done)return;
+  var id=redo.id,s=SITS[id],o=s.options[i],l=entryOf(id);if(!o||!l)return;
+  stopSpeech();redo.done=true;l.again=o.grade;
+  var out=o.out;
+  if(id==='inspect'&&o.grade==='good')out=complaintList().length?s.goodDirty:s.goodClean;
+  if(o.grade==='good')sfx.good();else if(o.grade==='part')sfx.part();else sfx.bad();
+  paintOutcome(id,o.grade,out,[],l);
+  var last=redo.at>=redo.list.length-1,more=redo.from==='end'&&!last,row=el('div','row');
+  var c=el('button','primary',redo.from==='end'?(last?REDO.back:REDO.next):(id==='inspect'?'See how the day ended':(LEVELS[level].back||'Back to the desk')));c.type='button';
+  c.addEventListener('click',more?redoNext:redoBack);row.appendChild(c);
+  if(o.grade!=='good'){var tb=el('button','ghost',REDO.again);tb.type='button';tb.setAttribute('data-redo','');tb.addEventListener('click',function(){openRedo();});row.appendChild(tb);}
+  if(more){var eb=el('button','ghost',REDO.back);eb.type='button';eb.addEventListener('click',redoBack);row.appendChild(eb);}
+  card.appendChild(row);
+  addReadBtn();overlay.hidden=false;c.focus({preventScroll:true});card.scrollTop=0;
+  saveGame();if(readOn)readCard();
+}
+function redoNext(){if(!redo)return;redo.at++;if(redo.at>=redo.list.length){redoBack();return;}openRedo();}
+function redoBack(){ /* leave the second tries: back to the day's end, or back to the desk as the first card would have gone */
+  if(!redo)return;
+  var from=redo.from,l=entryOf(redo.id);redo=null;stopSpeech();
+  if(from==='end'){paintEnd(verdict(),false);return;}
+  if(dialog&&l&&l.again==='good')dialog.fixed=true; /* put right on the second try: the desk does not shake on the way back */
+  closeDialog();
 }
 
 /* ---------- End of day ---------- */
@@ -1887,6 +1988,11 @@ function endDay(){
   var waitK=Object.keys(stash).filter(function(k){return k!==level&&stash[k];});
   if(waitK.length){var w0=stash[waitK[0]];w0.others=waitK.slice(1).map(function(k){return stash[k];});w0.other=w0.others[0]||null;sset(KEY_SAVE,w0);delete w0.others;delete w0.other;}else sdel(KEY_SAVE);
   sset(KEY_LAST,{desk:LEVELS[level].name,level:v.level,trust:Math.round(meters.trust),risk:Math.round(meters.risk),att:Math.round(meters.att),hints:hints,at:Date.now()});
+  paintEnd(v,true);
+}
+/* The card of the day's end. first: shown for the first time. After second tries it is painted again: the verdict is
+   the same, because it is made of the first answers, and the list says how the second tries went. */
+function paintEnd(v,first){
   card.innerHTML='';
   card.appendChild(el('div','eyebrow','17:00, end of the day'));
   /* What the day's end says depends on the place (the AI Act knows no reprimand), on whether anything went wrong at all,
@@ -1913,7 +2019,7 @@ function endDay(){
   var h=el('h2','verdict '+v.level,titles[v.level]);h.id='card-title';card.appendChild(h);
   card.appendChild(el('p',null,texts[v.level]));
   var kind=level==='cyber'?'cyber':(office?'ai':'privacy'),won=v.level==='closed';
-  if(won){card.appendChild(heroBlock(kind,clean));sfx.hero();}
+  if(won){card.appendChild(heroBlock(kind,clean));if(first)sfx.hero();}
   card.appendChild(sayBlock(quips[v.level]));
   card.appendChild(badgeBlock(kind,won,clean));
   var fin=el('div','final');
@@ -1926,11 +2032,24 @@ function endDay(){
   if(v.sum){
     card.appendChild(el('p','note','If each situation that went wrong were fined at the median for its pattern on the list, the total would be EUR '+v.sum.toLocaleString('en-GB')+'. This is an illustration and not a prediction: a real fine depends on the facts, the data and the organisation.'));
   }
+  /* second tries: what was not the best answer can be taken again, as a rehearsal */
+  var wrong=log.filter(function(l){return l.grade!=='good';}),left=redoLeft(),rbtn=null,rnote='';
+  if(wrong.length){
+    var nW=wrong.length,nL=left.length,nK=nW-nL;
+    rnote=!nL?(nW===1?REDO.all1:REDO.allN.replace('{n}',nW)):nK?REDO.some.replace('{k}',nK).replace('{n}',nW):(nW===1?REDO.ask1:REDO.askN.replace('{n}',nW));
+    card.appendChild(el('p','redo-note',rnote));
+    if(!nL)card.appendChild(sayBlock(REDO.quip));
+    else{
+      var rrow=el('div','row redo-row');rbtn=el('button','primary',nK?(nL===1?REDO.left1:REDO.leftN.replace('{m}',nL)):(nW===1?REDO.btn1:REDO.btnN.replace('{n}',nW)));rbtn.type='button';rbtn.setAttribute('data-redo','');
+      rbtn.addEventListener('click',function(){startRedo(redoLeft().map(function(l){return l.id;}),'end');});rrow.appendChild(rbtn);card.appendChild(rrow);
+    }
+  }
   var ul=el('ul','log');
   log.forEach(function(l){
     var s=SITS[l.id],li=el('li'),head=el('div','head');
     head.appendChild(el('span',null,s.title));head.appendChild(el('span','grade '+l.grade,GRADE_LABEL[l.grade]));
     if(l.hint)head.appendChild(el('span','tag','hint used'));
+    if(l.again&&GRADE_LABEL[l.again])head.appendChild(el('span','tag again '+l.again,REDO.tag+GRADE_LABEL[l.again].toLowerCase()));
     li.appendChild(head);li.appendChild(el('div',null,s.rule));li.appendChild(el('div','note',s.src+'.'));
     ul.appendChild(li);
   });
@@ -1941,14 +2060,21 @@ function endDay(){
     var ob=el('button','ghost',(stash[other]?'Back to the ':'Switch to the ')+LEVELS[other].name);ob.type='button';ob.addEventListener('click',function(){var s=stash[other];if(s){delete stash[other];resume(s);}else start(other);});row.appendChild(ob);});
   var a=el('a',null,LEVELS[level].link[0]);a.href=LEVELS[level].link[1];row.appendChild(a);
   card.appendChild(row);
-  addReadBtn();overlay.hidden=false;again.focus({preventScroll:true});card.scrollTop=0;
-  if(readOn)readCard();
+  addReadBtn();overlay.hidden=false;((!first&&rbtn)?rbtn:again).focus({preventScroll:true});card.scrollTop=0;
+  if(!first){var rn=card.querySelector('.redo-note');if(rn)card.scrollTop+=rn.getBoundingClientRect().top-card.getBoundingClientRect().top-card.clientHeight/3;} /* back from second tries: to the line that says how they went. The card is moved by hand: scrollIntoView would move the site page around the game as well */
+  if(readOn){if(first)readCard();else if(rnote)speakLines([{text:rnote}]);}
 }
 
 /* ---------- Input ---------- */
 var KEYMAP={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',W:'u',S:'d',A:'l',D:'r'};
 window.addEventListener('keydown',function(e){
   if(paused){if(e.key==='Escape')askClose();return;}
+  if(redo){ /* a second try has the card: its keys, and no others */
+    if(e.key==='Escape'){redoBack();e.preventDefault();}
+    else if(!redo.done&&(e.key==='1'||e.key==='2'||e.key==='3')){redoChoose(+e.key-1);e.preventDefault();}
+    else if(!redo.done&&(e.key==='h'||e.key==='H')){redoHint();e.preventDefault();}
+    return;
+  }
   if(state==='dialog'&&dialog&&!dialog.done&&e.key==='Escape'){leaveCard();e.preventDefault();return;}
   if(state==='dialog'&&dialog&&(dialog.npc||dialog.travel)&&/^[1-9]$/.test(e.key)){var nb=card.querySelectorAll('.opt')[+e.key-1];if(nb)nb.click();e.preventDefault();return;}
   if(state==='dialog'&&dialog&&dialog.id&&!dialog.done&&(e.key==='1'||e.key==='2'||e.key==='3')){choose(+e.key-1);e.preventDefault();return;}
@@ -4279,6 +4405,15 @@ window.officeDay={
   trail:function(){return trail.length;},
   portal:function(to){usePortal(to);return {level:level,log:log.length,waiting:Object.keys(stash).sort(),pet:petOf().name,x:Math.round(player.x),y:Math.round(player.y)};},
   travel:function(){openTravel();return [].map.call(card.querySelectorAll('.opt'),function(b){return b.lastChild.textContent;});},
+  again:function(cmd,arg){ /* a second try: start (from the card on screen or from the day's end), pick a grade, next, back */
+    if(cmd==='start'){if(state==='end')startRedo(redoLeft().map(function(l){return l.id;}),'end');else if(dialog&&dialog.done&&dialog.id)startRedo([dialog.id],'card');}
+    else if(cmd==='pick'&&redo&&!redo.done)redoChoose(SITS[redo.id].options.map(function(o){return o.grade;}).indexOf(arg));
+    else if(cmd==='next')redoNext();
+    else if(cmd==='back')redoBack();
+    else if(cmd==='hint')redoHint();
+    return {on:!!redo,id:redo&&redo.id,done:!!(redo&&redo.done),at:redo?redo.at:-1,n:redo?redo.list.length:0,from:redo&&redo.from,state:state,
+      left:redoLeft().map(function(l){return l.id;}),log:log.map(function(l){return l.id+':'+l.grade+(l.again?'>'+l.again:'');}),
+      meters:[Math.round(meters.trust),Math.round(meters.risk),Math.round(meters.att)],complaints:complaintList().length,hints:hints,level:verdict().level};},
   pick:function(g){if(!dialog||dialog.done||!dialog.id)return -1;var i=SITS[dialog.id].options.map(function(o){return o.grade;}).indexOf(g);choose(i);return i;},
   finish:function(){ /* the rest of the day in play, decided well */
     function run(id){if(log.some(function(l){return l.id===id;}))return;if(!active.some(function(a){return a.id===id;}))spawn(id);openDialog(id);choose(SITS[id].options.map(function(o){return o.grade;}).indexOf('good'));closeDialog();}
