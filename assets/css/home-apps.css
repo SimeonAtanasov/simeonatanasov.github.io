@@ -1,4 +1,4 @@
-/* Home page apps panel (HOME-12 to HOME-14, 17 December 2026).
+/* Home page apps panel (HOME-12 to HOME-15, 17 December 2026).
    A panel on the right edge of the home page with one round app icon for each of the main tools, in the
    manner of a phone's edge panel: it is there when the page opens and slides out of the way to the right.
    Three states, set as a class on #ha by assets/js/home-apps.js, which also builds the markup:
@@ -15,15 +15,38 @@
 #ha > * { pointer-events: auto; }
 
 #ha .ha-panel {
-	display: block; box-sizing: border-box; margin: 0; padding: 6px 7px 9px 8px;
+	display: block; position: relative; box-sizing: border-box; margin: 0; padding: 6px 7px 9px 8px;
 	background: rgba(13, 20, 42, 0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 	border: solid 1px rgba(255, 255, 255, 0.22); border-right: 0; border-radius: 20px 0 0 20px;
 	box-shadow: -6px 8px 26px rgba(3, 8, 24, 0.42);
-	overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
 	transition: transform 0.28s cubic-bezier(.2, .8, .2, 1), visibility 0s linear 0s;
 	touch-action: pan-y;
 }
-#ha .ha-panel::-webkit-scrollbar { display: none; }
+
+/* the icons' own box. It scrolls only where the script says the icons do not fit (ha-scroll on the panel);
+   then (HOME-15) the arrows above it stay in place, the last visible row fades out, a slim, faint bar on the right
+   edge shows the place in the list, and an arrow under it points down (up, once the end is reached: ha-end).
+   The browser's own scrollbar is not shown: a phone hides it anyway until a finger moves. */
+#ha .ha-view { display: block; margin: 0; padding: 0; }
+#ha .ha-scroll .ha-view {
+	margin: -4px -5px; padding: 4px 5px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+	-webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), rgba(0, 0, 0, 0.15)); mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), rgba(0, 0, 0, 0.15));
+}
+#ha .ha-scroll.ha-end .ha-view { -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 26px), rgba(0, 0, 0, 0.15)); mask-image: linear-gradient(to top, #000 calc(100% - 26px), rgba(0, 0, 0, 0.15)); }
+#ha .ha-view::-webkit-scrollbar { display: none; }
+/* the slim bar: a hairline. Its track is a see-through blue, the moving part a see-through light; both fade out
+   at their ends. Dim at rest, clearer while the icons move (ha-live). */
+#ha .ha-bar { position: absolute; right: 3px; top: 0; display: block; width: 2px; border-radius: 1px; opacity: 0.55; pointer-events: none; transition: opacity 0.45s ease;
+	background: linear-gradient(to bottom, rgba(72, 128, 255, 0), rgba(72, 128, 255, 0.4) 16%, rgba(72, 128, 255, 0.4) 84%, rgba(72, 128, 255, 0)); }
+#ha .ha-bar.ha-live { opacity: 1; transition-duration: 0.12s; }
+#ha .ha-bar[hidden] { display: none; }
+#ha .ha-bar i { display: block; width: 100%; border-radius: 1px; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.55) 30%, rgba(255, 255, 255, 0.55) 70%, rgba(255, 255, 255, 0)); }
+#ha .ha-arrow.ha-down { width: 30px; height: 16px; margin: 6px auto 0; border-radius: 8px; background: rgba(255, 255, 255, 0.07); color: rgba(255, 255, 255, 0.72) !important; }
+#ha .ha-arrow.ha-down:hover { background: rgba(255, 255, 255, 0.18); color: #ffffff !important; }
+#ha .ha-down svg { width: 12px; height: 12px; stroke-width: 2.2; }
+#ha .ha-down svg { transition: transform 0.2s ease; animation: ha-nod 1.6s ease-in-out infinite; }
+#ha .ha-end .ha-down svg { transform: rotate(180deg); animation: none; }
+@keyframes ha-nod { 0%, 100% { transform: translateY(-1.5px); } 50% { transform: translateY(1.5px); } }
 #ha.ha-hidden .ha-panel { transform: translateX(105%); visibility: hidden; transition: transform 0.28s cubic-bezier(.4, 0, .8, .4), visibility 0s linear 0.28s; }
 
 /* the two arrows at the top of the panel, and the tab that stays when it is hidden */
@@ -77,9 +100,8 @@
 @media (hover: hover) {
 	#ha.ha-strip .ha-app:hover .ha-name, #ha.ha-strip .ha-app:focus-visible .ha-name { opacity: 1; transform: translate(0, -50%); }
 }
-/* the labels stand outside the panel, so in the strip nothing of it may be cut off at its edge; the script
-   turns scrolling on (ha-scroll) only where even two columns do not fit, and the labels off with it */
-#ha.ha-strip .ha-panel:not(.ha-scroll) { overflow: visible; }
+/* the labels stand outside the panel, so nothing of the icons' box may be cut off at its edge unless it
+   scrolls; the script turns scrolling on (ha-scroll) only where the icons do not fit, and the labels off with it */
 #ha .ha-panel.ha-scroll .ha-name { display: none; }
 #ha.ha-full .ha-panel.ha-scroll .ha-name { display: inline; }
 
@@ -88,5 +110,5 @@
 	#ha .ha-panel { padding: 5px 6px 8px 7px; border-radius: 18px 0 0 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-	#ha .ha-panel, #ha.ha-hidden .ha-panel, #ha .ha-tab, #ha.ha-hidden .ha-tab, #ha .ha-ico, #ha .ha-name, #ha .ha-arrow { transition: none; }
+	#ha .ha-panel, #ha.ha-hidden .ha-panel, #ha .ha-tab, #ha.ha-hidden .ha-tab, #ha .ha-ico, #ha .ha-name, #ha .ha-arrow, #ha .ha-down svg, #ha .ha-bar { transition: none; animation: none; }
 }

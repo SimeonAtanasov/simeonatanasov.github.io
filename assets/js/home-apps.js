@@ -1,4 +1,4 @@
-/* Home page apps panel (HOME-12 to HOME-14, 17 December 2026).
+/* Home page apps panel (HOME-12 to HOME-15, 17 December 2026).
    A panel on the right edge of the home page with a round app icon for each of the main tools, in the manner
    of a phone's edge panel. Styles: assets/css/home-apps.css. Nothing is stored and nothing leaves the page, so
    every visit starts with the strip open.
@@ -19,7 +19,12 @@
 
    Where it sits: on the right edge, in the middle of the room between the bar at the top (if there is one) and
    the Ask button at the bottom. If the icons do not fit in one column they stand in two; if two do not fit,
-   the panel scrolls. */
+   the icons scroll inside the panel. On a phone held upright they always stand in one column, one below the
+   other, and scroll if the screen is short (HOME-15).
+
+   When the icons scroll (HOME-15) the two arrows at the top stay in place, a slim, faint bar on the right edge shows
+   how far the list goes and where one is in it (it lights up while the icons move), the last visible row fades out, and an arrow under the icons
+   points down: a press on it moves to the next icons. At the end it points up and leads back to the first. */
 (function () {
 	"use strict";
 	if (!document.body || !window.matchMedia || document.getElementById("ha")) return;
@@ -86,7 +91,7 @@
 			"<path d='M25.5 23.5L20.2 38L18.2 31.2L11 29.2z' fill='#0a0d22' stroke='#ffffff' stroke-width='1.7' stroke-linejoin='round'/>"]
 	];
 	var NS = "http://www.w3.org/2000/svg";
-	var LEFT = "M15 5l-7 7l7 7", RIGHT = "M9 5l7 7l-7 7";
+	var LEFT = "M15 5l-7 7l7 7", RIGHT = "M9 5l7 7l-7 7", DOWN = "M5 9l7 7l7-7";
 
 	function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 	function svgEl(tag, attrs) { var e = document.createElementNS(NS, tag), k; for (k in attrs) e.setAttribute(k, attrs[k]); return e; }
@@ -110,31 +115,62 @@
 		link.href = a[0]; link.setAttribute("aria-label", a[1]); box.appendChild(icon(a[2], n)); link.appendChild(box); link.appendChild(el("span", "ha-name", a[1]));
 		li.appendChild(link); grid.appendChild(li);
 	});
-	panel.appendChild(grid); root.appendChild(panel);
+	var view = el("div", "ha-view"); view.appendChild(grid); panel.appendChild(view);
+	/* shown only while the icons scroll: the arrow under them and the slim bar beside them */
+	var down = button("ha-arrow ha-down", "Show more apps", DOWN); down.hidden = true; panel.appendChild(down);
+	var bar = el("span", "ha-bar"), thumb = el("i"); bar.hidden = true; bar.setAttribute("aria-hidden", "true"); bar.appendChild(thumb); panel.appendChild(bar);
+	root.appendChild(panel);
 	var tab = button("ha-tab", "Show the apps", LEFT); tab.setAttribute("aria-controls", "ha-panel");
 	root.appendChild(tab);
 	document.body.insertBefore(root, document.body.firstChild);
 
-	var phone = window.matchMedia("(max-width: 736px)");
-	var state = "strip";
+	var phone = window.matchMedia("(max-width: 736px)"), upright = window.matchMedia("(orientation: portrait)");
+	var state = "strip", pitch = 46, atEnd = null;
 
 	/* the room between the bar at the top and the Ask button at the bottom, and how the icons fit into it */
 	function place() {
-		var top = 12, bottom = 112, bar, r, room, n = APPS.length, cols, rows, pitch, head, need;
-		bar = document.getElementById("mobile-nav");
-		if (bar && bar.offsetHeight) { r = bar.getBoundingClientRect(); top = Math.max(top, r.bottom + 10); }
-		bar = document.getElementById("sidebar");
-		if (bar && window.matchMedia("(min-width: 737px) and (max-width: 1280px)").matches) top = Math.max(top, bar.getBoundingClientRect().bottom + 10);
+		var top = 12, bottom = 112, box, r, room, n = APPS.length, most = phone.matches && upright.matches ? 1 : 2, cols, rows, head, need, over;
+		box = document.getElementById("mobile-nav");
+		if (box && box.offsetHeight) { r = box.getBoundingClientRect(); top = Math.max(top, r.bottom + 10); }
+		box = document.getElementById("sidebar");
+		if (box && window.matchMedia("(min-width: 737px) and (max-width: 1280px)").matches) top = Math.max(top, box.getBoundingClientRect().bottom + 10);
 		room = Math.max(170, window.innerHeight - top - bottom);
 		pitch = (grid.firstChild ? grid.firstChild.offsetHeight : 40) + 6; head = ctl.offsetHeight + 5 + 18;
-		for (cols = 1; cols <= 2; cols++) { rows = Math.ceil(n / cols); need = rows * pitch + head; if (need <= room) break; }
-		if (cols > 2) cols = 2;
+		for (cols = 1; cols <= most; cols++) { rows = Math.ceil(n / cols); need = rows * pitch + head; if (need <= room) break; }
+		if (cols > most) cols = most;
+		over = need > room;
 		root.style.setProperty("--ha-cols", String(cols));
-		panel.classList.toggle("ha-scroll", need > room);
-		panel.style.maxHeight = Math.round(room) + "px";
-		var h = Math.min(room, panel.offsetHeight);
-		root.style.top = Math.round(top + Math.max(0, (room - h) / 2)) + "px";
+		panel.classList.toggle("ha-scroll", over);
+		down.hidden = !over;
+		view.style.maxHeight = over ? Math.max(90, Math.round(room - head - 28)) + "px" : "";
+		if (!over) view.scrollTop = 0;
+		root.style.top = Math.round(top + Math.max(0, (room - Math.min(room, panel.offsetHeight)) / 2)) + "px";
+		hint();
 	}
+
+	/* while the icons scroll: the slim bar, and the arrow that points down until the end is reached */
+	function hint() {
+		var sh = view.scrollHeight, ch = view.clientHeight, st = view.scrollTop, on = panel.classList.contains("ha-scroll") && sh > ch + 1, th, end, label;
+		bar.hidden = !on;
+		if (!on) { atEnd = null; panel.classList.remove("ha-end"); return; }
+		th = Math.max(16, Math.round(ch * ch / sh));
+		bar.style.top = view.offsetTop + "px"; bar.style.height = ch + "px";
+		thumb.style.height = th + "px"; thumb.style.transform = "translateY(" + Math.round((ch - th) * st / (sh - ch)) + "px)";
+		end = st >= sh - ch - 2;
+		if (end === atEnd) return;
+		atEnd = end; label = end ? "Back to the first apps" : "Show more apps";
+		panel.classList.toggle("ha-end", end); down.setAttribute("aria-label", label); down.title = label;
+	}
+	var still = 0;
+	view.addEventListener("scroll", function () {
+		hint(); bar.classList.add("ha-live"); clearTimeout(still);
+		still = setTimeout(function () { bar.classList.remove("ha-live"); }, 700);
+	}, { passive: true });
+	down.addEventListener("click", function () {
+		var how = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", to = atEnd ? 0 : view.scrollTop + Math.max(pitch, view.clientHeight - pitch);
+		if (view.scrollTo) { try { view.scrollTo({ top: to, behavior: how }); return; } catch (e) {} }
+		view.scrollTop = to;
+	});
 
 	function set(next) {
 		if (next === "full" && phone.matches) next = "strip";
