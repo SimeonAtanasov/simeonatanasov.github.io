@@ -264,3 +264,19 @@ body.ai .tag.again.bad{color:#ff9da1}
 .block.real{margin:10px 0 6px;padding:8px 12px 9px;background:var(--side);border:3px solid var(--out);border-radius:12px}
 .block.real span{display:block;margin-top:3px;line-height:1.36}
 .note a{color:var(--teal);font-weight:700}
+
+/* GAME-13: the pet the player chooses. The row on the start card, the faces in the card of pets, the Pet button. */
+.petrow{display:flex;flex-wrap:wrap;gap:7px 8px;align-items:center;margin:0 0 12px}
+.petlab{font-weight:700;margin-right:2px}
+.petchip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2.5px solid var(--out);border-radius:999px;box-shadow:0 2px 0 var(--out);padding:1px 12px 1px 5px;font-weight:700;font-size:14px}
+.petchip:hover{background:#fff9ea}
+.petchip[aria-pressed="true"]{background:var(--teal);color:#fff}
+.petchip:active{transform:translateY(2px);box-shadow:none}
+.petface{flex:none;display:inline-block;width:25px;height:29px}
+.opts.pets{display:grid;grid-template-columns:1fr 1fr}
+.opts.pets .opt:first-child{grid-column:1/-1}
+.opts.pets .opt{align-items:center}
+.opts.pets .petface{width:31px;height:36px}
+#petbtn{display:inline-flex;align-items:center;gap:5px}
+#petbtn svg{width:15px;height:15px;fill:currentColor;flex:none}
+@media (max-width:560px){#petbtn span{display:none}#petbtn{padding:1px 6px}#petbtn svg{width:14px;height:14px}.opts.pets{grid-template-columns:1fr}}

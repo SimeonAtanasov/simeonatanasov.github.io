@@ -1018,7 +1018,7 @@ var SHARP_QUIPS={push:"On it goes. Now hold E and keep turning. Well, keep holdi
 /* Anon, the llama that follows the player. Its lines are jokes; its facts repeat a figure or a date from the stat or rule
    of a card above and add nothing to it (the card is named after each one). Its hints are the cards' own hints. */
 var LLAMA={
-  name:"Anon",
+  name:"Anon",animal:"llama",sheds:"wool",young:"lamb", /* the words the knitter uses for it */
   /* In the AI office the llama is an electric sheep. Same animal, same facts and hints; its own name and lines. */
   sheep:{name:"Bit",
     hello:"Bzzt. I am Bit, the electric sheep. On the desk I am a llama. Stop, walk up to me and press E to pet me, and I will tell you what I know.",
@@ -1101,6 +1101,50 @@ var NUDGES=["No rush. It is still waiting for you.","Take your time. Privacy pro
 var SIP_QUIPS=["That mug is four times your height. Respect.","Careful. At your size that is roughly forty espressos.","You are vibrating slightly. It suits you.","Last drops. Make them count."];
 var MISSED_QUIP="Small legs. I know. Run anyway.";
 
+/* The pets a player can choose in place of the animal of each place (the Pet button, P, or the row on the start card). A
+   chosen pet goes along to all three places and says the hints and facts of Anon. What is its own is here: a name, a
+   greeting, what it says when it is petted and what colleagues say about it. All of it is jokes: nothing here is a rule,
+   a figure or a hint. animal: the word for it. sheds: what the knitter collects from it. young: what joins it in the AI
+   office. */
+var PETS={
+  parrot:{name:"Echo",animal:"parrot",sheds:"fluff",young:"chick",
+    hello:"Hello. Hello. I am Echo, the office parrot. I follow you. Stop, walk up to me and press E to pet me, and I will tell you what I know.",
+    pet:["Pretty bird. Pretty bird. I said it first.","I repeat everything I hear. So in meetings I hear nothing.","Echo keeps a secret. Echo keeps a secret. Oh.","The head, please. Scratch the head, please."],
+    ask:["What a parrot! Can I pet it? Can I pet it?","Nice parrot. Does it talk?"],
+    petted:["It said thank you. Twice.","So soft. And so well informed."]},
+  penguin:{name:"Ping",animal:"penguin",sheds:"down",young:"chick",
+    hello:"Ping. I am Ping, the office penguin. I follow you, at a waddle. Stop, walk up to me and press E to pet me, and I will tell you what I know.",
+    pet:["Ping. Reply received. Thank you.","I am dressed for a meeting at all times.","Cold feet? Never. These are the feet.","Pet me again. I answer in under a second."],
+    ask:["A penguin! Can I pet it?","Smart suit, that penguin. May I?"],
+    petted:["It answered at once. Ping.","Cool. Properly cool."]},
+  redpanda:{name:"Cookie",animal:"red panda",sheds:"fur",young:"cub",
+    hello:"Hi. I am Cookie, the office red panda. I follow you. Stop, walk up to me and press E to pet me, and I will tell you what I know.",
+    pet:["I am Cookie. I am strictly necessary.","Accept me or reject me. I am just as soft either way.","The tail is for balance. And for showing off.","Mmm. Pet me again and I will remember your choice."],
+    ask:["Is that a red panda? Can I pet it?","What a tail. May I pet it?"],
+    petted:["Softest thing in the building.","I accept. I accept all of it."]},
+  capybara:{name:"Cache",animal:"capybara",sheds:"fur",young:"pup",
+    hello:"Hm. I am Cache, the office capybara. I follow you, calmly. Stop, walk up to me and press E to pet me, and I will tell you what I know.",
+    pet:["Hm. Nice. I will keep that for later.","I am calm. I am always calm. It is the orange.","Everyone gets along with a capybara. It is in the minutes.","Pet stored. I will not keep it longer than I need it."],
+    ask:["A capybara. So calm. Can I pet it?","Is that an orange on its head? May I pet it?"],
+    petted:["I feel calmer already.","It did not even blink."]},
+  hedgehog:{name:"Hash",animal:"hedgehog",sheds:"fluff",young:"hoglet",
+    hello:"Snf. I am Hash, the office hedgehog. I follow you. Stop, walk up to me and press E to pet me, with the spines and not against them, and I will tell you what I know.",
+    pet:["Snf. With the spines. Yes. Like that.","I am Hash. I only go one way.","Prickly outside, soft underneath. Do not tell anyone.","Snf snf. Ask me for my password and I roll into a ball."],
+    ask:["A hedgehog! Can I pet it? Carefully?","So small. Does it prick?"],
+    petted:["Not prickly at all, if you go the right way.","It sniffed my hand. I am honoured."]},
+  otter:{name:"Token",animal:"otter",sheds:"fur",young:"pup",
+    hello:"Eep. I am Token, the office otter. I follow you, and I bring my pebble. Stop, walk up to me and press E to pet me, and I will tell you what I know.",
+    pet:["Eep. This is my pebble. There is only one, and it is mine.","I keep it in a pocket under my arm. Otters have those.","You may pet me. You may not hold the pebble.","Eep eep. One otter, one pebble. It never leaves my paws."],
+    ask:["An otter! Can I pet it?","What is it holding? May I pet it?"],
+    petted:["It showed me the pebble. Only showed.","Sleek. Very sleek."]}
+};
+var PET_ORDER=["parrot","penguin","redpanda","capybara","hedgehog","otter"];
+/* the words of the choice itself */
+var PET_UI={row:"Your pet:",eyebrow:"Company",title:"Who comes along?",
+  intro:"Whoever you choose goes with you to all three places and knows the same hints and facts. You can change your mind at any time.",
+  place:"Anon, Bit and Patch",placeShort:"Anon, Bit, Patch",placeSub:"the animal of each place: a llama, an electric sheep and a dragon",
+  now:"With you now",stay:"Keep it as it is"};
+
 /* A day: one situation drawn for every slot of the chosen desk. */
 var level="privacy",picks={},SITS={},SIX=[],ORDER=[];
 /* Life around the player: colleagues who walk by, the knitter on the privacy desk, the lambs in the AI office. It is small
@@ -1121,14 +1165,17 @@ var LIFE={
   ask:["Are you an impostor?","Are you trying to hack us?","Who are you?","Show me your badge.","What is your name?","Where do you work? Which department?"],
   badge:["No. Here is my badge. Finance.","Only the coffee machine. Facilities, see the badge.","Legal. It says so on my badge.","Here it is. My badge, my photo.","It is on my badge. Have a look.","Payroll, second floor. See the badge?"], /* the answer to the question with the same number */
   knitter:{name:"Knitter",says:"The knitter: ",
-    none:"I am waiting for wool. Your llama sheds, you know, and I pick it up.",
+    /* {name}, {animal}, {Animal}, {sheds} and {Sheds} stand for whoever is with the player: Anon the llama and its wool, or a chosen pet */
+    none:"I am waiting for {sheds}. Your {animal} sheds, you know, and I pick it up.",
     scarf:"A scarf is on the needles. Handle three or four of those things on your desk and it will be done.",
-    more:"Gloves next, and a cap by the end of your day. Wool permitting.",
-    done:"All knitted. The wool is gone, and so is my afternoon.",
-    made:["One scarf. Llama-sized.","Gloves. Mind the thumbs.","A cap. With a bobble."],
-    say:["The knitter has left a scarf by the plant. It is made of Anon, more or less.","Gloves, by the plant. Knitted from what your llama left lying about.","And a cap. That is the whole set, and the day is nearly done."],
-    worn:["Anon is wearing the scarf. Anon is very pleased with Anon.","Gloves on. You can no longer feel the keys, but you look warm.","Cap on. The bobble is not up for discussion."]},
-  lambs:["A lamb! Three things done, and Bit has company.","A second lamb. They run on excitement and a very small battery.","Three lambs. That is a flock, and you have done all six."]
+    more:"Gloves next, and a cap by the end of your day. {Sheds} permitting.",
+    done:"All knitted. The {sheds} is gone, and so is my afternoon.",
+    made:["One scarf. {Animal}-sized.","Gloves. Mind the thumbs.","A cap. With a bobble."],
+    say:["The knitter has left a scarf by the plant. It is made of {name}, more or less.","Gloves, by the plant. Knitted from what your {animal} left lying about.","And a cap. That is the whole set, and the day is nearly done."],
+    worn:["{name} is wearing the scarf. {name} is very pleased with {name}.","Gloves on. You can no longer feel the keys, but you look warm.","Cap on. The bobble is not up for discussion."]},
+  lambs:["A lamb! Three things done, and Bit has company.","A second lamb. They run on excitement and a very small battery.","Three lambs. That is a flock, and you have done all six."],
+  /* the same three moments with a chosen pet: small ones of its kind */
+  young:["A {young}! Three things done, and {name} has company.","A second {young}. They run on excitement and very little sleep.","Three of them. That is a crowd, and you have done all six."]
 };
 function npcName(who){if(who==="knitter")return level==="privacy"?LIFE.knitter.name:"";return (NPCS[who]&&LEVELS[level][who])||(NPCS[who]?NPCS[who]["name"]:"")||"";} /* a place may give the expert or the manager its own title */
 function buildDay(lv,pk){
@@ -1261,6 +1308,62 @@ var DRAGON_SVG='<svg viewBox="0 0 54 62" width="100%" height="100%" aria-hidden=
   +'<circle cx="20" cy="22.500" r="4.300" fill="#fff" stroke="#1e2a35" stroke-width="1.800"/><circle cx="34" cy="22.500" r="4.300" fill="#fff" stroke="#1e2a35" stroke-width="1.800"/>'
   +'<circle cx="20.800" cy="23" r="2.400" fill="#1e2a35"/><circle cx="34.800" cy="23" r="2.400" fill="#1e2a35"/><circle cx="21.700" cy="22" r=".85" fill="#fff"/><circle cx="35.700" cy="22" r=".85" fill="#fff"/>'
   +'<ellipse cx="14.300" cy="29" rx="2.600" ry="1.900" fill="#ff8caa" opacity=".6"/><ellipse cx="39.700" cy="29" rx="2.600" ry="1.900" fill="#ff8caa" opacity=".6"/></svg>';
+/* The faces of the six pets, for the footer beside what they say and for the list they are chosen from. */
+var PET_SH='<svg viewBox="0 0 54 62" width="100%" height="100%" aria-hidden="true"><ellipse cx="27" cy="58" rx="18" ry="3.500" fill="rgba(59,36,24,.25)"/>';
+var PARROT_SVG=PET_SH
+  +'<path d="M21 18 L16 3 L28 13 Z M28 14 L34 1 L37 16 Z" fill="#ef6a4c" stroke="#3b2418" stroke-width="2.400" stroke-linejoin="round"/>'
+  +'<rect x="17" y="39" width="20" height="19" rx="8" fill="#3fbf8f" stroke="#3b2418" stroke-width="2.800"/><ellipse cx="27" cy="52" rx="6" ry="5" fill="#ffe08a"/>'
+  +'<ellipse cx="27" cy="29" rx="15.500" ry="15" fill="#3fbf8f" stroke="#3b2418" stroke-width="2.800"/>'
+  +'<ellipse cx="27" cy="31.500" rx="11.500" ry="10.500" fill="#fff7e6"/>'
+  +'<path d="M22.500 31 Q27 26.500 31.500 31 Q31 39.500 27 43 Q23 39.500 22.500 31 Z" fill="#ef6a4c" stroke="#3b2418" stroke-width="2.200" stroke-linejoin="round"/>'
+  +'<circle cx="19.500" cy="27.500" r="2.400" fill="#3b2418"/><circle cx="34.500" cy="27.500" r="2.400" fill="#3b2418"/><circle cx="20.300" cy="26.600" r=".8" fill="#fff"/><circle cx="35.300" cy="26.600" r=".8" fill="#fff"/>'
+  +'<circle cx="16.500" cy="34" r="2.600" fill="#ff9ec2" opacity=".6"/><circle cx="37.500" cy="34" r="2.600" fill="#ff9ec2" opacity=".6"/></svg>';
+var PENGUIN_SVG=PET_SH
+  +'<rect x="15" y="37" width="24" height="21" rx="9" fill="#2b4474" stroke="#3b2418" stroke-width="2.800"/><ellipse cx="27" cy="50" rx="8" ry="7" fill="#fff7e6"/>'
+  +'<path d="M26 14 Q23 8 19.500 9 M28 14 Q29 6 33.500 6.500" fill="none" stroke="#3b2418" stroke-width="2.400" stroke-linecap="round"/>'
+  +'<ellipse cx="27" cy="28" rx="15.500" ry="15" fill="#2b4474" stroke="#3b2418" stroke-width="2.800"/>'
+  +'<circle cx="21" cy="29" r="7.500" fill="#fff7e6"/><circle cx="33" cy="29" r="7.500" fill="#fff7e6"/><ellipse cx="27" cy="34" rx="9.500" ry="6.500" fill="#fff7e6"/>'
+  +'<path d="M23 32.500 L31 32.500 L27 38.500 Z" fill="#f2a23a" stroke="#3b2418" stroke-width="2.200" stroke-linejoin="round"/>'
+  +'<circle cx="20.500" cy="28" r="2.400" fill="#3b2418"/><circle cx="33.500" cy="28" r="2.400" fill="#3b2418"/><circle cx="21.300" cy="27.100" r=".8" fill="#fff"/><circle cx="34.300" cy="27.100" r=".8" fill="#fff"/>'
+  +'<circle cx="16.500" cy="34.500" r="2.500" fill="#ff9ec2" opacity=".6"/><circle cx="37.500" cy="34.500" r="2.500" fill="#ff9ec2" opacity=".6"/></svg>';
+var REDPANDA_SVG=PET_SH
+  +'<rect x="17" y="40" width="20" height="18" rx="8" fill="#4a2a1c" stroke="#3b2418" stroke-width="2.800"/>'
+  +'<path d="M13 22 L9 6 L23 13 Z M41 22 L45 6 L31 13 Z" fill="#d8672f" stroke="#3b2418" stroke-width="2.600" stroke-linejoin="round"/><path d="M14.500 17 L12.500 9.500 L19 13 Z M39.500 17 L41.500 9.500 L35 13 Z" fill="#fff7e6"/>'
+  +'<ellipse cx="27" cy="29" rx="16" ry="14.500" fill="#d8672f" stroke="#3b2418" stroke-width="2.800"/>'
+  +'<ellipse cx="16.500" cy="34" rx="5.500" ry="5" fill="#fff7e6"/><ellipse cx="37.500" cy="34" rx="5.500" ry="5" fill="#fff7e6"/><ellipse cx="27" cy="36" rx="7" ry="5.500" fill="#fff7e6"/>'
+  +'<ellipse cx="20" cy="21.500" rx="2.600" ry="1.700" fill="#fff7e6"/><ellipse cx="34" cy="21.500" rx="2.600" ry="1.700" fill="#fff7e6"/>'
+  +'<path d="M19.500 29 L17 36 M34.500 29 L37 36" fill="none" stroke="#a8431c" stroke-width="2.400" stroke-linecap="round"/>'
+  +'<circle cx="20.500" cy="27" r="2.300" fill="#3b2418"/><circle cx="33.500" cy="27" r="2.300" fill="#3b2418"/><circle cx="21.300" cy="26.100" r=".8" fill="#fff"/><circle cx="34.300" cy="26.100" r=".8" fill="#fff"/>'
+  +'<ellipse cx="27" cy="33.500" rx="2.600" ry="1.900" fill="#3b2418"/><path d="M27 35.500 v2 M23.500 38.500 Q27 40.500 30.500 38.500" fill="none" stroke="#3b2418" stroke-width="1.900" stroke-linecap="round"/></svg>';
+var CAPYBARA_SVG=PET_SH
+  +'<rect x="16" y="41" width="22" height="17" rx="8" fill="#b98a5a" stroke="#3b2418" stroke-width="2.800"/>'
+  +'<circle cx="13" cy="19" r="4" fill="#8a6240" stroke="#3b2418" stroke-width="2.400"/><circle cx="41" cy="19" r="4" fill="#8a6240" stroke="#3b2418" stroke-width="2.400"/>'
+  +'<rect x="11" y="15" width="32" height="30" rx="13" fill="#b98a5a" stroke="#3b2418" stroke-width="2.800"/>'
+  +'<rect x="17.500" y="29" width="19" height="14.500" rx="7" fill="#a37548"/>'
+  +'<circle cx="27" cy="9.500" r="6.300" fill="#f2a23a" stroke="#3b2418" stroke-width="2.400"/><ellipse cx="30.500" cy="3.800" rx="3.600" ry="1.800" transform="rotate(-28 30.500 3.800)" fill="#3fbf8f" stroke="#3b2418" stroke-width="1.800"/>'
+  +'<path d="M16.500 26.500 h6 M31.500 26.500 h6" fill="none" stroke="#3b2418" stroke-width="2.400" stroke-linecap="round"/><path d="M17.200 27 a2.400 2.400 0 0 0 4.600 0 Z M32.200 27 a2.400 2.400 0 0 0 4.600 0 Z" fill="#3b2418"/>'
+  +'<ellipse cx="23.500" cy="33" rx="1.300" ry="1.900" fill="#3b2418"/><ellipse cx="30.500" cy="33" rx="1.300" ry="1.900" fill="#3b2418"/>'
+  +'<path d="M23.500 39 Q27 41 30.500 39" fill="none" stroke="#3b2418" stroke-width="1.900" stroke-linecap="round"/>'
+  +'<circle cx="15.500" cy="33" r="2.400" fill="#ff9ec2" opacity=".6"/><circle cx="38.500" cy="33" r="2.400" fill="#ff9ec2" opacity=".6"/></svg>';
+var HEDGEHOG_SVG=PET_SH
+  +'<path d="M8 42 L3 33 L9 32 L4 23 L11 23.500 L8 14 L15.500 17 L15 7.500 L21.500 13 L24 4 L28.500 12 L33 4.500 L35 13.500 L41.500 8.500 L40.500 17.500 L47.500 15.500 L44 24 L51 24.500 L45.500 32 L51 34 L46 42 Z" fill="#7a5638" stroke="#3b2418" stroke-width="2.400" stroke-linejoin="round"/>'
+  +'<rect x="16" y="42" width="22" height="16" rx="8" fill="#f6dfc0" stroke="#3b2418" stroke-width="2.800"/>'
+  +'<circle cx="13.500" cy="27" r="3.600" fill="#e6c8a0" stroke="#3b2418" stroke-width="2.200"/><circle cx="40.500" cy="27" r="3.600" fill="#e6c8a0" stroke="#3b2418" stroke-width="2.200"/>'
+  +'<path d="M27 20 Q41 20 41.500 34 Q41 46 27 47 Q13 46 12.500 34 Q13 20 27 20 Z" fill="#f6dfc0" stroke="#3b2418" stroke-width="2.800" stroke-linejoin="round"/>'
+  +'<circle cx="20.500" cy="32" r="2.400" fill="#3b2418"/><circle cx="33.500" cy="32" r="2.400" fill="#3b2418"/><circle cx="21.300" cy="31.100" r=".8" fill="#fff"/><circle cx="34.300" cy="31.100" r=".8" fill="#fff"/>'
+  +'<ellipse cx="27" cy="38" rx="3" ry="2.300" fill="#3b2418"/><path d="M23.500 42 Q27 44 30.500 42" fill="none" stroke="#3b2418" stroke-width="1.900" stroke-linecap="round"/>'
+  +'<circle cx="16.500" cy="38" r="2.500" fill="#ff9ec2" opacity=".6"/><circle cx="37.500" cy="38" r="2.500" fill="#ff9ec2" opacity=".6"/></svg>';
+var OTTER_SVG=PET_SH
+  +'<rect x="17" y="40" width="20" height="18" rx="8" fill="#8a5a3c" stroke="#3b2418" stroke-width="2.800"/><ellipse cx="27" cy="52" rx="6" ry="5" fill="#f0d9b5"/>'
+  +'<circle cx="12.500" cy="19" r="3.600" fill="#6b452b" stroke="#3b2418" stroke-width="2.400"/><circle cx="41.500" cy="19" r="3.600" fill="#6b452b" stroke="#3b2418" stroke-width="2.400"/>'
+  +'<ellipse cx="27" cy="28" rx="16.500" ry="14" fill="#8a5a3c" stroke="#3b2418" stroke-width="2.800"/>'
+  +'<ellipse cx="27" cy="34.500" rx="10.500" ry="7" fill="#f0d9b5"/>'
+  +'<circle cx="19.500" cy="25.500" r="2.300" fill="#3b2418"/><circle cx="34.500" cy="25.500" r="2.300" fill="#3b2418"/><circle cx="20.300" cy="24.600" r=".8" fill="#fff"/><circle cx="35.300" cy="24.600" r=".8" fill="#fff"/>'
+  +'<ellipse cx="27" cy="31.500" rx="3.200" ry="2.300" fill="#3b2418"/><path d="M27 33.800 v2 M23 37.500 Q27 39.800 31 37.500" fill="none" stroke="#3b2418" stroke-width="1.900" stroke-linecap="round"/>'
+  +'<path d="M17.500 34 L10 32.500 M17.500 36.500 L10.500 38 M36.500 34 L44 32.500 M36.500 36.500 L43.500 38" fill="none" stroke="#3b2418" stroke-width="1.400" stroke-linecap="round"/>'
+  +'<circle cx="14.500" cy="30.500" r="2.400" fill="#ff9ec2" opacity=".6"/><circle cx="39.500" cy="30.500" r="2.400" fill="#ff9ec2" opacity=".6"/></svg>';
+var PET_SVG={llama:LLAMA_SVG,sheep:SHEEP_SVG,dragon:DRAGON_SVG,parrot:PARROT_SVG,penguin:PENGUIN_SVG,redpanda:REDPANDA_SVG,capybara:CAPYBARA_SVG,hedgehog:HEDGEHOG_SVG,otter:OTTER_SVG};
+var petKey=''; /* the pet the player chose: a key of PETS, or '' for the animal of each place */
 function fillInka(root){var n=(root||document).querySelectorAll('[data-inka]');for(var i=0;i<n.length;i++)n[i].innerHTML=INKA_SVG;}
 fillInka();
 
@@ -1300,7 +1403,7 @@ function saveGame(){
   if(level==='privacy')o.knit=[knit.wool,knit.made,knit.worn]; /* what the knitter has made of Anon's wool, and who wears it */
   sset(KEY_SAVE,o);return o;
 }
-function saveSettings(){sset(KEY_SET,{muted:muted,read:readOn});}
+function saveSettings(){var o={muted:muted,read:readOn};if(petKey)o.pet=petKey;sset(KEY_SET,o);}
 function resume(given,quiet){ /* given: a day handed over by the portal, and not the one in storage */
   var s=given||sget(KEY_SAVE);
   if(!s||s.v!==1||!s.meters||!Array.isArray(s.log)){sdel(KEY_SAVE);start();return;}
@@ -1343,7 +1446,8 @@ function paintStart(){
   if(last&&ends[last.level])t+=' Your last finished day'+(last.desk?' ('+last.desk+')':'')+' ended with '+ends[last.level]+'.';
   note.textContent=t;
   if(s||last||sget(KEY_SEEN)||sget(KEY_SET)){var d=el('button','ghost dyn','Delete saved data');d.type='button';
-    d.addEventListener('click',function(){sdel(KEY_SAVE);sdel(KEY_LAST);sdel(KEY_SET);sdel(KEY_SEEN);memBadges=null;paintShelf();paintStart();$('start').focus();});row.appendChild(d);}
+    d.addEventListener('click',function(){sdel(KEY_SAVE);sdel(KEY_LAST);sdel(KEY_SET);sdel(KEY_SEEN);memBadges=null;petKey='';paintShelf();paintStart();$('start').focus();});row.appendChild(d);}
+  paintPetRow();
 }
 
 /* ---------- Read aloud: the browser's own speech, and only with a voice that runs on this device.
@@ -1506,6 +1610,12 @@ var sfx={
   whoosh:function(){tone(170,.3,'sawtooth',0,560);tone(90,.32,'triangle',.02,260);},
   hiss:function(){for(var i=0;i<13;i++)chime(2700+Math.random()*2500,.1,i*.14,.007);},
   bipbop:function(){chime(988,.1,0,.03);chime(659,.16,.13,.03);},
+  squawk:function(){[0,.3].forEach(function(w,i){var v=i?.7:1;chime(1397,.08,w,.03*v);chime(1047,.14,w+.09,.03*v);});}, /* the parrot says it twice */
+  honk:function(){chime(392,.16,0,.045);chime(330,.26,.15,.04);},
+  twit:function(){chime(1568,.07,0,.022);chime(1865,.07,.08,.022);chime(2093,.12,.16,.02);},
+  hmm:function(){chime(165,.6,0,.05);chime(175,.7,.2,.035);},
+  snf:function(){chime(740,.05,0,.02);chime(784,.05,.1,.02);chime(740,.05,.2,.02);},
+  eep:function(){chime(1175,.09,0,.026);chime(1568,.16,.08,.026);},
   puff:function(){chime(392,.14,0,.02);},
   hi:function(){chime(784,.1,0,.022);chime(988,.14,.09,.02);}
 };
@@ -1549,7 +1659,7 @@ function fmtClock(min){
 /* The footer keeps its height. A line too long for it grows upwards over the picture, and the two round buttons move up
    by as much, so that it never covers them. */
 function footLift(){var over=hintEl.classList.contains('talk')?Math.max(0,footEl.offsetHeight+10-hintEl.offsetHeight):0;canvas.parentNode.style.setProperty('--lift',over+'px');}
-function footIs(l){var f=l?(level==='ai'?2:level==='cyber'?3:1):0;if(footFace===f)return;footFace=f;var s=$('inka-btn').firstChild;if(s)s.innerHTML=f===3?DRAGON_SVG:f===2?SHEEP_SVG:f===1?LLAMA_SVG:INKA_SVG;} /* whose face is beside the line in the footer */
+function footIs(l){var f=l?(petKey||(level==='ai'?2:level==='cyber'?3:1)):0;if(footFace===f)return;footFace=f;var s=$('inka-btn').firstChild;if(s)s.innerHTML=typeof f==='string'?PET_SVG[f]:f===3?DRAGON_SVG:f===2?SHEEP_SVG:f===1?LLAMA_SVG:INKA_SVG;} /* whose face is beside the line in the footer */
 function say(text,long,who){
   footEl.textContent=text;hintEl.classList.add('talk');toastT=long?Math.max(7,text.length/12):6;
   if(who==='llama'){footIs(true);llama.talk=toastT;}else{footIs(false);llama.talk=0;inkaHop=0.800;}
@@ -1741,7 +1851,7 @@ function closeDialog(){
   if(d.planes){flags.marketingSent=true;planesT=6;}
   if(d.breach)spawn('breach');
   if(visitor&&visitor.id===id){phishDone++;visitor.state='leaving';visitor.t=0;visitor.pts=null;visitor.happy=!!d.storm;if(d.storm)mailStorm();
-    if(level==='cyber'&&d.grade==='good'&&!fire&&!reduceMotion){startFire(-1,visitor.x,visitor.y+6);say(LLAMA.dragon.toast,false,'llama');}} /* reported: Patch toasts the note he left */
+    if(level==='cyber'&&!petKey&&d.grade==='good'&&!fire&&!reduceMotion){startFire(-1,visitor.x,visitor.y+6);say(LLAMA.dragon.toast,false,'llama');}} /* reported: Patch toasts the note he left */
   saveGame();canvas.focus();
 }
 
@@ -2143,12 +2253,13 @@ window.addEventListener('keydown',function(e){
     return;
   }
   if(state==='dialog'&&dialog&&!dialog.done&&e.key==='Escape'){leaveCard();e.preventDefault();return;}
-  if(state==='dialog'&&dialog&&(dialog.npc||dialog.travel)&&/^[1-9]$/.test(e.key)){var nb=card.querySelectorAll('.opt')[+e.key-1];if(nb)nb.click();e.preventDefault();return;}
+  if(state==='dialog'&&dialog&&(dialog.npc||dialog.travel||dialog.pets)&&/^[1-9]$/.test(e.key)){var nb=card.querySelectorAll('.opt')[+e.key-1];if(nb)nb.click();e.preventDefault();return;}
   if(state==='dialog'&&dialog&&dialog.id&&!dialog.done&&(e.key==='1'||e.key==='2'||e.key==='3')){choose(+e.key-1);e.preventDefault();return;}
   if(state==='dialog'&&dialog&&!dialog.done&&(e.key==='h'||e.key==='H')){showHint();e.preventDefault();return;}
   if(state!=='play')return;
   if(e.key==='f'||e.key==='F'){if(!e.repeat)toggleFlip();e.preventDefault();return;}
   if(e.key==='n'||e.key==='N'){if(!e.repeat)goNext();e.preventDefault();return;}
+  if(e.key==='p'||e.key==='P'){if(!e.repeat)openPets();e.preventDefault();return;}
   if(e.key==='e'||e.key==='E'){actHeld=true;if(!e.repeat)doAct();e.preventDefault();return;}
   if(e.key===' '){if(document.activeElement.tagName!=='BUTTON'){if(!e.repeat)doJump();e.preventDefault();}return;}
   var k=KEYMAP[e.key];if(k){keys[k]=true;target=null;e.preventDefault();}
@@ -2505,9 +2616,9 @@ function llamaOffSolid(){
   var nf=nearestFree(c,r);if(nf){llama.x=(nf[0]+.5)*T;llama.y=(nf[1]+.5)*T;llama.pts=[];llama.vz=170;llama.z=1;}
 }
 function petLlama(){
-  var L=llama,PT=petOf();L.pets++;L.pet=1.300;L.pts=[];if(level==='ai')sfx.boop();else if(level==='cyber')sfx.purr();else sfx.hum();
+  var L=llama,PT=petOf();L.pets++;L.pet=1.300;L.pts=[];petSound(false);
   if(!reduceMotion)for(var i=0;i<4;i++)parts.push({k:'heart',x:L.x+(Math.random()-.5)*22,y:L.y-34*LS,vx:(Math.random()-.5)*28,vy:-32-Math.random()*22,life:1.200,max:1.200,size:7+Math.random()*3,delay:i*.1,col:level==='ai'?'#5ad1c5':level==='cyber'?'#ffb648':'#ef6a4c'});
-  if(level==='cyber'&&L.pets%3===0&&fireReady()){var bi=nearestBurn(1e9);if(bi>=0){startFire(bi);say(PT.fire[(fireN-1)%PT.fire.length],false,'llama');return;}} /* every third time: a happy flame */
+  if(level==='cyber'&&!petKey&&L.pets%3===0&&fireReady()){var bi=nearestBurn(1e9);if(bi>=0){startFire(bi);say(PT.fire[(fireN-1)%PT.fire.length],false,'llama');return;}} /* every third time: a happy flame */
   if(L.pets%2){say(PT.pet[Math.floor(L.pets/2)%PT.pet.length],false,'llama');return;}
   var ids=active.map(function(a){return a.id;}).filter(function(id){return SITS[id]&&SITS[id].hint;});
   if(ids.length){var id=ids[L.hintN++%ids.length];say(LLAMA.about.replace('{what}',SITS[id].title)+' '+SITS[id].hint,true,'llama');}
@@ -2538,7 +2649,7 @@ function stepLlama(dt){
   LLAMA_ACT.x=L.x;LLAMA_ACT.y=L.y;LLAMA_ACT.pill='E: pet '+petOf().name;
   if(state!=='play'||toastT>0)return;
   if(!L.hi&&playT>9){L.hi=true;llamaSay(petOf().hello);return;}
-  if(level==='cyber'){fireCool-=dt;if(fireCool<=0){fireCool=70+Math.random()*50;var bi=nearestBurn(250);if(bi>=0&&fireReady()&&!L.moving){startFire(bi);llamaSay(petOf().fire[(fireN-1)%petOf().fire.length]);return;}}} /* now and then, near a loose sheet */
+  if(level==='cyber'&&!petKey){fireCool-=dt;if(fireCool<=0){fireCool=70+Math.random()*50;var bi=nearestBurn(250);if(bi>=0&&fireReady()&&!L.moving){startFire(bi);llamaSay(petOf().fire[(fireN-1)%petOf().fire.length]);return;}}} /* now and then, near a loose sheet */
   L.factT-=dt;if(L.factT<=0){L.factT=55+Math.random()*30;llamaSay(nextLlamaFact());}
 }
 /* The ribbon behind the player: three thin stripes in the colours of the place (teal, mustard and coral on the desk; teal,
@@ -2637,14 +2748,226 @@ function drawLlama(){
   ctx.fillStyle='rgba(70,35,10,'+(.26*sh).toFixed(3)+')';ctx.beginPath();ctx.ellipse(x+1,L.y+1,14*sh*LS,5*sh*LS,0,0,7);ctx.fill();
   ctx.save();ctx.translate(x,y-bob);ctx.scale(L.dir*LS,LS);ctx.rotate(wig);
   ctx.lineJoin='round';ctx.lineCap='round';
-  if(level==='ai')sheepParts(L,walk,happy);else if(level==='cyber')dragonParts(L,walk,happy);else llamaParts(L,walk,happy,o);
+  petParts(petKind(),L,walk,happy,o);
   ctx.restore();
   if(L.talk>0){ /* it is saying something: a small bubble over its head */
-    var bx=x+L.dir*6*LS,by=y-(level==='ai'?49:level==='cyber'?48:52)*LS-bob,t3=reduceMotion?1:tAnim*5;
+    var bx=x+L.dir*6*LS,by=y-PET_TOP[petKind()]*LS-bob,t3=reduceMotion?1:tAnim*5;
     ctx.fillStyle=AI?'#1b2743':'#fff';ctx.strokeStyle=o===OUT&&AI?'#5ad1c5':o;ctx.lineWidth=2;R(bx-11,by-7,22,13,6.500)();ctx.fill();ctx.stroke();
     ctx.fillStyle=AI?'#5ad1c5':o;for(i=0;i<3;i++){ctx.globalAlpha=reduceMotion?1:.35+.65*Math.max(0,Math.sin(t3-i*.9));ctx.beginPath();ctx.arc(bx-5+i*5,by-.5,1.500,0,7);ctx.fill();}ctx.globalAlpha=1;
   }
 }
+/* ---------- The pets a player can choose in place of the animal of each place: Echo the parrot, Ping the penguin, Cookie the
+   red panda, Cache the capybara, Hash the hedgehog and Token the otter. Each is drawn in the llama's frame: the ground between
+   its feet is the origin, it looks to the right, and it is about as tall as the llama. They are figures of the game's own,
+   drawn to be liked: a big head, an eye with a light in it, a blush. Names and lines: PETS in content.js. ---------- */
+function petEll(x,y,rx,ry,fill,o,lw,rot){ctx.fillStyle=fill;ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot||0,0,7);ctx.fill();if(o){ctx.strokeStyle=o;ctx.lineWidth=lw||1.800;ctx.stroke();}}
+function petLegs(L,walk,xs,ph,h,w,col,o,lift){xs.forEach(function(lx,k){var up=walk?Math.max(0,Math.sin(L.step+ph+k*Math.PI))*(lift||2.800):0;
+  ctx.fillStyle=col;ctx.strokeStyle=o;ctx.lineWidth=1.700;R(lx-w/2,-h,w,h-up,Math.min(2.200,w/2))();ctx.fill();ctx.stroke();});}
+function petEye(x,y,r,happy,o){
+  if(happy){ctx.strokeStyle=o;ctx.lineWidth=1.500;ctx.beginPath();ctx.arc(x,y+.6,r,Math.PI*1.100,Math.PI*1.900);ctx.stroke();return;}
+  ctx.fillStyle=o;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+r*.36,y-r*.4,r*.38,0,7);ctx.fill();
+}
+function petBlush(x,y){ctx.fillStyle='rgba(255,140,170,.62)';ctx.beginPath();ctx.ellipse(x,y,2.100,1.450,0,0,7);ctx.fill();}
+/* The knitter's scarf on a chosen pet: a band around the neck from a to b, one end hanging down to c. */
+function petScarf(o,ax,ay,bx,by,cx,cy){
+  if(!knit.worn[0]||level!=='privacy')return;
+  ctx.lineCap='round';
+  function band(){ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.moveTo(ax+(bx-ax)*.25,ay+(by-ay)*.25+.6);ctx.lineTo(cx,cy);}
+  ctx.strokeStyle=o;ctx.lineWidth=6.600;band();ctx.stroke();
+  ctx.strokeStyle='#2fa7a0';ctx.lineWidth=4;band();ctx.stroke();
+  ctx.strokeStyle='#f2b632';ctx.lineWidth=4;ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(cx+(ax-cx)*.34,cy+(ay-cy)*.34);ctx.lineTo(cx+(ax-cx)*.2,cy+(ay-cy)*.2);ctx.stroke();ctx.lineCap='round';
+}
+/* Echo, the parrot: green, a yellow face, a coral beak, three tail feathers and a crest. Happy, it flaps. */
+function parrotParts(L,walk,happy,o){
+  var t=reduceMotion?0:tAnim,flap=happy?Math.sin(t*26)*.55:Math.sin(t*2.100)*.04,cr=Math.sin(t*2.600)*.6+(happy?-1.500:0);
+  [['#2f8fd0',-21,-4.500],['#ef6a4c',-22,-9.500],['#f2b632',-18.500,-1]].forEach(function(f){ctx.fillStyle=f[0];ctx.strokeStyle=o;ctx.lineWidth=1.600;P([-4,-15,f[1],f[2],-6,-9])();ctx.fill();ctx.stroke();});
+  petLegs(L,walk,[-2.500,3.500],0,6.500,2.600,'#f2a23a',o,3);
+  petEll(-.5,-15.500,9.300,10.300,'#3fbf8f',o,2);
+  petEll(3,-12.500,5.200,6.800,'#ffe08a');
+  ctx.save();ctx.translate(-4.500,-21);ctx.rotate(.25-flap);petEll(-1,6,4.600,8.200,'#2a9d76',o,1.700);
+  ctx.strokeStyle=o;ctx.lineWidth=1.100;ctx.beginPath();ctx.moveTo(-2.500,8);ctx.lineTo(-1.500,12);ctx.moveTo(.5,8.500);ctx.lineTo(.8,12.500);ctx.stroke();ctx.restore();
+  petScarf(o,-2,-21.800,10.500,-20.300,-3.500,-14.500);
+  ctx.fillStyle='#ef6a4c';ctx.strokeStyle=o;ctx.lineWidth=1.400; /* the crest */
+  P([-.5,-35,-3.500+cr,-44,4.500,-37])();ctx.fill();ctx.stroke();P([3,-37,5+cr,-46.500,9.500,-36])();ctx.fill();ctx.stroke();
+  petEll(5,-29,9.200,8.800,'#3fbf8f',o,2);
+  petEll(8.200,-28,5.400,5.600,'#fff7e6');
+  ctx.fillStyle='#ef6a4c';ctx.strokeStyle=o;ctx.lineWidth=1.600;ctx.beginPath();ctx.moveTo(11.800,-32);ctx.quadraticCurveTo(20,-31.500,16.200,-23.500);ctx.quadraticCurveTo(14,-26.500,11.500,-26.500);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#b5482f';ctx.beginPath();ctx.moveTo(11.500,-26.500);ctx.quadraticCurveTo(13.500,-23,15,-24.500);ctx.quadraticCurveTo(13.500,-26.500,11.500,-26.500);ctx.fill();ctx.stroke();
+  petEye(8.300,-30,2,happy,o);petBlush(7.500,-24.800);
+}
+/* Ping, the penguin: navy and white, an orange beak and feet, a small tuft. It waddles, and happy it lifts its flippers. */
+function penguinParts(L,walk,happy,o){
+  var t=reduceMotion?0:tAnim,wad=walk?Math.sin(L.step)*.09:0,fl=happy?-.9+Math.sin(t*24)*.3:0;
+  ctx.save();ctx.rotate(wad);
+  [-4,4.500].forEach(function(fx,k){var up=walk?Math.max(0,Math.sin(L.step+k*Math.PI))*2.400:0;petEll(fx+1.500,-1.400-up,4.200,2.200,'#f2a23a',o,1.600);});
+  ctx.save();ctx.translate(-7,-22);ctx.rotate(.35-fl*.5);petEll(-1.500,6.500,3.300,8,'#243a63',o,1.700);ctx.restore();
+  petEll(0,-16.500,10.300,15,'#2b4474',o,2);
+  petEll(2.800,-13.500,7,11,'#fff7e6');
+  petScarf(o,-6.500,-24.300,9.500,-23.300,-4.500,-16.500);
+  petEll(1.500,-31.500,9,8.600,'#2b4474',o,2);
+  ctx.strokeStyle=o;ctx.lineWidth=1.700;ctx.beginPath();ctx.moveTo(.5,-39.500);ctx.quadraticCurveTo(-1.500,-42,-3,-41.500);ctx.moveTo(2,-39.800);ctx.quadraticCurveTo(2.500,-43.500,5,-43.500);ctx.stroke();
+  petEll(4.800,-30.200,5.800,5.900,'#fff7e6');
+  ctx.fillStyle='#f2a23a';ctx.strokeStyle=o;ctx.lineWidth=1.600;P([9.500,-31.500,16.500,-29,9.500,-26.800])();ctx.fill();ctx.stroke();
+  ctx.strokeStyle=o;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(10,-29.200);ctx.lineTo(14.500,-29);ctx.stroke();
+  petEye(6,-32,2,happy,o);petBlush(5,-26.800);
+  ctx.save();ctx.translate(4.500,-22);ctx.rotate(-.2+fl);petEll(1,6,3.100,7.600,'#2b4474',o,1.700);ctx.restore();
+  ctx.restore();
+}
+/* Cookie, the red panda: russet, a ringed tail carried high, white ears and cheeks, dark legs. */
+function redpandaParts(L,walk,happy,o){
+  var t=reduceMotion?0:tAnim,wag=Math.sin(t*(happy?16:2.200))*(happy?.22:.07),ear=Math.sin(t*2.400)*.4,i;
+  petLegs(L,walk,[-8,5.500],Math.PI/2,8.500,4.200,'#4a2a1c',o);
+  ctx.save();ctx.translate(-10,-14);ctx.rotate(wag); /* the tail: thick, ringed, curling up */
+  ctx.lineCap='round';ctx.strokeStyle=o;ctx.lineWidth=11.600;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-13,-2,-11,-16);ctx.stroke();
+  ctx.strokeStyle='#d8672f';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-13,-2,-11,-16);ctx.stroke();
+  ctx.strokeStyle='#f6dfc0';ctx.lineWidth=8;ctx.lineCap='butt';
+  for(i=0;i<3;i++){var u=.3+i*.26,u2=u+.1,ax=2*(1-u)*u*-13+u*u*-11,ay=2*(1-u)*u*-2+u*u*-16,bx=2*(1-u2)*u2*-13+u2*u2*-11,by=2*(1-u2)*u2*-2+u2*u2*-16;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();}
+  ctx.lineCap='round';ctx.restore();
+  petEll(-2,-13.500,12,8.200,'#d8672f',o,2);
+  petEll(-1,-10.500,7.500,4.500,'#4a2a1c');
+  petLegs(L,walk,[-4,9],0,8.500,4.200,'#4a2a1c',o);
+  petScarf(o,2,-19.500,11.500,-15.500,1,-10.500);
+  ctx.fillStyle='#d8672f';ctx.strokeStyle=o;ctx.lineWidth=1.700; /* the ears */
+  P([2.500,-27,1.500+ear,-35.500,8,-30])();ctx.fill();ctx.stroke();P([11,-30.500,16.500-ear,-35.500,16.500,-26.500])();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#fff7e6';P([3.800,-28.500,3.200+ear,-33,6.500,-30])();ctx.fill();P([12.500,-30,15.300-ear,-33,15.300,-28])();ctx.fill();
+  petEll(9.500,-23,9.200,8.400,'#d8672f',o,2);
+  petEll(6,-20,3.600,3.300,'#fff7e6');petEll(14,-20,3.600,3.300,'#fff7e6');petEll(10.500,-19.200,4.200,3.300,'#fff7e6');
+  petEll(6.300,-26.800,1.500,1.100,'#fff7e6');petEll(13.300,-26.800,1.500,1.100,'#fff7e6');
+  ctx.strokeStyle='#a8431c';ctx.lineWidth=1.500;ctx.beginPath();ctx.moveTo(6.200,-22.500);ctx.lineTo(4.800,-18.500);ctx.moveTo(13.600,-22.500);ctx.lineTo(15.200,-18.500);ctx.stroke();
+  petEye(6.800,-24.200,1.800,happy,o);petEye(13.200,-24.200,1.800,happy,o);
+  petEll(10.500,-20.600,1.500,1.100,o);
+  ctx.strokeStyle=o;ctx.lineWidth=1.100;ctx.beginPath();ctx.moveTo(10.500,-19.600);ctx.lineTo(10.500,-18.600);ctx.moveTo(8.800,-17.800);ctx.quadraticCurveTo(10.500,-16.900,12.200,-17.800);ctx.stroke();
+  petBlush(4.200,-19.500);
+}
+/* Cache, the capybara: a calm brick of an animal, sleepy eyes, and an orange it balances on its head. */
+function capybaraParts(L,walk,happy,o){
+  var t=reduceMotion?0:tAnim,ear=Math.sin(t*2)*.3,bal=walk?Math.sin(L.step)*.7:0;
+  petLegs(L,walk,[-9,5],Math.PI/2,8,4.600,'#8a6240',o,2.200);
+  ctx.fillStyle='#b98a5a';ctx.strokeStyle=o;ctx.lineWidth=2;R(-15,-23,26,16.500,8)();ctx.fill();ctx.stroke();
+  petEll(-3,-9.500,9,3.200,'#d2a878');
+  petLegs(L,walk,[-5,9],0,8,4.600,'#a37548',o,2.200);
+  petScarf(o,3,-23.500,12,-18,2.500,-13);
+  petEll(4.500,-31.800+ear,2.400,2.600,'#8a6240',o,1.600);
+  ctx.fillStyle='#b98a5a';ctx.strokeStyle=o;ctx.lineWidth=2;R(2,-32,17,14,6)();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#a37548';R(12,-27.500,7.200,9.200,3.600)();ctx.fill();
+  ctx.strokeStyle=o;ctx.lineWidth=2;R(2,-32,17,14,6)();ctx.stroke();
+  petEll(17.200,-25.500,1,1.500,o);
+  ctx.strokeStyle=o;ctx.lineWidth=1.200;ctx.beginPath();ctx.moveTo(14.500,-20.800);ctx.quadraticCurveTo(16.500,-19.800,18.300,-21);ctx.stroke();
+  if(happy){petEye(9.500,-27.500,1.900,true,o);}
+  else{ctx.fillStyle=o;ctx.beginPath();ctx.arc(9.500,-27.300,1.900,0,7);ctx.fill();ctx.fillStyle='#b98a5a';ctx.fillRect(7.300,-29.600,4.400,1.900);ctx.strokeStyle=o;ctx.lineWidth=1.200;ctx.beginPath();ctx.moveTo(7.400,-27.800);ctx.lineTo(11.600,-27.800);ctx.stroke();}
+  petBlush(9,-23);
+  petEll(9+bal,-35.600,3.700,3.500,'#f2a23a',o,1.600); /* the orange */
+  ctx.fillStyle='#3fbf8f';ctx.strokeStyle=o;ctx.lineWidth=1.100;ctx.beginPath();ctx.ellipse(10.800+bal,-39.300,2.300,1.100,-.5,0,7);ctx.fill();ctx.stroke();
+}
+/* Hash, the hedgehog: a round back of spines, a cream face with a pointed nose, very small feet. Happy, the spines stand up. */
+function hedgehogParts(L,walk,happy,o){
+  var t=reduceMotion?0:tAnim,up=happy?2.200:Math.sin(t*2.300)*.4,i,a,n=11;
+  petLegs(L,walk,[-7,4],Math.PI/2,4.500,3.600,'#e6c8a0',o,2);
+  ctx.fillStyle='#7a5638';ctx.strokeStyle=o;ctx.lineWidth=1.400; /* the spines, back to front */
+  for(i=0;i<n;i++){a=Math.PI*(1.020+i*.082);var cx=-2+Math.cos(a)*11.500,cy=-11+Math.sin(a)*10.500,tx=-2+Math.cos(a-.06)*(16+up),ty=-11+Math.sin(a-.06)*(15+up),w=.2;
+    P([-2+Math.cos(a-w)*11,-11+Math.sin(a-w)*10,tx,ty,-2+Math.cos(a+w)*11,-11+Math.sin(a+w)*10])();ctx.fill();ctx.stroke();}
+  ctx.beginPath();ctx.ellipse(-2,-11,12.500,11,0,Math.PI*.98,Math.PI*2.020);ctx.lineTo(10,-3.500);ctx.lineTo(-13,-3.500);ctx.closePath();ctx.fillStyle='#8f6844';ctx.lineWidth=1.800;ctx.fill();ctx.stroke();
+  ctx.strokeStyle='#5d3f27';ctx.lineWidth=1.200;for(i=0;i<5;i++){ctx.beginPath();ctx.moveTo(-9+i*3.600,-17+Math.abs(i-2)*1.300);ctx.lineTo(-10+i*3.600,-13.500+Math.abs(i-2)*1.300);ctx.stroke();}
+  petLegs(L,walk,[-3,8],0,4.500,3.600,'#f6dfc0',o,2);
+  petEll(5,-17.500,2.600,2.900,'#e6c8a0',o,1.500);
+  ctx.fillStyle='#f6dfc0';ctx.strokeStyle=o;ctx.lineWidth=1.900;ctx.beginPath();ctx.moveTo(3,-15.500);ctx.quadraticCurveTo(12,-18,19,-8.500);ctx.quadraticCurveTo(13,-2.500,3.500,-4);ctx.quadraticCurveTo(-.5,-9.500,3,-15.500);ctx.closePath();ctx.fill();ctx.stroke();
+  petScarf(o,1.800,-14.300,3.800,-6,-2.500,-8);
+  petEll(18.800,-8.800,1.700,1.500,o);
+  petEye(10.800,-11.500,1.900,happy,o);petBlush(9,-7.300);
+  ctx.strokeStyle=o;ctx.lineWidth=1.100;ctx.beginPath();ctx.moveTo(13.500,-5.800);ctx.quadraticCurveTo(15.300,-5,16.800,-6.300);ctx.stroke();
+}
+/* Token, the otter: long and brown with a cream front, whiskers, a thick tail, and a pebble it never puts down. */
+function otterParts(L,walk,happy,o){
+  var t=reduceMotion?0:tAnim,wag=Math.sin(t*(happy?15:2))*(happy?.2:.06);
+  ctx.save();ctx.translate(-11,-11);ctx.rotate(wag);ctx.lineCap='round'; /* the tail */
+  ctx.fillStyle='#7d5234';ctx.strokeStyle=o;ctx.lineWidth=1.900;ctx.beginPath();ctx.moveTo(0,-5);ctx.quadraticCurveTo(-11,-6,-18,4.500);ctx.quadraticCurveTo(-8,5,1,4);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+  petLegs(L,walk,[-8.500,5],Math.PI/2,6.500,4.400,'#6b452b',o,2.400);
+  petEll(-2.500,-11.500,13,7,'#8a5a3c',o,2);
+  petEll(3,-10,7,4.200,'#f0d9b5');
+  petLegs(L,walk,[-4.500,8.500],0,6.500,4.400,'#7d5234',o,2.400);
+  petScarf(o,4,-19.500,12,-15,3,-10);
+  ctx.strokeStyle=o;ctx.lineWidth=9.500;ctx.beginPath();ctx.moveTo(6,-14);ctx.lineTo(9,-19);ctx.stroke();ctx.strokeStyle='#8a5a3c';ctx.lineWidth=5.800;ctx.beginPath();ctx.moveTo(6,-13.500);ctx.lineTo(9,-19);ctx.stroke();
+  petEll(3.200,-27,1.800,1.900,'#6b452b',o,1.400);petEll(17.300,-26.500,1.800,1.900,'#6b452b',o,1.400);
+  petEll(10.500,-22.500,9.300,7.300,'#8a5a3c',o,2);
+  petEll(11.800,-19.600,6.400,4.300,'#f0d9b5');
+  petEll(11.500,-21.300,1.900,1.400,o);
+  ctx.strokeStyle=o;ctx.lineWidth=1.100;ctx.beginPath();ctx.moveTo(11.500,-20);ctx.lineTo(11.500,-18.800);ctx.moveTo(9.300,-17.800);ctx.quadraticCurveTo(11.500,-16.600,13.700,-17.800);
+  ctx.moveTo(6.500,-19.500);ctx.lineTo(2.500,-20.300);ctx.moveTo(6.500,-18);ctx.lineTo(2.800,-17.300);ctx.moveTo(16.500,-19.500);ctx.lineTo(20.300,-20.300);ctx.moveTo(16.500,-18);ctx.lineTo(20,-17.300);ctx.stroke();
+  petEye(7.300,-24.300,1.700,happy,o);petEye(14.600,-24.300,1.700,happy,o);
+  petBlush(4.800,-20.800);petBlush(18.300,-20.800);
+  if(!walk){petEll(13.500,-8.500+(happy?-1.500:0),3.300,2.900,'#9fb4c4',o,1.600);ctx.strokeStyle='#e8f0f5';ctx.lineWidth=1.100;ctx.beginPath();ctx.arc(13.500,-8.500+(happy?-1.500:0),1.600,Math.PI*1.100,Math.PI*1.600);ctx.stroke(); /* the pebble, held in front */
+    ctx.fillStyle='#7d5234';ctx.strokeStyle=o;ctx.lineWidth=1.500;R(9.300,-9.500+(happy?-1.500:0),3.400,3.600,1.600)();ctx.fill();ctx.stroke();}
+}
+var PET_PARTS={parrot:parrotParts,penguin:penguinParts,redpanda:redpandaParts,capybara:capybaraParts,hedgehog:hedgehogParts,otter:otterParts};
+/* how high the speech bubble sits over each animal, in its own frame */
+var PET_TOP={llama:52,sheep:49,dragon:48,parrot:53,penguin:52,redpanda:45,capybara:48,hedgehog:38,otter:42};
+/* what each one leaves on the privacy desk for the knitter, by colour */
+var PET_TUFT={parrot:'#8fe0bd',penguin:'#dfe6f2',redpanda:'#e89a6a',capybara:'#d2a878',hedgehog:'#f6dfc0',otter:'#c79a78'};
+/* ---------- The pet the player has chosen. petKey is '' while each place has its own animal (Anon, Bit, Patch) and otherwise a
+   key of PETS: that animal then goes along to all three places. It says the hints and facts of Anon; its name, its greeting,
+   its petting lines, its face, its sound and its drawing are its own. What it takes over from the animals of the places: the
+   knitter knits from what it sheds, small ones of its kind join it in the AI office, and it asks for badges in the Cyber
+   bureau. Fire stays with Patch. The choice is kept with the sound and read aloud settings (officeDay.settings.v1). ---------- */
+var PET_SFX={parrot:'squawk',penguin:'honk',redpanda:'twit',capybara:'hmm',hedgehog:'snf',otter:'eep'};
+function petKind(){return petKey||(level==='ai'?'sheep':level==='cyber'?'dragon':'llama');}
+function petOf(){if(petKey)return PETS[petKey];return level==='ai'?LLAMA.sheep:(level==='cyber'?LLAMA.dragon:LLAMA);} /* the llama of the desk is an electric sheep in the AI office and a small dragon in the Cyber bureau */
+function petInfo(){return petKey?PETS[petKey]:LLAMA;} /* the words for it in the knitter's lines and in the AI office */
+function capFirst(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function petText(s){var p=petInfo();return String(s).replace(/\{name\}/g,p.name).replace(/\{animal\}/g,p.animal).replace(/\{Animal\}/g,capFirst(p.animal)).replace(/\{sheds\}/g,p.sheds).replace(/\{Sheds\}/g,capFirst(p.sheds)).replace(/\{young\}/g,p.young);}
+function petSound(by){ /* by: a colleague or a small one, and not the player */
+  var k=petKind();
+  if(k==='sheep'){if(by)sfx.bipbop();else sfx.boop();}else if(k==='dragon')sfx.purr();else if(k==='llama')sfx.hum();else sfx[PET_SFX[k]]();
+}
+function petParts(k,L,walk,happy,o){
+  if(k==='sheep')sheepParts(L,walk,happy);else if(k==='dragon')dragonParts(L,walk,happy);else if(k==='llama')llamaParts(L,walk,happy,o);else PET_PARTS[k](L,walk,happy,'#3b2418');
+}
+function petChoices(){return [''].concat(PET_ORDER);}
+function petLabel(k){return k?PETS[k].name+' the '+PETS[k].animal:PET_UI.place;}
+function setPet(k,greet){ /* greet: it is a change in the middle of a day, so the newcomer hops in and says hello */
+  k=(typeof k==='string'&&PETS[k])?k:'';
+  if(k===petKey)return false;
+  petKey=k;saveSettings();
+  if(greet&&state==='play'){
+    var L=llama,i;L.pet=0;L.pts=[];L.hi=true;
+    if(!reduceMotion){L.vz=210;L.z=1;for(i=0;i<10;i++)parts.push({k:'conf',x:L.x,y:L.y-12,vx:(Math.random()-.5)*150,vy:-60-Math.random()*90,life:.8,max:.8,size:4,col:i%2?'#f2b632':'#2fa7a0',rot:0,vr:7});}
+    sfx.spawn();say(petOf().hello,true,'llama');
+  }
+  return true;
+}
+function paintPetRow(){ /* the row on the start card */
+  var row=$('pet-row');if(!row)return;
+  row.innerHTML='';row.appendChild(el('span','petlab',PET_UI.row));
+  petChoices().forEach(function(k){
+    var b=el('button','petchip');b.type='button';b.setAttribute('data-pet',k);b.setAttribute('aria-pressed',k===petKey?'true':'false');b.title=petLabel(k)+(k?'':': '+PET_UI.placeSub);
+    var f=el('span','petface');f.innerHTML=PET_SVG[k||'llama'];b.appendChild(f);b.appendChild(el('span',null,k?PETS[k].name:PET_UI.placeShort));
+    b.addEventListener('click',function(){setPet(k);paintStart();var again=$('pet-row').querySelector('[data-pet="'+k+'"]');if(again)again.focus();});
+    row.appendChild(b);
+  });
+}
+function openPets(){ /* the Pet button and P: the same choice in the middle of a day */
+  if(state!=='play'||paused)return;
+  state='dialog';dialog={pets:true};keys={};target=null;path=null;hush();
+  card.innerHTML='';
+  card.appendChild(el('div','eyebrow',PET_UI.eyebrow));
+  var h=el('h2',null,PET_UI.title);h.id='card-title';card.appendChild(h);
+  card.appendChild(el('p',null,PET_UI.intro));
+  var opts=el('div','opts pets');
+  petChoices().forEach(function(k,i){
+    var b=el('button','opt'+(k===petKey?' was':''));b.type='button';b.setAttribute('data-pet',k);
+    b.appendChild(el('kbd',null,String(i+1)));
+    var f=el('span','petface');f.innerHTML=PET_SVG[k||petKindOfPlace()];b.appendChild(f);
+    var s=el('span',null,petLabel(k)+(k?'':', '+PET_UI.placeSub));
+    if(k===petKey){s.appendChild(document.createTextNode(' '));s.appendChild(el('span','was-tag',PET_UI.now));}
+    b.appendChild(s);
+    b.addEventListener('click',function(){dialog=null;overlay.hidden=true;state='play';stopSpeech();canvas.focus();setPet(k,true);saveGame();});
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+  var row=el('div','row'),c=el('button','ghost',PET_UI.stay);c.type='button';c.addEventListener('click',leaveCard);row.style.marginTop='12px';row.appendChild(c);card.appendChild(row);
+  addReadBtn();overlay.hidden=false;card.scrollTop=0;card.focus({preventScroll:true});
+  if(readOn)readCard();
+}
+function petKindOfPlace(){return level==='ai'?'sheep':level==='cyber'?'dragon':'llama';}
 /* The Next button (and N): for whoever would sooner decide than walk. The player takes off and flies straight to the next
    situation that is waiting, lands on it, and its card opens. A press while one was put off goes on to the one after it.
    An arrow key, a tap on the desk or Space takes the flight back. The flight costs no flying time. */
@@ -2677,7 +3000,6 @@ function stepAuto(){
 }
 /* The portal: a round door on the left edge, on the desk and in the AI office. E on it takes the player to the
    other place. The day that is left waits there as it is and is picked up again on the way back. */
-function petOf(){return level==='ai'?LLAMA.sheep:(level==='cyber'?LLAMA.dragon:LLAMA);} /* the llama of the desk is an electric sheep in the AI office and a small dragon in the Cyber bureau */
 function usePortal(to){ /* to: a place; without one, the next place in order */
   if(state!=='play'||paused)return;
   var from=level,ks=Object.keys(LEVELS);if(typeof to!=='string'||!LEVELS[to]||to===from)to=ks[(ks.indexOf(from)+1)%ks.length];
@@ -4063,7 +4385,7 @@ function spawnWalker(){
 }
 function wSay(w,text,secs){w.line=text;w.lineT=secs||3.200;}
 function greetWalker(w,asked){ /* asked: the player pressed E, so the line also goes to the footer, where it can be read aloud */
-  var pool=LIFE.hello.all.concat(LIFE.hello[level]||[]),pets=LIFE.pet[level]||LIFE.pet.privacy;
+  var pool=LIFE.hello.all.concat(LIFE.hello[level]||[]),pets=petKey?PETS[petKey].ask:(LIFE.pet[level]||LIFE.pet.privacy);
   var petLine=!w.pet&&llama.pet<=0&&(asked?(w.chats%2===1):((w.n+greetN)%3===2));
   var text=petLine?pets[greetN%pets.length]:pool[greetN%pool.length];greetN++;if(asked)w.chats++;
   wSay(w,text,petLine?3.600:3);w.greet=16;greetGap=5;
@@ -4073,9 +4395,9 @@ function greetWalker(w,asked){ /* asked: the player pressed E, so the line also 
 }
 function chatWalker(){var w=WALK_ACT.w;if(!w||w.state==='topet'||Math.hypot(player.x-w.x,player.y-w.y)>70)return;greetWalker(w,true);}
 function petByWalker(w){ /* a colleague pets the animal, and the animal says what it says */
-  var L=llama,i,ps=LIFE.petted[level]||LIFE.petted.privacy;
+  var L=llama,i,ps=petKey?PETS[petKey].petted:(LIFE.petted[level]||LIFE.petted.privacy);
   L.pet=1.300;L.pts=[];w.pet=1;
-  if(level==='ai')sfx.bipbop();else if(level==='cyber')sfx.purr();else sfx.hum();
+  petSound(true);
   if(!reduceMotion)for(i=0;i<3;i++)parts.push({k:'heart',x:L.x+(Math.random()-.5)*22,y:L.y-34*LS,vx:(Math.random()-.5)*28,vy:-32-Math.random()*22,life:1.200,max:1.200,size:7+Math.random()*3,delay:i*.1,col:level==='ai'?'#5ad1c5':level==='cyber'?'#ffb648':'#ef6a4c'});
   wSay(w,ps[w.n%ps.length],3);
   w.state='chat';w.to='pet';w.pause=2.200;w.next=w.stops>=0?'stroll':'out';
@@ -4139,7 +4461,7 @@ function knitDue(){ /* what she can finish now: in order, when enough of the day
 function kSay(text){knit.line=text;knit.lineT=3.400;}
 function chatKnitter(){
   var n=knitMade(),LK=LIFE.knitter;
-  sfx.hi();say(LK.says+(n>=3?LK.done:n>=1?LK.more:knit.wool>0?LK.scarf:LK.none));
+  sfx.hi();say(LK.says+petText(n>=3?LK.done:n>=1?LK.more:knit.wool>0?LK.scarf:LK.none));
 }
 function stepKnit(dt){
   var K=knit,L=llama,i,q,p;
@@ -4159,7 +4481,7 @@ function stepKnit(dt){
   for(i=0;i<K.tufts.length;i++)K.tufts[i].t+=dt;
   /* walking onto something she has made puts it on */
   for(i=0;i<3;i++)if(K.made[i]&&!K.worn[i]&&state==='play'&&player.z<3&&!player.fly&&Math.hypot(player.x-KNIT.items[i][0],player.y-KNIT.items[i][1])<26){
-    K.worn[i]=1;sfx.good();if(!reduceMotion)confetti(KNIT.items[i][0],KNIT.items[i][1]);say(LIFE.knitter.worn[i]);saveGame();
+    K.worn[i]=1;sfx.good();if(!reduceMotion)confetti(KNIT.items[i][0],KNIT.items[i][1]);say(petText(LIFE.knitter.worn[i]));saveGame();
   }
   if(K.state==='sit'){
     K.face=-Math.PI/2;
@@ -4173,7 +4495,7 @@ function stepKnit(dt){
   }else if(K.state==='bring'){
     p=KNIT.items[K.carry];
     if(Math.hypot(p[0]-K.x,p[1]-22-K.y)<10||walkTo(K,dt,p[0],p[1]-22,96)){
-      K.made[K.carry]=1;K.pop[K.carry]=1;sfx.spawn();kSay(LIFE.knitter.made[K.carry]);say(LIFE.knitter.say[K.carry]);
+      K.made[K.carry]=1;K.pop[K.carry]=1;sfx.spawn();kSay(petText(LIFE.knitter.made[K.carry]));say(petText(LIFE.knitter.say[K.carry]));
       K.face=Math.PI/2;K.carry=-1;K.state='home';K.pts=null;K.rt=1.200;saveGame();
     }
   }else if(K.rt>.6&&!K.pts){K.rt-=dt;} /* a moment beside what she has just put down */
@@ -4225,7 +4547,7 @@ function drawKnitThings(){ /* what lies on the desk: the pin cushion she sits on
     var q=K.tufts[i],up=(reduceMotion||q.t>.35)?0:Math.sin(q.t/.35*Math.PI)*9;
     if(MODE!=='desk'){ctx.strokeStyle='#ffe66b';ctx.lineWidth=1.300;ctx.beginPath();ctx.arc(q.x,q.y,5,0,7);ctx.stroke();continue;}
     ctx.fillStyle='rgba(70,35,10,.2)';ctx.beginPath();ctx.ellipse(q.x+1,q.y+4,8,3,0,0,7);ctx.fill();
-    ctx.fillStyle='#fff7e6';ctx.strokeStyle=OUT;ctx.lineWidth=1.600;
+    ctx.fillStyle=(petKey&&PET_TUFT[petKey])||'#fff7e6';ctx.strokeStyle=OUT;ctx.lineWidth=1.600;
     [[-4,0,4.600],[3.500,-1,5],[0,-4,4.300]].forEach(function(c){ctx.beginPath();ctx.arc(q.x+c[0],q.y+c[1]-up,c[2],0,7);ctx.fill();ctx.stroke();});
     ctx.beginPath();ctx.arc(q.x,q.y-1.500-up,4.200,0,7);ctx.fill();
   }
@@ -4274,7 +4596,7 @@ function stepLambs(dt){
     if(lambCool<=0){
       lambCool=1.800;k=lambs.length;
       lambs.push({x:L.x-L.dir*14,y:L.y+4,z:1,vz:reduceMotion?0:230,dir:L.dir,step:0,moving:false,t:0,gx:L.x-L.dir*30,gy:L.y+10,wait:.3,born:1});
-      if(playT>4){sfx.bipbop();say(LIFE.lambs[k],false,'llama');
+      if(playT>4){petSound(true);say(petKey?petText(LIFE.young[k]):LIFE.lambs[k],false,'llama');
         if(!reduceMotion)for(i=0;i<8;i++)parts.push({k:'conf',x:L.x,y:L.y-10,vx:(Math.random()-.5)*150,vy:-60-Math.random()*90,life:.8,max:.8,size:4,col:i%2?'#5ad1c5':'#eef2fb',rot:0,vr:7});}
     }
   }
@@ -4305,7 +4627,7 @@ function drawLamb(q){
   if(MODE==='data'){ctx.strokeStyle='#ffe66b';ctx.lineWidth=1.500;ctx.beginPath();ctx.arc(q.x,q.y-4,5,0,7);ctx.stroke();return;}
   var s=LS*.5*(1+.4*q.born),walk=q.moving&&!reduceMotion,bob=walk?Math.abs(Math.sin(q.step))*1.200:0,y=q.y-q.z*.9;
   ctx.fillStyle='rgba(0,0,0,.26)';ctx.beginPath();ctx.ellipse(q.x+1,q.y+1,8,3,0,0,7);ctx.fill();
-  ctx.save();ctx.translate(q.x,y-bob);ctx.scale(q.dir*s,s);ctx.lineJoin='round';ctx.lineCap='round';sheepParts(q,walk,q.z>0);ctx.restore();
+  ctx.save();ctx.translate(q.x,y-bob);ctx.scale(q.dir*s,s);ctx.lineJoin='round';ctx.lineCap='round';petParts(petKind(),q,walk,q.z>0,OUT);ctx.restore();
 }
 function stepLife(dt){
   stepWalkers(dt);
@@ -4470,7 +4792,7 @@ var askMode='restart';
 function askOpen(mode){
   askMode=mode;var all=mode==='reset';
   $('ask-title').textContent=all?'Reset everything?':'Restart the day?';
-  $('ask-text').textContent=all?'This deletes the saved game, your last result and your badges, your sound and read aloud settings and the record of which situations you have played from this browser, and takes you back to the start screen.'
+  $('ask-text').textContent=all?'This deletes the saved game, your last result and your badges, your sound, read aloud and pet settings and the record of which situations you have played from this browser, and takes you back to the start screen.'
     :'Everything you did today is lost, and the saved game is replaced by the new day.';
   $('ask-yes').textContent=all?'Reset':'Restart';
   paused=true;keys={};target=null;path=null;$('ask').hidden=false;$('ask-yes').focus();
@@ -4481,7 +4803,7 @@ function showStart(){
 }
 function resetAll(){
   stopSpeech();sdel(KEY_SAVE);sdel(KEY_LAST);sdel(KEY_SET);sdel(KEY_SEEN);stash={};memBadges=null;paintShelf();
-  muted=false;readOn=false;paintMute();paintRead();
+  muted=false;readOn=false;petKey='';paintMute();paintRead();
   buildDay('privacy',{});reset();dialog=null;state='start';$('ask').hidden=true;hush();showStart();
 }
 function askClose(){
@@ -4494,6 +4816,7 @@ $('restart').addEventListener('click',function(){
   askOpen('restart');
 });
 $('reset').addEventListener('click',function(){askOpen('reset');});
+$('petbtn').addEventListener('click',function(){openPets();});
 $('jump').addEventListener('click',function(){doJump();canvas.focus();});
 $('act').addEventListener('click',function(){doAct();if(state==='play')canvas.focus();});
 /* Holding the button is holding E: that is how the pencil gets sharpened on a phone. */
@@ -4511,7 +4834,7 @@ if(!TIMED)tasksEl.classList.add('list');
 var START_HTML=card.innerHTML;
 (function(){
   var st=sget(KEY_SET);
-  if(st){muted=!!st.muted;readOn=!!st.read&&!!TTS.synth;}
+  if(st){muted=!!st.muted;readOn=!!st.read&&!!TTS.synth;if(typeof st.pet==='string'&&PETS.hasOwnProperty(st.pet))petKey=st.pet;}
   paintMute();paintRead();paintStart();
 })();
 bindStart();
@@ -4579,6 +4902,11 @@ window.officeDay={
   next:function(){goNext();return auto&&auto.id;},auto:function(){return auto&&auto.id;},
   where:function(){return {level:level,log:log.length,waiting:Object.keys(stash).sort(),pet:petOf().name,face:footFace};},
   chips:function(){return [tasksEl.offsetTop+tasksEl.offsetHeight,tasksEl.offsetLeft+tasksEl.offsetWidth];},
+  pet:function(cmd){ /* without a command: who is there. 'open': the card. A key of PETS, or '': choose */
+    if(cmd==='open')openPets();else if(typeof cmd==='string')setPet(cmd,true);
+    var b=card.querySelectorAll('.opts.pets .opt'),i,ls=[];for(i=0;i<b.length;i++)ls.push(b[i].textContent);
+    return {key:petKey,kind:petKind(),name:petOf().name,face:footFace,choices:petChoices(),card:!!(dialog&&dialog.pets),lines:ls,small:lambs.length};},
+  pets:function(){return PETS;},
   llama:function(cmd){if(cmd==='pet')petLlama();else if(cmd==='fact')llamaSay(nextLlamaFact());return {x:Math.round(llama.x),y:Math.round(llama.y),d:Math.round(Math.hypot(player.x-llama.x,player.y-llama.y)),pets:llama.pets,talk:+llama.talk.toFixed(1),free:freeTile(Math.floor(llama.x/T),Math.floor(llama.y/T)),face:footFace,all:LLAMA.facts};},
   facts:function(){var o={};Object.keys(SITS).forEach(function(k){o[k]=SITS[k].fact||'';});return o;}
 };
