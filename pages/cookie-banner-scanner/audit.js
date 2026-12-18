@@ -165,7 +165,8 @@
 				// a space between the number and the name, so that the heading reads "1 Non-essential ..." as text too
 				el('h4', {}, [el('span', { className: 'ca-num', text: String(finding.id) }), ' ', finding.name]),
 				badge(finding.result),
-				vendor
+				vendor,
+				finding.group ? el('span', { className: 'ca-card-group', text: finding.group }) : null
 			]),
 			el('dl', {}, [
 				el('div', {}, [el('dt', { text: 'What it checks' }), el('dd', { text: finding.checks })]),
@@ -175,15 +176,11 @@
 		]);
 	}
 
-	function rows(findings) {
-		return el('section', { className: 'scanner-panel' }, [
-			el('ul', { className: 'ca-rows' }, findings.map(function (finding) {
-				return el('li', {}, [
-					el('span', { className: 'ca-num', text: String(finding.id) }),
-					el('span', { className: 'ca-row-name', text: finding.name }),
-					el('span', { className: 'ca-row-found', text: finding.found })
-				]);
-			}))
+	function row(finding) {
+		return el('li', {}, [
+			el('span', { className: 'ca-num', text: String(finding.id) }),
+			el('span', { className: 'ca-row-name', text: finding.name }),
+			el('span', { className: 'ca-row-found', text: finding.found })
 		]);
 	}
 
@@ -210,35 +207,125 @@
 		]));
 
 		var shown = TILE_ORDER.filter(function (name) { return ALWAYS_TILES.indexOf(name) !== -1 || counts[name] > 0; });
+		// The filter (SCAN-07, as on the URL audit page of the source tool): a result tile and a group chip, alone or
+		// together, show below only the checks that match; a second press on the same one, or "Show all", takes it away.
+		var tiles = el('div', { className: 'ca-tiles' }, shown.map(function (name) {
+			var count = counts[name] || 0;
+			var tile = el('button', {
+				type: 'button', className: 'ca-tile ' + resultClass(name), 'aria-pressed': 'false', 'data-result': name,
+				title: count ? 'Show only the checks with the result ' + name + ' (press again to show all)' : 'No check has the result ' + name
+			}, [
+				el('span', { className: 'ca-tile-count', text: String(count) }),
+				el('span', { className: 'ca-tile-label', text: name })
+			]);
+			tile.disabled = !count;
+			return tile;
+		}));
+		var chips = el('div', { className: 'ca-chips' }, (result.groups || []).map(function (group) {
+			var any = findings.some(function (finding) { return finding.group === group.name; });
+			var chip = el('button', {
+				type: 'button', className: 'ca-chip', 'aria-pressed': 'false', 'data-group': group.name,
+				title: 'Show only the checks of the group ' + group.name + ' (press again to show all)'
+			}, [group.name, badge(group.result)]);
+			chip.disabled = !any;
+			return chip;
+		}));
+		var filterLine = el('p', { className: 'ca-filter', role: 'status', 'aria-live': 'polite' });
+		filterLine.hidden = true;
 		nodes.push(el('section', { className: 'scanner-panel', 'aria-label': 'Scorecard' }, [
-			el('div', { className: 'ca-tiles' }, shown.map(function (name) {
-				return el('div', { className: 'ca-tile ' + resultClass(name) }, [
-					el('span', { className: 'ca-tile-count', text: String(counts[name] || 0) }),
-					el('span', { className: 'ca-tile-label', text: name })
-				]);
-			})),
+			tiles,
 			el('div', { className: 'ca-bar', role: 'img', 'aria-label': shown.map(function (name) { return (counts[name] || 0) + ' ' + name; }).join(', ') },
 				TILE_ORDER.filter(function (name) { return counts[name] > 0; }).map(function (name) {
 					var part = el('span', { className: resultClass(name) });
 					part.style.flex = String(counts[name]);
 					return part;
 				})),
-			el('div', { className: 'ca-chips' }, (result.groups || []).map(function (group) {
-				return el('span', { className: 'ca-chip' }, [group.name, badge(group.result)]);
-			}))
+			chips,
+			filterLine
 		]));
 
-		['Fail', 'Inconclusive', 'Low'].forEach(function (name) {
+		// a block per result: its heading, and its cards (Fail, Inconclusive, Low) or the rows of its list
+		var blocks = [];
+		['Fail', 'Inconclusive', 'Low', 'Pass', 'Not checked'].forEach(function (name) {
 			var list = findings.filter(function (finding) { return finding.result === name; });
 			if (!list.length) return;
-			nodes.push(el('h3', { className: 'ca-group-title', text: name + ' (' + list.length + ')' }));
-			list.forEach(function (finding) { nodes.push(card(finding)); });
+			var block = { name: name, heading: el('h3', { className: 'ca-group-title', text: name + ' (' + list.length + ')' }), items: [], box: null };
+			nodes.push(block.heading);
+			if (name === 'Pass' || name === 'Not checked') {
+				var listNode = el('ul', { className: 'ca-rows' });
+				list.forEach(function (finding) {
+					var item = row(finding);
+					listNode.appendChild(item);
+					block.items.push({ node: item, finding: finding });
+				});
+				block.box = el('section', { className: 'scanner-panel' }, [listNode]);
+				nodes.push(block.box);
+			} else {
+				list.forEach(function (finding) {
+					var node = card(finding);
+					nodes.push(node);
+					block.items.push({ node: node, finding: finding });
+				});
+			}
+			blocks.push(block);
 		});
-		['Pass', 'Not checked'].forEach(function (name) {
-			var list = findings.filter(function (finding) { return finding.result === name; });
-			if (!list.length) return;
-			nodes.push(el('h3', { className: 'ca-group-title', text: name + ' (' + list.length + ')' }));
-			nodes.push(rows(list));
+
+		var filter = { result: '', group: '' };
+		function matches(finding) {
+			return (!filter.result || finding.result === filter.result) && (!filter.group || finding.group === filter.group);
+		}
+		function applyFilter() {
+			var active = Boolean(filter.result || filter.group);
+			Array.prototype.forEach.call(tiles.children, function (tile) {
+				tile.setAttribute('aria-pressed', String(tile.getAttribute('data-result') === filter.result));
+			});
+			Array.prototype.forEach.call(chips.children, function (chip) {
+				chip.setAttribute('aria-pressed', String(chip.getAttribute('data-group') === filter.group));
+			});
+			tiles.classList.toggle('ca-filtering', Boolean(filter.result));
+			chips.classList.toggle('ca-filtering', Boolean(filter.group));
+			blocks.forEach(function (block) {
+				var kept = block.items.filter(function (item) {
+					var keep = matches(item.finding);
+					item.node.hidden = !keep;
+					item.node.classList.remove('ca-first', 'ca-last');
+					return keep;
+				});
+				if (kept.length) {
+					kept[0].node.classList.add('ca-first');
+					kept[kept.length - 1].node.classList.add('ca-last');
+				}
+				block.heading.textContent = block.name + ' (' + (kept.length === block.items.length ? block.items.length : kept.length + ' of ' + block.items.length) + ')';
+				block.heading.hidden = !kept.length;
+				if (block.box) block.box.hidden = !kept.length;
+			});
+			var count = findings.filter(matches).length;
+			var what = [filter.result, filter.group ? 'group ' + filter.group : ''].filter(Boolean).join(', ');
+			var clear = el('button', { type: 'button', className: 'ca-show-all', text: 'Show all' });
+			clear.addEventListener('click', function () {
+				filter.result = '';
+				filter.group = '';
+				applyFilter();
+			});
+			filterLine.hidden = !active;
+			filterLine.replaceChildren.apply(filterLine, active ? [
+				(count ? 'Showing ' + count + ' of ' + findings.length + ' checks: ' + what + '. ' : 'No check matches: ' + what + '. '),
+				clear
+			] : []);
+		}
+		Array.prototype.forEach.call(tiles.children, function (tile) {
+			tile.addEventListener('click', function () {
+				var value = tile.getAttribute('data-result');
+				filter.result = filter.result === value ? '' : value;
+				applyFilter();
+			});
+		});
+		Array.prototype.forEach.call(chips.children, function (chip) {
+			chip.addEventListener('click', function () {
+				var value = chip.getAttribute('data-group');
+				filter.group = filter.group === value ? '' : value;
+				applyFilter();
+			});
 		});
 		if (result.notShown) nodes.push(el('p', { className: 'ca-note', text: result.notShown }));
 		nodes.push(offer(result.reference));

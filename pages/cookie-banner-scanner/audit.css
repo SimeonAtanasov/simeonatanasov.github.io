@@ -18,6 +18,11 @@
 	margin-top: 1.5em;
 }
 
+/* the filter hides with the hidden attribute: a display set below must not bring an element back */
+.ca-section [hidden] {
+	display: none !important;
+}
+
 .ca-does {
 	color: rgba(255, 255, 255, 0.78);
 	font-size: 0.85em;
@@ -364,6 +369,112 @@
 	margin: 0;
 	overflow-wrap: anywhere;
 	padding: 0.2em 0.5em;
+}
+
+/* the filter (SCAN-07): tiles and chips are buttons. The template gives every button a height, a line height,
+   capitals, wide spacing, a white text colour and a border (the last two with !important), so each is set here. */
+.ca-section button.ca-tile,
+.ca-section button.ca-chip,
+.ca-section button.ca-show-all {
+	font-size: inherit;
+	font-weight: normal;
+	height: auto;
+	letter-spacing: normal;
+	line-height: 1.4;
+	max-width: none;
+	min-width: 0;
+	text-transform: none;
+}
+
+.ca-section button.ca-tile:after,
+.ca-section button.ca-chip:after,
+.ca-section button.ca-show-all:after {
+	display: none;
+}
+
+.ca-section button.ca-tile {
+	border: solid 2px transparent !important;
+	border-radius: 8px;
+	color: #16202f !important;
+	display: block;
+	padding: 0.7em 0.9em;
+	text-align: left;
+	white-space: normal;
+	width: 100%;
+}
+
+.ca-section button.ca-tile:hover {
+	border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.ca-section button.ca-tile[aria-pressed="true"] {
+	border-color: #ffffff !important;
+	box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+.ca-section .ca-tiles.ca-filtering button.ca-tile[aria-pressed="false"]:not([disabled]),
+.ca-section .ca-chips.ca-filtering button.ca-chip[aria-pressed="false"]:not([disabled]) {
+	opacity: 0.6;
+}
+
+.ca-section button.ca-chip {
+	align-items: center;
+	background: transparent;
+	border-color: rgba(255, 255, 255, 0.22) !important;
+	border-radius: 6px;
+	display: flex;
+	font-size: 0.8em;
+	gap: 0.6em;
+	padding: 0.35em 0.75em;
+	white-space: nowrap;
+}
+
+.ca-section button.ca-chip:hover {
+	border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.ca-section button.ca-chip[aria-pressed="true"] {
+	background: rgba(255, 255, 255, 0.14);
+	border-color: #ffffff !important;
+}
+
+.ca-section button.ca-tile:focus-visible,
+.ca-section button.ca-chip:focus-visible,
+.ca-section button.ca-show-all:focus-visible {
+	outline: solid 2px #ffffff;
+	outline-offset: 2px;
+}
+
+.ca-filter {
+	color: #ffffff;
+	font-weight: bold;
+	margin: 0.9em 0 0 0;
+}
+
+.ca-section button.ca-show-all {
+	background: transparent;
+	border: 0 !important;
+	display: inline;
+	padding: 0;
+	text-decoration: underline;
+	white-space: nowrap;
+}
+
+.ca-card-group {
+	color: rgba(255, 255, 255, 0.65);
+	font-size: 0.72em;
+	letter-spacing: 0.06em;
+	margin-left: auto;
+	text-transform: uppercase;
+}
+
+.ca-rows li.ca-first {
+	border-top: 0;
+	padding-top: 0;
+}
+
+.ca-rows li.ca-last {
+	padding-bottom: 0;
 }
 
 /* a small button: the template gives every button a fixed height and line height, reset here */
