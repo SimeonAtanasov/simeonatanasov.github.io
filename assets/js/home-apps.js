@@ -1,4 +1,4 @@
-/* Home page apps panel (HOME-12 to HOME-15, 17 December 2026).
+/* Home page apps panel (HOME-12 to HOME-16, 17 and 18 December 2026).
    A panel on the right edge of the home page with a round app icon for each of the main tools, in the manner
    of a phone's edge panel. Styles: assets/css/home-apps.css. Nothing is stored and nothing leaves the page, so
    every visit starts with the strip open.
@@ -24,7 +24,15 @@
 
    When the icons scroll (HOME-15) the two arrows at the top stay in place, a slim, faint bar on the right edge shows
    how far the list goes and where one is in it (it lights up while the icons move), the last visible row fades out, and an arrow under the icons
-   points down: a press on it moves to the next icons. At the end it points up and leads back to the first. */
+   points down: a press on it moves to the next icons. At the end it points up and leads back to the first.
+
+   The room for the panel (HOME-16): while the panel shows, the page keeps a column on its right as wide as the
+   strip, so the panel floats beside the text and never over it. The script puts the class ha-room on <html> and
+   the strip's width in --ha-room; the rules that use them are in home-apps.css. Hidden, the page has its whole
+   width again once the panel has slid out. Fully open with the names, the panel lies over the page for that
+   moment; the column stays as wide as the strip. When the column comes or goes the text changes width and the
+   page grows or shrinks in height, so the line in the middle of the screen is held where it was; the browser's
+   own scroll anchoring does not step in for a change of padding. */
 (function () {
 	"use strict";
 	if (!document.body || !window.matchMedia || document.getElementById("ha")) return;
@@ -125,7 +133,7 @@
 	document.body.insertBefore(root, document.body.firstChild);
 
 	var phone = window.matchMedia("(max-width: 736px)"), upright = window.matchMedia("(orientation: portrait)");
-	var state = "strip", pitch = 46, atEnd = null;
+	var state = "strip", pitch = 46, atEnd = null, calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 	/* the room between the bar at the top and the Ask button at the bottom, and how the icons fit into it */
 	function place() {
@@ -146,6 +154,52 @@
 		if (!over) view.scrollTop = 0;
 		root.style.top = Math.round(top + Math.max(0, (room - Math.min(room, panel.offsetHeight)) / 2)) + "px";
 		hint();
+		reserve();
+	}
+
+	/* the page's column for the panel: the strip's width while it shows, nothing once it has slid out */
+	var page = document.documentElement, stripW = 0, release = 0;
+	function reserve() {
+		var w;
+		clearTimeout(release);
+		if (state === "hidden") {
+			if (!page.classList.contains("ha-room")) return;
+			release = setTimeout(function () { keep(function () { page.classList.remove("ha-room"); }); }, calm.matches ? 0 : 280);
+			return;
+		}
+		if (state === "strip") stripW = panel.offsetWidth;
+		if (!stripW) return;
+		w = stripW + "px";
+		if (page.classList.contains("ha-room") && page.style.getPropertyValue("--ha-room") === w) return;
+		keep(function () { page.style.setProperty("--ha-room", w); page.classList.add("ha-room"); });
+	}
+
+	/* the reading place: what is in the middle of the screen, over the text column, stays at the same height
+	   while the page changes under it. At the top of the page nothing needs holding. */
+	function keep(change) {
+		var at = window.pageYOffset > 0 ? spot(Math.round((window.innerWidth - stripW) * 0.6), Math.round(window.innerHeight / 2)) : null, was = at ? at() : null, now;
+		page.style.overflowAnchor = "none";
+		change();
+		if (was !== null && (now = at()) !== null && Math.abs(now - was) > 0.5) window.scrollBy(0, now - was);
+		window.requestAnimationFrame(function () { page.style.overflowAnchor = ""; });
+	}
+	/* what is at a point of the screen, as a function that gives its top: the letter there if there is one, else
+	   the element; nothing that belongs to the panel or that is fixed on the screen */
+	function spot(x, y) {
+		var r = null, c, n, o, one, e, b;
+		try {
+			if (document.caretRangeFromPoint) r = document.caretRangeFromPoint(x, y);
+			else if (document.caretPositionFromPoint && (c = document.caretPositionFromPoint(x, y))) { r = document.createRange(); r.setStart(c.offsetNode, c.offset); }
+		} catch (err) { r = null; }
+		if (r && (n = r.startContainer) && n.nodeType === 3 && n.length && !root.contains(n)) {
+			o = Math.min(r.startOffset, n.length - 1); one = document.createRange(); one.setStart(n, o); one.setEnd(n, o + 1);
+			b = one.getClientRects()[0];
+			if (b && Math.abs(b.top + b.height / 2 - y) < 40) return function () { var q = one.getClientRects()[0]; return q ? q.top : null; };
+		}
+		e = document.elementFromPoint(x, y);
+		if (!e || root.contains(e) || e === document.body || e === page) return null;
+		for (b = e; b && b !== document.body; b = b.parentElement) if (window.getComputedStyle(b).position === "fixed") return null;
+		return function () { return e.getBoundingClientRect().top; };
 	}
 
 	/* while the icons scroll: the slim bar, and the arrow that points down until the end is reached */
@@ -167,7 +221,7 @@
 		still = setTimeout(function () { bar.classList.remove("ha-live"); }, 700);
 	}, { passive: true });
 	down.addEventListener("click", function () {
-		var how = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", to = atEnd ? 0 : view.scrollTop + Math.max(pitch, view.clientHeight - pitch);
+		var how = calm.matches ? "auto" : "smooth", to = atEnd ? 0 : view.scrollTop + Math.max(pitch, view.clientHeight - pitch);
 		if (view.scrollTo) { try { view.scrollTo({ top: to, behavior: how }); return; } catch (e) {} }
 		view.scrollTop = to;
 	});

@@ -1,4 +1,4 @@
-/* Home page apps panel (HOME-12 to HOME-15, 17 December 2026).
+/* Home page apps panel (HOME-12 to HOME-16, 17 and 18 December 2026).
    A panel on the right edge of the home page with one round app icon for each of the main tools, in the
    manner of a phone's edge panel: it is there when the page opens and slides out of the way to the right.
    Three states, set as a class on #ha by assets/js/home-apps.js, which also builds the markup:
@@ -104,6 +104,22 @@
    scrolls; the script turns scrolling on (ha-scroll) only where the icons do not fit, and the labels off with it */
 #ha .ha-panel.ha-scroll .ha-name { display: none; }
 #ha.ha-full .ha-panel.ha-scroll .ha-name { display: inline; }
+
+/* the page's column for the panel (HOME-16): while the panel shows, the script puts ha-room on <html> and the
+   strip's width in --ha-room. The column is padding inside each section, so the sections' colours and pictures
+   still run to the edge of the screen and only what stands in them moves over. The portfolio's rows take it one
+   by one, so their stripes run to the edge as well. Under 981px the buttons laid over an assessment card's
+   picture span the whole card, and as they are placed against the card's own box, not its content, they are
+   kept out of the column by a rule of their own. */
+html.ha-room #wrapper > section:not(.spotlights),
+html.ha-room #wrapper > .spotlights > section,
+html.ha-room #footer { padding-right: var(--ha-room, 0px); }
+@media screen and (max-width: 980px) {
+	html.ha-room .spotlight-assessment .image-tools { width: auto; right: var(--ha-room, 0px); }
+}
+/* a row of buttons under a text does not wrap in the template (below 481px it stacks), so where a row no longer
+   fits beside the column it goes onto a second line instead of under the panel */
+html.ha-room #intro ul.actions, html.ha-room #one ul.actions, html.ha-room #three ul.actions { flex-wrap: wrap; row-gap: 1em; }
 
 @media screen and (max-width: 736px) {
 	#ha .ha-ico { width: 38px; height: 38px; }
