@@ -412,6 +412,13 @@
 		stopButton.classList.add('is-hidden');
 		setStatus('Starting ...');
 		resultBox.replaceChildren();
+		// SCAN-08: the page stays on the audit while it runs. A phone's keyboard closes, and the status line comes
+		// into view unless it is already well inside the screen (the header above, the Ask button below).
+		input.blur();
+		window.requestAnimationFrame(function () {
+			var box = statusLine.getBoundingClientRect();
+			if (box.top < 90 || box.bottom > window.innerHeight - 90) statusLine.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		});
 		call('POST', '/api/audits', { url: url }).then(function (answer) {
 			var data = answer.data || {};
 			if (answer.status !== 200 && answer.status !== 202) {
@@ -446,4 +453,78 @@
 			setStatus(serviceDown());
 		});
 	});
+})();
+
+// On this page rail of the whole page (SCAN-08), the same script as on the GDPR Fine Calculator (rail_patch.py JS_V2).
+(function () {
+	/* the rail starts hidden in the page, so that a visit that still runs the previous copy of this file and
+	   of audit.css (the service worker serves page assets stale once) shows no unstyled links */
+	var railShown = document.getElementById('ca-rail');
+	if (railShown) railShown.style.removeProperty('display');
+	/* on this page: a column of dots at the right edge, labels on hover. The dot that
+	   lights up is the last section whose top has passed the reading line, the same rule
+	   the side contents highlights by. Queried by its aria-label rather than by id,
+	   because the AI Act builder's own copy of this script has no $ helper. Where there
+	   is no hover, a dot jumps at once and a small handle above the dots opens the labels. */
+	var rail = document.querySelector('nav[aria-label="On this page"]');
+	if (rail) {
+		var railLinks = Array.prototype.slice.call(rail.querySelectorAll('a[data-target]')), railOn = null, railTick = false;
+		var railSync = function () {
+			var line = window.innerHeight * 0.3, best = null;
+			railLinks.forEach(function (a) {
+				var t = document.getElementById(a.getAttribute('data-target'));
+				if (!t || t.hidden) return;
+				if (t.getBoundingClientRect().top <= line + 8) best = a;
+			});
+			if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) best = railLinks[railLinks.length - 1];
+			if (best === railOn) return;
+			if (railOn) railOn.classList.remove('is-on');
+			railOn = best;
+			if (railOn) railOn.classList.add('is-on');
+		};
+		var railHover = window.matchMedia('(hover: hover)');
+		var railKnob = document.createElement('span');
+		railKnob.className = 'rail-knob';
+		railKnob.setAttribute('aria-hidden', 'true');
+		railKnob.title = 'Show section names';
+		railKnob.style.cssText = 'align-items: center; height: 1.9em; padding: 0 0.2em; border-radius: 0.6em; color: rgba(255,255,255,0.9); font-size: 1.1em; font-weight: bold; line-height: 1; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;';
+		rail.insertBefore(railKnob, rail.firstChild);
+		/* a touch screen keeps :hover on whatever was tapped last, so after the handle is
+		   tapped the rail stays hovered and its hover rules hold the labels open. Under
+		   (hover: none) only is-open (or keyboard focus) may open them. */
+		var railStyle = document.createElement('style');
+		railStyle.textContent = ['@media (hover: none) {',
+			'nav[aria-label="On this page"]:not(.is-open):not(:focus-within) { border-color: transparent; background: transparent; box-shadow: none; }',
+			'nav[aria-label="On this page"]:not(.is-open):not(:focus-within) a span { max-width: 0; opacity: 0; }',
+			'nav[aria-label="On this page"]:not(.is-open):not(:focus-within) a:not(.is-on) i { background: rgba(255,255,255,0.35); }',
+			'nav[aria-label="On this page"] a:hover { background: transparent; }',
+			'}'].join(' ');
+		document.head.appendChild(railStyle);
+		var railOpen = function (open) {
+			rail.classList.toggle('is-open', open);
+			railKnob.textContent = String.fromCharCode(open ? 8250 : 8249);
+		};
+		var railKnobShow = function () {
+			railKnob.style.display = railHover.matches ? 'none' : 'flex';
+			if (railHover.matches) railOpen(false);
+		};
+		if (railHover.addEventListener) railHover.addEventListener('change', railKnobShow);
+		railOpen(false);
+		railKnobShow();
+		rail.addEventListener('click', function (e) {
+			if (e.target === railKnob) { railOpen(!rail.classList.contains('is-open')); return; }
+			var link = e.target.closest ? e.target.closest('a') : null;
+			if (!link) return;
+			/* a tapped link keeps focus, and :focus-within would hold the labels open */
+			if (!railHover.matches) link.blur();
+		});
+		document.addEventListener('click', function (e) { if (!rail.contains(e.target)) railOpen(false); });
+		window.addEventListener('scroll', function () {
+			if (railTick) return;
+			railTick = true;
+			window.requestAnimationFrame(function () { railTick = false; railSync(); });
+		}, { passive: true });
+		window.addEventListener('resize', railSync);
+		railSync();
+	}
 })();
