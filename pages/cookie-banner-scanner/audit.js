@@ -141,7 +141,7 @@
 				el('li', { text: 'the cookies that could not be classed, each looked up and reviewed' }),
 				el('li', { text: 'how the consent platform and the tags are set up: tag manager, Consent Mode, how the consent script is loaded' }),
 				el('li', { text: 'every result checked by hand on the live page' }),
-				el('li', { text: 'the report as an Excel workbook, with a screenshot and, on a repeat, what changed' })
+				el('li', { text: 'a report workbook with that evidence, a screenshot and, on a repeat, what changed (the downloads above hold only this free check)' })
 			]),
 			el('a', { className: 'button primary', href: 'index.html#three', text: 'Ask for the full audit' }),
 			reference ? el('div', { className: 'ca-ref' }, ['Quote this reference: ', el('code', { text: reference }), copy]) : null
@@ -184,6 +184,283 @@
 		]);
 	}
 
+	// SCAN-09: the result as a PDF or an Excel workbook, made in this browser from the result drawn on the page.
+	// Nothing is sent anywhere and nothing is added to what the page shows. jsPDF (assets/js/vendor/jspdf.umd.min.js)
+	// is loaded at the first PDF only; the Excel library is the page's own (xlsx.full.min.js, loaded for the scanner).
+	var RESULT_ORDER = ['Fail', 'Inconclusive', 'Low', 'Pass', 'Not checked'];
+	var RESULT_FILL = { 'Pass': [125, 219, 163], 'Fail': [255, 143, 128], 'Inconclusive': [201, 207, 219], 'Low': [255, 215, 106], 'Not checked': [154, 166, 184] };
+	var pdfLoading = null;
+
+	function loadScript(src, ready) {
+		if (ready()) return Promise.resolve();
+		return new Promise(function (resolve, reject) {
+			var tag = document.createElement('script');
+			tag.src = src;
+			tag.async = true;
+			tag.onload = function () { if (ready()) resolve(); else reject(new Error('not loaded')); };
+			tag.onerror = function () { reject(new Error('not loaded')); };
+			document.head.appendChild(tag);
+		});
+	}
+
+	function loadPdf() {
+		if (!pdfLoading) {
+			pdfLoading = loadScript('assets/js/vendor/jspdf.umd.min.js', function () { return Boolean(window.jspdf && window.jspdf.jsPDF); })
+				.catch(function (error) { pdfLoading = null; throw error; });
+		}
+		return pdfLoading;
+	}
+
+	function loadXlsx() {
+		return loadScript('assets/js/vendor/xlsx.full.min.js', function () { return Boolean(window.XLSX && window.XLSX.utils); });
+	}
+
+	// "2026-12-18T12:07:00.000Z" -> "2026-12-18 12:07 UTC"
+	function utcTime(iso) {
+		var date = new Date(iso);
+		return isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+	}
+
+	// consent-audit-shop.example-20261218-1207
+	function fileBase(result) {
+		var host = String(result.host || 'page').toLowerCase().replace(/[^a-z0-9.-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '') || 'page';
+		var date = new Date(result.auditedAt);
+		var stamp = isNaN(date.getTime()) ? '' : '-' + date.toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', '-');
+		return 'consent-audit-' + host + stamp;
+	}
+
+	function vendorText(finding) {
+		var reach = finding.dataToVendor;
+		if (!reach || (reach.label !== 'Yes' && reach.label !== 'No')) return '';
+		return reach.label + (reach.label === 'Yes' && reach.vendors && reach.vendors.length ? ', ' + reach.vendors.join(', ') : '');
+	}
+
+	function countsText(counts) {
+		return RESULT_ORDER.filter(function (name) { return counts[name] > 0; }).map(function (name) { return counts[name] + ' ' + name; }).join(', ');
+	}
+
+	// the checks in the order of the page: by result, then by number
+	function pageOrder(findings) {
+		return findings.slice().sort(function (a, b) {
+			var ra = RESULT_ORDER.indexOf(a.result), rb = RESULT_ORDER.indexOf(b.result);
+			return ra !== rb ? ra - rb : Number(a.id) - Number(b.id);
+		});
+	}
+
+	function pdfOf(result) {
+		var findings = Array.isArray(result.findings) ? result.findings : [];
+		var counts = result.counts || {};
+		var verdict = result.verdict || {};
+		var doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+		var pageWidth = doc.internal.pageSize.getWidth();
+		var pageHeight = doc.internal.pageSize.getHeight();
+		var margin = 50;
+		var width = pageWidth - 2 * margin;
+		var bottom = pageHeight - margin - 14;
+		var ink = [22, 32, 47];
+		var grey = [92, 100, 114];
+		var y = margin;
+
+		// the built-in PDF fonts know Latin-1 only: typographic quotes and dashes become plain ones, anything else a "?"
+		function clean(value) {
+			return String(value === null || value === undefined ? '' : value)
+				.replace(/[\u2018\u2019\u201a\u2032]/g, "'")
+				.replace(/[\u201c\u201d\u201e\u2033]/g, '"')
+				.replace(/[\u2010-\u2015\u2212]/g, '-')
+				.replace(/\u2026/g, '...')
+				.replace(/[\u00a0\u2000-\u200b\u202f]/g, ' ')
+				.replace(/[^\x09\x0a\x0d\x20-\x7e\xa1-\xff]/g, '?');
+		}
+		function room(height) {
+			if (y + height > bottom) {
+				doc.addPage();
+				y = margin;
+			}
+		}
+		function write(value, options) {
+			var o = options || {};
+			var size = o.size || 10;
+			var indent = o.indent || 0;
+			var lineHeight = size * 1.35;
+			doc.setFont('helvetica', o.bold ? 'bold' : 'normal');
+			doc.setFontSize(size);
+			doc.setTextColor(o.color ? o.color[0] : ink[0], o.color ? o.color[1] : ink[1], o.color ? o.color[2] : ink[2]);
+			doc.splitTextToSize(clean(value), (o.width || width) - indent).forEach(function (line) {
+				room(lineHeight);
+				doc.text(line, margin + indent, y + size * 0.85);
+				y += lineHeight;
+			});
+			y += o.after === undefined ? 4 : o.after;
+		}
+		function label(name, x, top) {
+			var fill = RESULT_FILL[name] || RESULT_FILL.Inconclusive;
+			doc.setFont('helvetica', 'bold');
+			doc.setFontSize(8);
+			var boxWidth = doc.getTextWidth(clean(name).toUpperCase()) + 12;
+			doc.setFillColor(fill[0], fill[1], fill[2]);
+			doc.roundedRect(x - boxWidth, top, boxWidth, 14, 2, 2, 'F');
+			doc.setTextColor(ink[0], ink[1], ink[2]);
+			doc.text(clean(name).toUpperCase(), x - boxWidth + 6, top + 10);
+			return boxWidth;
+		}
+		function field(name, value) {
+			if (!value) return;
+			room(30);
+			write(name, { size: 8, bold: true, color: grey, after: 1, indent: 18 });
+			write(value, { size: 9.5, indent: 18, after: 5 });
+		}
+
+		write('Consent audit (one URL): the free check', { size: 9, color: grey, after: 6 });
+		write(result.host || 'Result', { size: 20, bold: true, after: 8 });
+		[
+			['Landed on', result.landed],
+			['Audited', utcTime(result.auditedAt)],
+			['Consent platform', result.platform],
+			['Visitor', result.visitor],
+			['Reference', result.reference]
+		].forEach(function (pair) {
+			if (!pair[1]) return;
+			var top = y;
+			write(pair[0], { size: 9, bold: true, color: grey, after: 0, width: 110 });
+			var below = y;
+			y = top;
+			write(pair[1], { size: 9, indent: 110, after: 2 });
+			y = Math.max(y, below + 2);
+		});
+		y += 10;
+
+		var verdictFill = verdict.failed ? RESULT_FILL.Fail : (counts.Inconclusive ? RESULT_FILL.Inconclusive : RESULT_FILL.Pass);
+		var verdictTop = y;
+		write(verdict.title || '', { size: 12, bold: true, indent: 12, after: 3 });
+		if (verdict.lead) write(verdict.lead, { size: 9.5, indent: 12, after: 3 });
+		if (verdict.also && verdict.also.length) write('Also failing: ' + verdict.also.join('; ') + '.', { size: 9.5, indent: 12, after: 3 });
+		if (doc.getNumberOfPages() === 1) {
+			doc.setFillColor(verdictFill[0], verdictFill[1], verdictFill[2]);
+			doc.rect(margin, verdictTop, 4, y - verdictTop - 3, 'F');
+		}
+		y += 10;
+
+		write('Checks: ' + (countsText(counts) || 'none'), { size: 10, bold: true, after: 4 });
+		(result.groups || []).forEach(function (group) {
+			room(18);
+			var top = y;
+			write(group.name, { size: 9.5, after: 0, width: width - 120 });
+			label(group.result, margin + 260, top - 1);
+			y = Math.max(y, top + 16);
+		});
+		y += 12;
+
+		pageOrder(findings).forEach(function (finding) {
+			room(70);
+			doc.setDrawColor(200, 205, 214);
+			doc.setLineWidth(0.6);
+			doc.line(margin, y, margin + width, y);
+			y += 8;
+			var top = y;
+			var badgeWidth = label(finding.result, margin + width, top);
+			write(finding.id + '  ' + finding.name, { size: 11, bold: true, after: 1, width: width - badgeWidth - 12 });
+			write([finding.group, vendorText(finding) ? 'Data to a vendor: ' + vendorText(finding) : ''].filter(Boolean).join('   |   '), { size: 8.5, color: grey, after: 5 });
+			y = Math.max(y, top + 20);
+			field('What it checks', finding.checks);
+			field('What was found', finding.found);
+			field('What to fix', finding.fix);
+			y += 6;
+		});
+
+		y += 6;
+		if (result.notShown) write(result.notShown, { size: 9, color: grey, after: 6 });
+		if (result.smallPrint) write(result.smallPrint, { size: 8.5, color: grey, after: 6 });
+		write('The full audit, done by me and not only by the tool, adds the evidence behind every result, the review of the cookies that could not be classed and a check by hand on the live page. Ask for it at simeonatanasov.com and quote the reference above.', { size: 8.5, color: grey, after: 0 });
+
+		var pages = doc.getNumberOfPages();
+		for (var page = 1; page <= pages; page += 1) {
+			doc.setPage(page);
+			doc.setFont('helvetica', 'normal');
+			doc.setFontSize(7.5);
+			doc.setTextColor(grey[0], grey[1], grey[2]);
+			doc.text(clean('Consent audit of ' + (result.host || 'one page') + ', ' + utcTime(result.auditedAt) + '. simeonatanasov.com/cookie-banner-scanner.html'), margin, pageHeight - margin + 6);
+			doc.text('Page ' + page + ' of ' + pages, margin + width, pageHeight - margin + 6, { align: 'right' });
+		}
+		doc.setProperties({ title: clean('Consent audit: ' + (result.host || 'one page')), subject: clean(result.reference || ''), creator: 'simeonatanasov.com' });
+		return doc;
+	}
+
+	function workbookOf(result) {
+		var X = window.XLSX;
+		var findings = Array.isArray(result.findings) ? result.findings : [];
+		var counts = result.counts || {};
+		var verdict = result.verdict || {};
+		var summary = [
+			['Consent audit (one URL): the free check', ''],
+			[],
+			['Site', result.host || ''],
+			['Landed on', result.landed || ''],
+			['Audited', utcTime(result.auditedAt)],
+			['Consent platform', result.platform || ''],
+			['Visitor', result.visitor || ''],
+			['Reference', result.reference || ''],
+			[],
+			['Verdict', verdict.title || '']
+		];
+		if (verdict.lead) summary.push(['', verdict.lead]);
+		if (verdict.also && verdict.also.length) summary.push(['Also failing', verdict.also.join('; ')]);
+		summary.push([], ['Result', 'Checks']);
+		RESULT_ORDER.forEach(function (name) { if (counts[name] > 0) summary.push([name, counts[name]]); });
+		if ((result.groups || []).length) {
+			summary.push([], ['Group', 'Result']);
+			result.groups.forEach(function (group) { summary.push([group.name, group.result]); });
+		}
+		summary.push([]);
+		if (result.notShown) summary.push(['Note', result.notShown]);
+		if (result.smallPrint) summary.push(['About this check', result.smallPrint]);
+		summary.push(['Made at', 'simeonatanasov.com/cookie-banner-scanner.html']);
+
+		var checks = [['No.', 'Group', 'Check', 'Result', 'What it checks', 'What was found', 'What to fix', 'Data to a vendor']];
+		findings.slice().sort(function (a, b) { return Number(a.id) - Number(b.id); }).forEach(function (finding) {
+			checks.push([Number(finding.id), finding.group || '', finding.name || '', finding.result || '', finding.checks || '', finding.found || '', finding.fix || '', vendorText(finding)]);
+		});
+
+		var book = X.utils.book_new();
+		var first = X.utils.aoa_to_sheet(summary);
+		first['!cols'] = [{ wch: 22 }, { wch: 110 }];
+		var second = X.utils.aoa_to_sheet(checks);
+		second['!cols'] = [{ wch: 5 }, { wch: 16 }, { wch: 38 }, { wch: 13 }, { wch: 60 }, { wch: 70 }, { wch: 70 }, { wch: 24 }];
+		second['!autofilter'] = { ref: 'A1:H' + checks.length };
+		X.utils.book_append_sheet(book, first, 'Summary');
+		X.utils.book_append_sheet(book, second, 'Checks');
+		book.Props = { Title: 'Consent audit: ' + (result.host || 'one page'), Subject: result.reference || '', Author: 'simeonatanasov.com' };
+		return book;
+	}
+
+	function downloads(result) {
+		var note = el('span', { className: 'ca-dl-note', text: 'Made in your browser from this result: the files hold what this page shows.' });
+		function button(text, what, make) {
+			var node = el('button', { type: 'button', className: 'ca-copy ca-dl', text: text });
+			node.addEventListener('click', function () {
+				node.disabled = true;
+				node.textContent = 'Making ...';
+				make().then(function () {
+					note.textContent = 'Made in your browser from this result: the files hold what this page shows.';
+				}, function () {
+					note.textContent = 'The ' + what + ' could not be made. Reload the page and try again.';
+				}).then(function () {
+					node.disabled = false;
+					node.textContent = text;
+				});
+			});
+			return node;
+		}
+		return el('div', { className: 'ca-downloads' }, [
+			button('Download PDF', 'PDF', function () {
+				return loadPdf().then(function () { pdfOf(result).save(fileBase(result) + '.pdf'); });
+			}),
+			button('Download Excel', 'Excel file', function () {
+				return loadXlsx().then(function () { window.XLSX.writeFile(workbookOf(result), fileBase(result) + '.xlsx'); });
+			}),
+			note
+		]);
+	}
+
 	function drawAudited(result) {
 		var findings = Array.isArray(result.findings) ? result.findings : [];
 		var counts = result.counts || {};
@@ -203,7 +480,8 @@
 				el('p', { className: 'ca-verdict-title', text: verdict.title || '' }),
 				verdict.lead ? el('p', { text: verdict.lead }) : null,
 				verdict.also && verdict.also.length ? el('p', { text: 'Also failing: ' + verdict.also.join('; ') + '.' }) : null
-			])
+			]),
+			downloads(result)
 		]));
 
 		var shown = TILE_ORDER.filter(function (name) { return ALWAYS_TILES.indexOf(name) !== -1 || counts[name] > 0; });
