@@ -1,0 +1,405 @@
+/*
+	Consent audit (one URL): the second tool of cookie-banner-scanner.html, under the scanner.
+	Every class here starts with "ca-". The scanner's own styles are inline in the page and are not touched;
+	this file reuses two of its classes (scanner-panel, scanner-toolbar) by name only.
+	The page is dark: every panel sets its own text colour, and the result badges carry dark text on a light fill.
+*/
+
+.ca-section {
+	margin-top: 3.5em;
+	scroll-margin-top: 6rem;
+}
+
+.ca-section > p {
+	max-width: 52em;
+}
+
+.ca-form {
+	margin-top: 1.5em;
+}
+
+.ca-does {
+	color: rgba(255, 255, 255, 0.78);
+	font-size: 0.85em;
+	line-height: 1.6;
+	margin: 1.25em 0 0 0;
+	padding-left: 1.2em;
+}
+
+.ca-does li {
+	padding-left: 0.2em;
+}
+
+.ca-does li + li {
+	margin-top: 0.4em;
+}
+
+.ca-result {
+	display: grid;
+	gap: 1.5em;
+	margin-top: 1.5em;
+	min-width: 0;
+	/* the header of the site is sticky: a result scrolled into view must land under it, not behind it */
+	scroll-margin-top: 6rem;
+}
+
+.ca-result:empty {
+	display: none;
+}
+
+.ca-result > * {
+	margin: 0;
+	min-width: 0;
+}
+
+/* the head of a result: the host, the facts, the verdict */
+
+.ca-host {
+	font-size: 1.5em;
+	line-height: 1.25;
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.ca-meta {
+	display: grid;
+	gap: 0.75em 1.75em;
+	grid-template-columns: repeat(auto-fit, minmax(12em, 1fr));
+	margin: 1em 0 0 0;
+}
+
+.ca-meta div {
+	min-width: 0;
+}
+
+.ca-meta dt,
+.ca-card dt {
+	color: rgba(255, 255, 255, 0.7);
+	font-size: 0.65em;
+	font-weight: bold;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.ca-meta dd {
+	font-size: 0.9em;
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.ca-verdict {
+	background: rgba(255, 255, 255, 0.07);
+	border-left: solid 6px #c9cfdb;
+	border-radius: 0 8px 8px 0;
+	margin: 1.25em 0 0 0;
+	padding: 0.9em 1.1em;
+}
+
+.ca-verdict.ca-is-fail {
+	background: rgba(255, 143, 128, 0.14);
+	border-left-color: #ff8f80;
+}
+
+.ca-verdict.ca-is-pass {
+	background: rgba(125, 219, 163, 0.12);
+	border-left-color: #7ddba3;
+}
+
+.ca-verdict p {
+	color: #ffffff;
+	font-size: 0.9em;
+	margin: 0;
+}
+
+.ca-verdict p + p {
+	margin-top: 0.4em;
+}
+
+.ca-verdict .ca-verdict-title {
+	font-size: 1.1em;
+	font-weight: bold;
+}
+
+/* the scorecard */
+
+.ca-tiles {
+	display: grid;
+	gap: 0.75em;
+	grid-template-columns: repeat(auto-fit, minmax(7.5em, 1fr));
+}
+
+.ca-tile {
+	border-radius: 8px;
+	color: #16202f;
+	min-width: 0;
+	padding: 0.7em 0.9em;
+}
+
+.ca-tile-count {
+	display: block;
+	font-size: 1.9em;
+	font-weight: bold;
+	line-height: 1.1;
+}
+
+.ca-tile-label {
+	display: block;
+	font-size: 0.65em;
+	font-weight: bold;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.ca-r-pass { background: #7ddba3; }
+.ca-r-fail { background: #ff8f80; }
+.ca-r-inconclusive { background: #c9cfdb; }
+.ca-r-low { background: #ffd76a; }
+.ca-r-not-checked { background: #9aa6b8; }
+
+.ca-bar {
+	border-radius: 1em;
+	display: flex;
+	height: 0.55em;
+	margin: 1em 0;
+	overflow: hidden;
+}
+
+.ca-bar span {
+	display: block;
+	min-width: 0;
+}
+
+.ca-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6em;
+}
+
+.ca-chip {
+	align-items: center;
+	border: solid 1px rgba(255, 255, 255, 0.22);
+	border-radius: 6px;
+	color: #ffffff;
+	display: flex;
+	font-size: 0.8em;
+	gap: 0.6em;
+	padding: 0.35em 0.75em;
+}
+
+.ca-badge {
+	border-radius: 3px;
+	color: #16202f;
+	display: inline-block;
+	font-size: 0.62em;
+	font-weight: bold;
+	letter-spacing: 0.06em;
+	line-height: 1.5;
+	padding: 0.15em 0.6em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.ca-chip .ca-badge {
+	font-size: 0.78em;
+}
+
+.ca-vendor {
+	border: solid 1px rgba(255, 255, 255, 0.5);
+	border-radius: 3px;
+	color: #ffffff;
+	display: inline-block;
+	font-size: 0.72em;
+	line-height: 1.5;
+	padding: 0.1em 0.6em;
+}
+
+/* the checks */
+
+.ca-group-title {
+	font-size: 1.05em;
+	margin: 0.75em 0 -0.5em 0;
+}
+
+.ca-card {
+	background: rgba(255, 255, 255, 0.04);
+	border: solid 1px rgba(255, 255, 255, 0.18);
+	border-left: solid 6px #c9cfdb;
+	border-radius: 8px;
+	color: #ffffff;
+	padding: 1.1em 1.25em;
+}
+
+.ca-card.ca-is-fail { border-left-color: #ff8f80; }
+.ca-card.ca-is-low { border-left-color: #ffd76a; }
+
+.ca-card-top {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em 0.75em;
+}
+
+.ca-card-top h4 {
+	flex: 1 1 14em;
+	font-size: 1em;
+	line-height: 1.4;
+	margin: 0;
+	min-width: 0;
+}
+
+.ca-num {
+	color: rgba(255, 255, 255, 0.7);
+	font-weight: normal;
+	margin-right: 0.15em;
+}
+
+.ca-card dl {
+	display: grid;
+	gap: 0.8em;
+	margin: 0.9em 0 0 0;
+}
+
+.ca-card dd {
+	font-size: 0.9em;
+	line-height: 1.6;
+	margin: 0.1em 0 0 0;
+}
+
+.ca-card dd.ca-found {
+	font-weight: bold;
+}
+
+.ca-rows {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ca-rows li {
+	border-top: solid 1px rgba(255, 255, 255, 0.12);
+	color: #ffffff;
+	display: grid;
+	font-size: 0.9em;
+	gap: 0.2em 1em;
+	grid-template-columns: 2em minmax(0, 15em) minmax(0, 1fr);
+	line-height: 1.55;
+	padding: 0.6em 0;
+}
+
+.ca-rows li:first-child {
+	border-top: 0;
+	padding-top: 0;
+}
+
+.ca-rows li:last-child {
+	padding-bottom: 0;
+}
+
+.ca-rows .ca-num {
+	margin: 0;
+}
+
+.ca-row-name {
+	font-weight: bold;
+}
+
+.ca-row-found {
+	color: rgba(255, 255, 255, 0.86);
+}
+
+.ca-note,
+.ca-small {
+	color: rgba(255, 255, 255, 0.72);
+	font-size: 0.8em;
+	line-height: 1.6;
+}
+
+/* the offer */
+
+.ca-offer {
+	background: rgba(66, 103, 166, 0.35);
+	border-color: rgba(255, 255, 255, 0.45);
+	color: #ffffff;
+}
+
+.ca-offer h3 {
+	font-size: 1.15em;
+	margin: 0 0 0.4em 0;
+}
+
+.ca-offer p,
+.ca-offer ul {
+	font-size: 0.9em;
+}
+
+.ca-offer p {
+	margin: 0;
+}
+
+.ca-offer ul {
+	margin: 0.6em 0 1.1em 0;
+	padding-left: 1.2em;
+}
+
+.ca-offer li {
+	padding-left: 0.2em;
+}
+
+.ca-ref {
+	align-items: center;
+	color: rgba(255, 255, 255, 0.78);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 0.8em;
+	gap: 0.6em;
+	margin-top: 1.1em;
+}
+
+.ca-ref code {
+	background: rgba(0, 0, 0, 0.28);
+	border: 0;
+	border-radius: 4px;
+	color: #ffffff;
+	font-size: 1em;
+	margin: 0;
+	overflow-wrap: anywhere;
+	padding: 0.2em 0.5em;
+}
+
+/* a small button: the template gives every button a fixed height and line height, reset here */
+.ca-section button.ca-copy {
+	font-size: 0.6em;
+	height: auto;
+	letter-spacing: 0.15em;
+	line-height: 1.4;
+	max-width: none;
+	min-width: 0;
+	padding: 0.6em 1em;
+	width: auto;
+}
+
+@media screen and (max-width: 736px) {
+	.ca-section {
+		margin-top: 2.5em;
+	}
+
+	.ca-rows li {
+		grid-template-columns: 1.8em minmax(0, 1fr);
+	}
+
+	.ca-row-found {
+		grid-column: 2;
+	}
+
+	.ca-tile {
+		padding: 0.6em 0.7em;
+	}
+
+	.ca-tile-count {
+		font-size: 1.6em;
+	}
+
+	.ca-section button.ca-copy {
+		width: auto;
+	}
+}

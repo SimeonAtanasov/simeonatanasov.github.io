@@ -152,7 +152,7 @@
 						<div class="inner">
 							<h1 class="major">Privacy Notice</h1>
 
-							<p class="pn-meta">Last updated 16 December 2026</p>
+							<p class="pn-meta">Last updated 18 December 2026</p>
 
 							<section>
 								<h2>The short version</h2>
@@ -170,7 +170,7 @@
 									</p>
 									<p>
 										There are four places where data does move: the contact form, the cookie
-										banner scanner, the optional AI answers in the Ask panel, and content embedded
+										banner scanner with its consent audit, the optional AI answers in the Ask panel, and content embedded
 										from other organisations. Each is set out below with its legal basis and how
 										long anything is kept.
 									</p>
@@ -218,14 +218,14 @@
 								</ul>
 							</div>
 							<div class="pn-activity">
-								<h3>Using the cookie banner scanner</h3>
+								<h3>Using the cookie banner scanner and the consent audit</h3>
 								<ul class="pn-facts">
-									<li><strong>Data</strong>The website address you ask it to scan, plus the technical connection data any server receives: your IP address, the time of the request and your browser's user agent string.</li>
-									<li><strong>Purpose</strong>Running the scan you asked for and returning the result to you.</li>
-									<li><strong>Legal basis</strong>Article 6(1)(f), legitimate interests, the interest being to provide the tool you chose to use.</li>
-									<li><strong>Who else sees it</strong>The scan runs on a separate service of mine hosted by Render, not on this site.</li>
-									<li><strong>How long</strong>The scan result is returned to your browser and is not kept as a record of your use. The hosting provider keeps short-lived operational logs of requests, which I do not use to identify anyone.</li>
-									<li><strong>Worth knowing</strong>If you scan an address that is itself sensitive, such as an internal or staging URL, you are sending it to that service. Scan something you are comfortable sending.</li>
+									<li><strong>Data</strong>The website address you ask it to scan or audit, plus the technical connection data any server receives: your IP address, the time of the request and your browser's user agent string. For an audit, anything after a question mark or a hash sign in the address is cut off in your browser before it is sent.</li>
+									<li><strong>Purpose</strong>Running the scan or audit you asked for and returning the result to you, and counting requests per IP address so that the limits per visitor hold.</li>
+									<li><strong>Legal basis</strong>Article 6(1)(f), legitimate interests, the interest being to provide the tool you chose to use and to keep it available to others.</li>
+									<li><strong>Who else sees it</strong>Both run on a separate service of mine hosted by Render, not on this site. The website you name is visited by that service, so it sees the service's address and not yours.</li>
+									<li><strong>How long</strong>The address and its result stay on the service for 24 hours, so that you can come back to the result and download a scan's Excel file, and are then deleted; a restart of the service can clear them earlier. A scan is kept in a file on the service for that time. An audit's result is held in memory only, and the working files of an audit are deleted when it ends. The count of your requests is held in memory for at most a day and is written nowhere. The service's own log holds the address scanned or the host audited and the outcome, not your IP address. The hosting provider keeps short-lived operational logs of requests, which I do not use to identify anyone.</li>
+									<li><strong>Worth knowing</strong>If you scan or audit an address that is itself sensitive, such as an internal or staging URL, you are sending it to that service. Use an address you are comfortable sending. The result describes the page, not you: an audit of the same address asked for within the hour, by anyone, returns the saved result.</li>
 								</ul>
 							</div>
 							<div class="pn-activity" id="ai-answers">

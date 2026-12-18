@@ -27,7 +27,7 @@
 - [GDPR Fines Dashboard](https://www.simeonatanasov.com/power-bi.html): A Power BI dashboard of GDPR fines across Europe since 2018: enforcement trends, country breakdowns and company-level analysis.
 - [Interactive Risk Matrix](https://www.simeonatanasov.com/risk-matrix-original.html): An interactive risk matrix for privacy and data protection: add risks, place them by likelihood and impact, assign mitigations and export.
 - [Office Day (privacy game)](https://www.simeonatanasov.com/office-day.html): A browser game about privacy, AI governance and security at work. The player decides everyday situations on a privacy desk, in an AI office and in a Cyber bureau (rights requests, misdirected email, cookies, marketing, cameras, AI notetakers, chatbots, CV ranking, phishing, missing patches, supplier access, alerts, breach notification, recovery) and then sees the rule, where it comes from and, where the fines list has the pattern, what it has cost in published GDPR fines. Each scene of the Cyber bureau is built on a real case, named after the decision with its official source. Runs in the browser; nothing is sent.
-- [Cookie Banner Scanner](https://www.simeonatanasov.com/cookie-banner-scanner.html): Run a cookie banner scan and export the results to Excel.
+- [Cookie Banner Scanner](https://www.simeonatanasov.com/cookie-banner-scanner.html): Scan websites for a cookie banner and for cookies set before any choice, and run a 15-check consent audit of one page. Scan results export to Excel.
 
 ## Legal
 
