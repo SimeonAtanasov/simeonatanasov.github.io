@@ -2,6 +2,16 @@
 
 > Free, practitioner-built resources on data protection, the EU AI Act and cookie compliance: reference digests of primary sources, practical advice, and browser-based assessment tools. Content is informational, not legal advice.
 
+The site is written and built by Simeon Atanasov, a privacy and AI governance practitioner certified by the IAPP (CIPP/E, AIGP) who also writes the software behind the tools. Everything is free and needs no account. The assessments and generators run in the browser and keep the answers on the visitor's device. The cookie banner scanner works differently: it sends the addresses to scan to a scanning service.
+
+What each section is for:
+
+- Digests: what a primary source says. The three digests carry one entry per article, document, law or decision, with a takeaway and a link to its source, and the two crosswalks map obligations to ISO and NIST frameworks. Use them to find and cite the source, not as a substitute for it.
+- Advice: what to do in a recurring situation and how enforcement works country by country, written for a practitioner reader.
+- Tools: a structured first pass, such as a DPIA, a transfer impact assessment, an AI risk assessment, a draft notice, a fine benchmark or a banner scan. A result is an assessment, a score or a gap list, never a finding that a law was or was not broken.
+
+The digests are updated as new documents appear, so a count or a date in this file can lag the page: read the page before quoting a number. Every digest entry has its own anchor and can be linked directly. Questions and corrections go through the contact form at https://www.simeonatanasov.com/#three.
+
 ## Digests
 
 - [AI Act Digest](https://www.simeonatanasov.com/ai-act-digest.html): The EU AI Act article by article, as amended by the 2026 Digital Omnibus, with takeaways, application dates and the guidance around it.
